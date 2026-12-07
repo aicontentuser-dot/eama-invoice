@@ -22,40 +22,43 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style id="docCss">
-.page{--ln:#2b2b2b;--hd:#eef3ef;--hdInk:#111;--acc:#046136;--soft:#f3f8f5;--sep:#2b2b2b;width:794px;min-height:1123px;background:#fff;color:#151515;padding:42px 30px 36px;font:12.5px/1.25 Carlito,Calibri,Arial,sans-serif;position:relative;text-align:left}
+.page{--ln:#2b2b2b;--hd:#eef3ef;--hdInk:#111;--acc:#046136;--soft:#f3f8f5;--sep:#2b2b2b;width:794px;min-height:1123px;background:#fff;color:#151515;padding:38px 30px 30px;font:13.5px/1.3 Carlito,Calibri,Arial,sans-serif;position:relative;text-align:left}
 .page *{box-sizing:border-box}
 .page p{margin:0}
-.page .ttl{display:flex;justify-content:space-between;align-items:center;margin:0 0 16px;min-height:86px}
+.page .ttl{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px;min-height:82px}
 .page .ttl h1{font-size:31px;font-weight:700;margin:0;line-height:1.05;letter-spacing:.2px}
-.page .ttl .sub{display:none;font-size:12.5px;margin-top:6px}
+.page .ttl .sub{display:none;font-size:13.5px;margin-top:6px}
 .page .ttl img{height:82px;width:auto;display:block}
 .page table{width:100%;border-collapse:collapse;table-layout:fixed}
-.page td,.page th{padding:2px 4px;height:20.5px;vertical-align:middle;overflow-wrap:anywhere;font-weight:400}
+.page td,.page th{padding:2px 5px;height:23px;vertical-align:middle;overflow-wrap:anywhere;font-weight:400}
 .page .b{font-weight:700}
 .page .hd td.c2,.page .hd td.c3{text-align:right}
-.page .hd td.sm{font-family:Arial,sans-serif;font-size:11.5px}
-.page .bar{margin:18px 0;padding:3px 4px;font-weight:700;min-height:22px}
+.page .hd td.sm{font-size:.96em}
+.page .tt td:nth-child(2),.page .dcb .vl td,.page .hd td.c2,.page .hd td.c3{white-space:nowrap}
+.page .hd td.sm{white-space:normal}
+.page .bar{margin:14px 0;padding:4px 6px;font-weight:700;min-height:25px}
 .page.inv .bar{text-align:right}
 .page .it th{font-weight:700;text-align:center;padding:3px 2px}
+.page .it th,.page .tt td:first-child,.page .rp tr:first-child td{white-space:nowrap}
 .page .amt,.page .gt{white-space:nowrap}
 .page .it td{text-align:center}
-.page .it .amt{font-weight:700;font-size:13.5px}
-.page .it th.amt{font-size:13.5px}
+.page .it .amt{font-weight:700;font-size:14.5px}
+.page .it th.amt{font-size:14.5px}
 .page .gap{height:16px;padding:0}
 .page .tt td{text-align:center}
 .page .tt .r{text-align:right}
-.page .tt .gt{font-weight:700;font-size:13.5px}
-.page .sig{text-align:right;margin-top:40px}
-.page .sig .sp{height:44px}
-.page .eo{margin-top:26px}
+.page .tt .gt{font-weight:700;font-size:14.5px}
+.page .sig{text-align:right;margin-top:28px}
+.page .sig .sp{height:40px}
+.page .eo{margin-top:16px}
 .page .rp{margin-top:20px}
 .page .rp td{text-align:center}
 .page .dcb td{vertical-align:top}
-.page .dcb .vl td{height:20.5px;vertical-align:middle;text-align:center;font-weight:700}
+.page .dcb .vl td{height:23px;vertical-align:middle;text-align:center;font-weight:700}
 .page .dcb .sg{height:164px;padding:8px 4px 10px}
-.page .dcb .sgl{display:flex;flex-direction:column;justify-content:space-between;height:100%;font-size:14px}
+.page .dcb .sgl{display:flex;flex-direction:column;justify-content:space-between;height:100%;font-size:15px}
 .page .dcb .sgl p:first-child{margin-top:12px}
-.page .dcb .sgr{display:flex;flex-direction:column;justify-content:space-between;height:100%;text-align:center;font-weight:700;font-size:14px}
+.page .dcb .sgr{display:flex;flex-direction:column;justify-content:space-between;height:100%;text-align:center;font-weight:700;font-size:15px}
 
 /* --- Template 1: Classic (faithful to the original, lightly polished) --- */
 .page.t-classic .ttl{border-bottom:2px solid var(--acc);padding-bottom:10px}
@@ -79,7 +82,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .page.t-green .hd td.c2,.page.t-green .hd td.c3{border-bottom:1px solid #dbe9e0}
 .page.t-green .hd tr:last-child td{border-bottom:0}
 .page.t-green .hd td.sep{border-top:1px solid var(--ln)}
-.page.t-green .hd td.lbl{color:#046136;text-transform:uppercase;font-size:11.5px;letter-spacing:.4px}
+.page.t-green .hd td.lbl{color:#046136;text-transform:uppercase;font-size:12.5px;letter-spacing:.4px}
 .page.t-green .hd td.f{color:#046136;font-weight:700}
 .page.t-green .bar{background:var(--soft);color:#046136;border-left:4px solid #046136}
 .page.t-green .it th,.page.t-green .it td,.page.t-green .tt td,.page.t-green .rp td,.page.t-green .dcb td{border:1px solid var(--ln)}
@@ -92,7 +95,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .page.t-green .dcb .sgr p:first-child{color:#046136}
 
 /* --- Template 3: Heritage (serif, double rules, formal) --- */
-.page.t-heritage{--ln:#2f3b35;font-family:'Source Serif 4',Georgia,serif;font-size:12px;color:#1b2621}
+.page.t-heritage{--ln:#2f3b35;font-family:'Source Serif 4',Georgia,serif;font-size:13px;color:#1b2621}
 .page.t-heritage .ttl{border-bottom:3px double #2f3b35;padding-bottom:12px}
 .page.t-heritage .ttl h1{font-size:30px;letter-spacing:3px;font-weight:600;color:#123d29}
 .page.t-heritage .ttl .sub{display:block;font-style:italic;color:#44544c}
@@ -101,19 +104,20 @@ button,input,select,textarea{font:inherit;color:inherit}
 .page.t-heritage .hd td.c2,.page.t-heritage .hd td.c3{border-bottom:1px dotted #8a978f}
 .page.t-heritage .hd tr:last-child td{border-bottom:0}
 .page.t-heritage .hd td.sep{border-top:1px solid var(--ln)}
-.page.t-heritage .hd td.lbl{font-variant:small-caps;letter-spacing:.6px;font-size:13px;color:#123d29}
+.page.t-heritage .hd td.lbl{font-variant:small-caps;letter-spacing:.6px;font-size:14px;color:#123d29}
 .page.t-heritage .hd td.f{font-style:italic;font-weight:600}
 .page.t-heritage .bar{border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);font-style:italic;color:#123d29}
 .page.t-heritage .it th,.page.t-heritage .it td,.page.t-heritage .tt td,.page.t-heritage .rp td,.page.t-heritage .dcb td{border:1px solid var(--ln)}
-.page.t-heritage .it th{border-bottom:3px double var(--ln);font-variant:small-caps;letter-spacing:.5px;font-size:13px}
+.page.t-heritage .it th{border-bottom:3px double var(--ln);font-variant:small-caps;letter-spacing:0;font-size:12.5px}
 .page.t-heritage .tt tr:first-child td:nth-child(n+3){border-bottom:3px double var(--ln)}
 
 /* --- Template 4: Modern (hairlines, no vertical rules, grey labels) --- */
-.page.t-modern{--ln:#dfe5e1;font-family:Inter,Arial,sans-serif;font-size:11px;color:#18201b}
+.page.t-modern{--ln:#dfe5e1;font-family:Inter,Arial,sans-serif;font-size:12.5px;color:#18201b}
 .page.t-modern .it .amt,.page.t-modern .it th.amt,.page.t-modern .tt .gt{font-size:12.5px}
-.page.t-modern .tt td:first-child{font-size:10px;white-space:nowrap}
+.page.t-modern .it th{font-size:11.5px!important}
+.page.t-modern .tt td:first-child{font-size:11.5px;white-space:nowrap}
 .page.t-modern .ttl h1{font-size:34px;font-weight:700;letter-spacing:-.5px;color:#046136}
-.page.t-modern .ttl .sub{display:block;color:#66766d;font-size:11.5px}
+.page.t-modern .ttl .sub{display:block;color:#66766d;font-size:12.5px}
 .page.t-modern .hd{border-top:2px solid #046136;border-bottom:2px solid #046136}
 .page.t-modern .hd td.c2,.page.t-modern .hd td.c3{border-bottom:1px solid var(--ln)}
 .page.t-modern .hd td.c2{border-left:16px solid #fff}
@@ -125,14 +129,14 @@ button,input,select,textarea{font:inherit;color:inherit}
 .page.t-modern .hd td.f{font-weight:600;color:#046136}
 .page.t-modern .bar{background:#f2f6f3;border-radius:4px;padding:6px 10px}
 .page.t-modern .it th,.page.t-modern .it td,.page.t-modern .tt td,.page.t-modern .rp td,.page.t-modern .dcb td{border-bottom:1px solid var(--ln)}
-.page.t-modern .it th{color:#046136;border-bottom:2px solid #046136;font-size:11px}
+.page.t-modern .it th{color:#046136;border-bottom:2px solid #046136;font-size:12px}
 .page.t-modern .it .amt{color:#046136}
 .page.t-modern .tt tr:first-child td:nth-child(n+3){background:#046136;color:#fff}
 .page.t-modern .tt td:first-child,.page.t-modern .dcb .vl td:first-child{color:#6b7a72;font-weight:600}
 .page.t-modern .rp td[rowspan]{color:#6b7a72;font-weight:600}
-.page.t-modern .rp tr:first-child td:not(:first-child){color:#6b7a72;font-size:10.5px}
+.page.t-modern .rp tr:first-child td:not(:first-child){color:#6b7a72;font-size:11.5px}
 .page.t-modern .dcb{border-top:2px solid #046136;border-bottom:2px solid #046136}
-.page.t-modern .dcb .sgl,.page.t-modern .dcb .sgr{font-size:12.5px}
+.page.t-modern .dcb .sgl,.page.t-modern .dcb .sgr{font-size:14px}
 .page.t-modern .dcb td.e,.page.t-modern .dcb td.sg{border-left:1px solid var(--ln)}
 </style>
 </head>
@@ -188,6 +192,7 @@ button,input,select,textarea{font:inherit;color:inherit}
     <div class="row"><div class="mode" id="mode"><i></i><span>Loading…</span></div><button class="btn sm" id="bRefresh" style="background:#ffffff1f;border-color:#ffffff40;color:#fff">Refresh</button></div>
   </div>
   <nav class="nav" id="nav" aria-label="Sections">
+    <button data-v="dash">Dashboard</button>
     <button data-v="list">Invoices</button>
     <button data-v="edit">Invoice editor</button>
     <button data-v="customers">Customers</button>
@@ -199,6 +204,55 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 <div class="wrap">
 <div class="banner" id="banner" hidden><span id="bannerTxt"></span><button class="btn sm" id="bannerBtn">Retry</button></div>
+
+<!-- ================= DASHBOARD ================= -->
+<style>
+.dhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.dhead h2{font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0;text-wrap:balance}
+.dhead p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.dhead select{width:auto}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi span{font-size:13px;color:var(--mute)}
+.kpi b{display:block;font-size:clamp(20px,2.3vw,28px);line-height:1.2;margin:2px 0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi small{font-size:13px;color:var(--mute)}
+.kpi.hero{background:var(--g);border-color:var(--g);color:#fff}.kpi.hero span,.kpi.hero small{color:#cfe8d9}
+.kpi.due b{color:var(--red)}
+.meter{height:6px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}.meter i{display:block;height:100%;background:#2f9e62;border-radius:3px}
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+@media(max-width:860px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:200px;padding-top:24px;border-bottom:1px solid var(--line);position:relative}
+.col{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;outline:none}
+.col i{display:block;width:min(70%,38px);background:var(--bar);border-radius:4px 4px 0 0;min-height:0}
+.col:hover i,.col:focus-visible i{background:var(--barH)}
+.col em{position:absolute;font-style:normal;font-size:12px;font-weight:600;white-space:nowrap;transform:translateY(-18px)}
+.cl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;font-size:12px;color:var(--mute);text-align:center;margin-top:6px}
+:root{--bar:light-dark(#046136,#4cc38a);--barH:light-dark(#0b7d48,#7ad9a8)}
+.hb{display:grid;gap:10px}
+.hr{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;cursor:default}
+.hr .lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hr .tk{height:14px;background:var(--g2);border-radius:0 4px 4px 0}
+.hr .tk i{display:block;height:100%;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px}
+.hr b{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;font-weight:600}
+.hr small{color:var(--mute);font-weight:400}
+.none{color:var(--mute);font-size:14px;padding:8px 0}
+#tip{position:fixed;z-index:20;background:#14201a;color:#fff;font-size:13px;padding:6px 10px;border-radius:8px;pointer-events:none;white-space:nowrap;box-shadow:0 4px 14px #0003}
+</style>
+<section class="view" id="v-dash" hidden>
+  <div class="dhead"><div><h2 id="dTitle">Dashboard</h2><p id="dSub"></p></div>
+    <label class="fl"><span>Financial year</span><select class="sel" id="dFy"></select></label></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="card"><h2>Monthly billing <small id="mSub"></small></h2><div class="cols" id="mChart"></div><div class="cl" id="mLbl"></div></div>
+  <div class="dgrid">
+    <div class="card"><h2>Outstanding by age <small>days since invoice date</small></h2><div class="hb" id="dAge"></div></div>
+    <div class="card"><h2>Outstanding by customer</h2><div class="hb" id="dCust"></div></div>
+    <div class="card"><h2>Supplied by delivery place <small>quantity · value</small></h2><div class="hb" id="dPlace"></div></div>
+    <div class="card"><h2>Supplied by product <small>quantity · value</small></h2><div class="hb" id="dProd"></div></div>
+  </div>
+  <div class="card"><h2>Payments due <small>oldest first · click to open</small></h2><div class="scroll"><table class="tbl stack" id="dDue"></table></div></div>
+</section>
+<div id="tip" hidden></div>
 
 <!-- ================= INVOICES REGISTER ================= -->
 <style>
@@ -282,7 +336,6 @@ button,input,select,textarea{font:inherit;color:inherit}
     <div class="row">
       <button class="btn" id="eNew">New</button>
       <button class="btn" id="eDup">Duplicate</button>
-      <button class="btn pri" id="eSave">Save invoice</button>
     </div>
   </div>
   <div class="ctl">
@@ -361,6 +414,19 @@ button,input,select,textarea{font:inherit;color:inherit}
     </div>
   </div>
 </section>
+
+<style>
+.savebar{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -6px 20px #0000001a;padding:10px max(3vw,14px)}
+.savebar .in{max-width:1500px;margin:0 auto;display:flex;gap:10px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.savebar .st{font-size:14px}.savebar .st b{font-size:17px;font-variant-numeric:tabular-nums;margin-left:6px}
+.savebar .st span{color:var(--mute)}.savebar .st span.dirty{color:#b26b00;font-weight:600}
+body.has-bar{padding-bottom:84px}
+.kbd{font-size:12px;color:var(--mute)}
+</style>
+<div class="savebar" id="saveBar" hidden><div class="in">
+  <div class="st"><span id="sbState"></span> · <span id="sbNo"></span><b id="sbTot"></b></div>
+  <div class="row"><span class="kbd" id="sbKey">Ctrl+S</span><button class="btn" id="sbPdf">Download PDF</button><button class="btn pri" id="eSave">Save invoice</button></div>
+</div></div>
 
 <!-- ================= CUSTOMERS / PLACES / PRODUCTS ================= -->
 <style>
@@ -609,15 +675,15 @@ function invoice(S){
     if(d2){rows+=`<tr><td></td><td>${esc(x.it.desc)}</td></tr>`;cnt++}});
   while(cnt<7){rows+=E8;cnt++}
   const multi=k.rows.length>1;
-  const rp=`<table class="rp"><tr><td rowspan="${k.rows.length+1}">Rate Per Unit</td>${multi?'<td>Item</td>':''}<td>Rate before GST</td><td>SGST</td><td>CGST</td><td>Per Unit Rate inclusive of GST</td></tr>`+
+  const rp=`<table class="rp"><colgroup><col style="width:22.5%">${multi?'<col style="width:20%">':'<col style="width:18%"><col style="width:14%"><col style="width:14%"><col>'}</colgroup><tr><td rowspan="${k.rows.length+1}">Rate Per Unit</td>${multi?'<td>Item</td>':''}<td>Rate before GST</td><td>SGST</td><td>CGST</td><td>Per Unit Rate inclusive of GST</td></tr>`+
     k.rows.map(x=>`<tr>${multi?`<td>${esc(x.it.name)}</td>`:''}<td>${inr(x.base)}</td><td>${inr(x.half)}</td><td>${inr(x.half)}</td><td>${inr(x.r)}</td></tr>`).join('')+'</table>';
   return `<div class="page inv t-${esc(S.tpl||'classic')}">${title('TAX INVOICE',S)}
   ${headTable(c1,c2,supplierCol(S))}
   <div class="bar">Delivery at ${esc(S.delivery)}</div>
-  <table class="it"><colgroup><col style="width:6.7%"><col style="width:29.8%"><col style="width:9.9%"><col style="width:8%"><col style="width:8.8%"><col style="width:9.7%"><col style="width:13.4%"><col style="width:13.7%"></colgroup>
+  <table class="it"><colgroup><col style="width:6.7%"><col style="width:27.2%"><col style="width:9.9%"><col style="width:8%"><col style="width:8.8%"><col style="width:9.7%"><col style="width:16%"><col style="width:13.7%"></colgroup>
   <tr><th>SN</th><th>Item</th><th>HSN Code</th><th>Quantity</th><th>Unit</th><th>Rate</th><th>Inclusive of GST %</th><th class="amt">Amount</th></tr>${rows}</table>
   <div class="gap"></div>
-  <table class="tt"><colgroup><col style="width:18.2%"><col style="width:27.6%"><col style="width:27.1%"><col style="width:13.4%"><col style="width:13.7%"></colgroup>
+  <table class="tt"><colgroup><col style="width:22.5%"><col style="width:23.3%"><col style="width:24.5%"><col style="width:16%"><col style="width:13.7%"></colgroup>
   <tr><td>DELIVERY CHALLAN NO</td><td>${esc(S.dcNo)}</td><td class="r b">GRAND TOTAL</td><td></td><td class="gt">${inr(k.total)}</td></tr>
   <tr><td>VEHICLE NO</td><td>${esc(S.vehicle)}</td><td class="r">Inclusive of CGST</td><td>${k.pct}</td><td>${inr(k.cg)}</td></tr>
   <tr><td>EWAYBILL NO</td><td>${esc(S.eway)}</td><td class="r">Inclusive of SGST</td><td>${k.pct}</td><td>${inr(k.cg)}</td></tr>
@@ -641,7 +707,7 @@ function challan(S){
   <table class="it"><colgroup><col style="width:9%"><col style="width:57.2%"><col style="width:12.3%"><col style="width:10.3%"><col style="width:11.2%"></colgroup>
   <tr><th>SN</th><th>Item</th><th>HSN Code</th><th>Quantity</th><th>Unit</th></tr>${rows}</table>
   <div class="gap" style="height:40px"></div>
-  <table class="dcb"><colgroup><col style="width:19.9%"><col style="width:13%"><col style="width:67.1%"></colgroup>
+  <table class="dcb"><colgroup><col style="width:17%"><col style="width:19.5%"><col style="width:63.5%"></colgroup>
   <tr class="vl"><td>VEHICLE NO</td><td>${esc(S.vehicle)}</td><td rowspan="4" class="e"></td></tr>
   <tr class="vl"><td></td><td></td></tr>
   <tr class="vl"><td>EWAYBILL NO</td><td>${esc(S.eway)}</td></tr>
@@ -653,14 +719,16 @@ function challan(S){
 const page=(t,inv)=>t==='dc'?challan(inv):invoice(inv);
 
 /* ---------- navigation ---------- */
-let view='list';
+let view='dash';
 function show(v){
   view=v;
   document.querySelectorAll('#nav button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.v===v)||b.dataset.v===v&&b.setAttribute('aria-current','page'));
   document.querySelectorAll('#nav button').forEach(b=>{if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  $('v-dash').hidden=v!=='dash';$('saveBar').hidden=v!=='edit';document.body.classList.toggle('has-bar',v==='edit');
   $('v-list').hidden=v!=='list';$('v-edit').hidden=v!=='edit';$('v-settings').hidden=v!=='settings';
   $('v-crud').hidden=!['customers','places','products'].includes(v);
   if(v==='list')renderList();
+  if(v==='dash')renderDash();
   if(v==='edit'){if(!cur)newInvoice();else{fillEditor();renderPreview()}}
   if(SCH[v]){crudCol=v;crudSel=null;renderCrud()}
   if(v==='settings')fillSettings();
@@ -672,6 +740,66 @@ function chrome(){
   $('brandFirm').textContent=D.settings.firm||'Set your firm name in Settings';
   $('mode').querySelector('span').textContent=Store.mode==='cloud'?'Saved to this Claude page':GH.on()?('Saved in this browser · GitHub '+(GH.last?'synced '+GH.last:'sync on')):'Saved in this browser';
 }
+
+/* ---------- dashboard ---------- */
+const FYM=['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'];
+const days=s=>{const d=pd(s);if(!d)return 0;const t=new Date(),a=Date.UTC(d[0],d[1],d[2]),b=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate());return Math.max(0,Math.round((b-a)/864e5))};
+const short=n=>n>=1e7?'₹'+(n/1e7).toFixed(2)+' Cr':n>=1e5?'₹'+(n/1e5).toFixed(2)+' L':inr(n);
+function hbars(el,rows,emptyTxt){
+  if(!rows.length){el.innerHTML=`<p class="none">${emptyTxt}</p>`;return}
+  const mx=Math.max(...rows.map(r=>r.v))||1;
+  el.innerHTML=rows.map(r=>`<div class="hr" tabindex="0" data-tip="${esc(r.tip||r.label)}"><span class="lb" title="${esc(r.label)}">${esc(r.label)}</span><span class="tk"><i style="width:${(r.v/mx*100).toFixed(1)}%"></i></span><b>${esc(r.text)}${r.sub?` <small>${esc(r.sub)}</small>`:''}</b></div>`).join('');
+}
+function renderDash(){
+  const all=[...new Set(D.invoices.map(i=>fy(i.date)).filter(Boolean))].sort().reverse(),now=fy(today()),sel=$('dFy');
+  const prev=sel.value;
+  sel.innerHTML=all.map(y=>`<option value="${y}">FY ${y}</option>`).join('')+'<option value="">All years</option>';
+  sel.value=prev&&[...all,''].includes(prev)?prev:(all.includes(now)?now:(all[0]||''));
+  const y=sel.value,list=D.invoices.filter(i=>!y||fy(i.date)===y);
+  let tot=0,rec=0,out=0,nOut=0,mon=0;const mk=today().slice(0,7);
+  for(const i of list){const m=money(i);tot+=m.total;rec+=m.rec;out+=m.out;if(m.out>0)nOut++;if((i.date||'').startsWith(mk))mon+=m.total}
+  $('dTitle').textContent=list.length?`${short(tot)} billed${y?' in FY '+y:''}`:'No invoices yet';
+  $('dSub').textContent=list.length?`${list.length} invoice${list.length>1?'s':''} · ${short(out)} still to be received`:'Create your first invoice from the Invoices tab.';
+  const pc=tot?Math.round(rec/tot*100):0;
+  $('kpis').innerHTML=`<div class="kpi hero"><span>Billed</span><b>${inr(tot)}</b><small>${list.length} invoices</small></div>
+    <div class="kpi"><span>Received</span><b>${inr(rec)}</b><small>${pc}% collected</small><div class="meter"><i style="width:${pc}%"></i></div></div>
+    <div class="kpi due"><span>Outstanding</span><b>${inr(out)}</b><small>${nOut} invoice${nOut===1?'':'s'} unpaid</small></div>
+    <div class="kpi"><span>Billed this month</span><b>${inr(mon)}</b><small>${ML[new Date().getMonth()]} ${new Date().getFullYear()}</small></div>`;
+  // monthly
+  let mv=Array(12).fill(0),mc=Array(12).fill(0),y0;
+  if(y){y0=+y.slice(0,4);for(const i of list){const d=pd(i.date);if(!d)continue;const k=(d[1]+9)%12;mv[k]+=calc(i).total;mc[k]++}$('mSub').textContent='FY '+y}
+  else{const t=new Date();const start=new Date(t.getFullYear(),t.getMonth()-11,1);
+    for(const i of list){const d=pd(i.date);if(!d)continue;const k=(d[0]-start.getFullYear())*12+d[1]-start.getMonth();if(k>=0&&k<12){mv[k]+=calc(i).total;mc[k]++}}$('mSub').textContent='last 12 months'}
+  const labels=y?FYM:Array.from({length:12},(_,k)=>MS[(new Date().getMonth()+1+k)%12]);
+  const mx=Math.max(...mv)||1,top=mv.indexOf(Math.max(...mv));let last=-1;mv.forEach((v,k)=>{if(v>0)last=k});
+  $('mChart').innerHTML=mv.map((v,k)=>`<div class="col" tabindex="0" data-tip="${labels[k]}: ${inr(v)} · ${mc[k]} invoice${mc[k]===1?'':'s'}">${v>0&&(k===top||k===last)?`<em style="bottom:${(v/mx*100).toFixed(1)}%">${short(v)}</em>`:''}<i style="height:${(v/mx*100).toFixed(1)}%"></i></div>`).join('');
+  $('mLbl').innerHTML=labels.map(l=>`<span>${l}</span>`).join('');
+  // ageing
+  const B=[['0–30 days',0,30],['31–60 days',31,60],['61–90 days',61,90],['Over 90 days',91,1e9]].map(b=>({label:b[0],v:0,n:0,lo:b[1],hi:b[2]}));
+  for(const i of list){const o=money(i).out;if(!o)continue;const d=days(i.date),b=B.find(b=>d>=b.lo&&d<=b.hi);b.v+=o;b.n++}
+  hbars($('dAge'),B.filter(b=>b.v>0).map(b=>({label:b.label,v:b.v,text:inr(b.v),sub:`${b.n}`,tip:`${b.label}: ${inr(b.v)} across ${b.n} invoice${b.n===1?'':'s'}`})),'Nothing outstanding. Everything has been received.');
+  // by customer
+  const cm=new Map();for(const i of list){const o=money(i).out;if(!o)continue;const k=L(i.bill,0)+(L(i.bill,1)?', '+L(i.bill,1):'');cm.set(k,(cm.get(k)||0)+o)}
+  hbars($('dCust'),[...cm].sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,v])=>({label:k,v,text:inr(v)})),'Nothing outstanding.');
+  // by place / product
+  const pm=new Map(),qm=new Map();
+  for(const i of list){const k=calc(i);for(const x of k.rows){const pl=i.delivery||'—';const a=pm.get(pl)||{q:0,v:0,u:x.it.unit};a.q+=x.q;a.v+=x.amt;pm.set(pl,a);
+    const pn=x.it.name||'—';const b=qm.get(pn)||{q:0,v:0,u:x.it.unit};b.q+=x.q;b.v+=x.amt;qm.set(pn,b)}}
+  const toRows=m=>[...m].sort((a,b)=>b[1].v-a[1].v).slice(0,8).map(([k,a])=>({label:k,v:a.v,text:`${qty(a.q)} ${a.u||''}`,sub:short(a.v),tip:`${k}: ${qty(a.q)} ${a.u||''} · ${inr(a.v)}`}));
+  hbars($('dPlace'),toRows(pm),'No supplies yet.');hbars($('dProd'),toRows(qm),'No supplies yet.');
+  // due
+  const due=list.filter(i=>money(i).out>0).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+  $('dDue').innerHTML=!due.length?'<tbody><tr><td class="empty">No payments due.</td></tr></tbody>':
+    '<thead><tr><th>Invoice</th><th>Date</th><th>Delivery at</th><th class="n">Days</th><th class="n">Outstanding</th><th>Status</th></tr></thead><tbody>'+
+    due.map(i=>{const m=money(i),sc=i.status==='Part paid'?'Part':'Unpaid';return `<tr data-id="${esc(i.id)}"><td><b>${esc(i.invNo)}</b></td><td>${esc(fShort(i.date))}</td><td>${esc(i.delivery)}</td><td class="n">${days(i.date)}</td><td class="n">${inr(m.out)}</td><td><span class="pill ${sc}">${esc(i.status||'Unpaid')}</span></td></tr>`}).join('')+'</tbody>';
+}
+$('dFy').addEventListener('change',renderDash);
+$('dDue').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(!tr)return;const s=D.invoices.find(x=>x.id===tr.dataset.id);if(s){openInvoice(s);show('edit')}});
+{const tip=$('tip');
+ const showTip=t=>{tip.textContent=t.dataset.tip;tip.hidden=false;const r=t.getBoundingClientRect();tip.style.left=Math.min(innerWidth-tip.offsetWidth-8,Math.max(8,r.left+r.width/2-tip.offsetWidth/2))+'px';tip.style.top=Math.max(8,r.top-tip.offsetHeight-8)+'px'};
+ document.addEventListener('pointerover',e=>{const t=e.target.closest('[data-tip]');if(t)showTip(t);else tip.hidden=true});
+ document.addEventListener('focusin',e=>{const t=e.target.closest('[data-tip]');if(t)showTip(t);else tip.hidden=true});
+ addEventListener('scroll',()=>{tip.hidden=true},{passive:true});}
 
 /* ---------- invoices register ---------- */
 function fillFy(){
@@ -749,6 +877,8 @@ function state(){
   e.classList.toggle('dirty',dirty||!isSaved());
   $('nav').querySelector('[data-v=edit]').textContent='Invoice editor'+(dirty?' •':'');
   $('eDup').disabled=!isSaved();
+  $('sbState').textContent=!isSaved()?'Not saved yet':dirty?'Unsaved changes':'All changes saved';$('sbState').classList.toggle('dirty',dirty||!isSaved());
+  $('sbNo').textContent=(cur.invNo||'No number')+(cur.delivery?' · '+cur.delivery:'');$('sbTot').textContent=inr(calc(cur).total);
 }
 function itemsUI(){
   $('items').innerHTML=cur.items.map((it,i)=>`<div class="item" data-i="${i}">
@@ -774,6 +904,7 @@ function renderPreview(){
       st.textContent=`Stock after this invoice: ${qty(left)} ${p.unit||''}`;st.classList.toggle('neg',left<0)}else{st.textContent='';st.classList.remove('neg')}});
   const m=money(cur);
   $('paySum').innerHTML=`<span>Invoice total</span><b>${inr(m.total)}</b><span>Received</span><b>${inr(m.rec)}</b><span>Outstanding</span><b style="color:${m.out?'var(--red)':'inherit'}">${inr(m.out)}</b>`;
+  $('sbTot').textContent=inr(m.total);
   $('pvLbl').textContent=(docView==='dc'?'Delivery Challan':'Tax Invoice')+' · live A4 preview';
   fit();
 }
@@ -962,6 +1093,9 @@ $('bHtml').onclick=e=>run(e.currentTarget,async()=>{
 <style>${css}@page{size:A4;margin:0}body{margin:0;background:#8a948e;-webkit-print-color-adjust:exact;print-color-adjust:exact}.page{margin:24px auto;box-shadow:0 8px 30px #0004}.note{font:14px Arial;text-align:center;color:#fff;padding:14px}@media print{body{background:#fff}.note{display:none}.page{margin:0;box-shadow:none;break-after:page}}</style></head>
 <body><p class="note">Press Ctrl+P (Cmd+P on Mac) and choose “Save as PDF” or your printer. Page 1: Tax Invoice · Page 2: Delivery Challan.</p>${page('inv',cur)+page('dc',cur)}</body></html>`;
   await saveFile(`Invoice ${cur.invNo} and Challan ${cur.dcNo}.html`,html)});
+$('sbPdf').onclick=()=>$('bPdf').click();
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&view==='edit'){e.preventDefault();$('eSave').click()}});
+if(/Mac|iPhone|iPad/.test(navigator.platform))$('sbKey').textContent='⌘S';
 $('bPrint').onclick=()=>{$('printArea').innerHTML=page(docView,cur);window.print()};
 
 /* ---------- GitHub sync (copy hosted on GitHub only; token stays in this browser) ---------- */
@@ -1055,7 +1189,7 @@ async function start(){
   chrome();show(view);
   if(cur&&dirty)toast('Your unsaved invoice draft is in the Invoice editor');
 }
-(async()=>{chrome();show('list');await Store.init();chrome();await start();if(document.fonts)document.fonts.ready.then(fit)})();
+(async()=>{chrome();show('dash');await Store.init();chrome();await start();if(document.fonts)document.fonts.ready.then(fit)})();
 }
 </script>
 </body>
