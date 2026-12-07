@@ -253,6 +253,48 @@ button,input,select,textarea{font:inherit;color:inherit}
   <div class="card"><h2>Payments due <small>oldest first · click to open</small></h2><div class="scroll"><table class="tbl stack" id="dDue"></table></div></div>
 </section>
 <div id="tip" hidden></div>
+<style>
+.colpick{position:relative}
+.pop{position:absolute;right:0;top:calc(100% + 6px);z-index:15;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px #0003;padding:12px 14px;width:min(92vw,420px)}
+.ph{margin:0 0 8px;font-weight:600;font-size:14px}
+.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px}
+.ck{display:flex;gap:8px;align-items:center;font-size:14px;min-height:34px;cursor:pointer}
+.ck input{width:18px;height:18px;accent-color:#046136;flex:none!important}
+.sh{all:unset;cursor:pointer;white-space:nowrap}.sh:focus-visible{outline:2px solid #2f9e62}
+.tbl th[aria-sort=ascending],.tbl th[aria-sort=descending]{color:var(--ink)}
+.tbl tfoot td{font-weight:700;border-top:2px solid var(--line);border-bottom:0;white-space:nowrap}
+.tbl td{white-space:nowrap}.tbl td small{white-space:normal}
+@media(max-width:600px){.tbl.stack td{white-space:normal}.tbl.stack tfoot tr{display:grid}}
+.mu{color:var(--mute)}
+.modal{position:fixed;inset:0;z-index:30;background:#0b120ecc;display:flex;align-items:center;justify-content:center;padding:16px}
+.mbox{background:var(--bg);border-radius:16px;width:min(1240px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px #0006}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 18px;background:var(--panel);border-bottom:1px solid var(--line)}
+.mhead h2{margin:0;font-size:20px}.mhead p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.mtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 18px;background:var(--panel);border-bottom:1px solid var(--line)}
+.mbody{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px;padding:18px;overflow:auto}
+@media(max-width:860px){.mbody{grid-template-columns:minmax(0,1fr)}}
+.mbody dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 12px;font-size:14px;align-content:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.mbody dt{color:var(--mute)}.mbody dd{margin:0;text-align:right;overflow-wrap:anywhere}
+#pvStage{transform-origin:0 0;width:794px;position:absolute;left:0;top:0}
+#pvStage .page{box-shadow:0 2px 4px #0002,0 10px 28px #0002}
+.sp1{flex:1}
+</style>
+<div class="modal" id="pvModal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="pvTitle">
+  <div class="mhead"><div><h2 id="pvTitle"></h2><p id="pvMeta"></p></div>
+    <div class="row"><span class="mu" id="pvPos" style="font-size:13px"></span><button class="btn sm" id="pvPrev" type="button" aria-label="Previous invoice">‹ Prev</button><button class="btn sm" id="pvNext" type="button" aria-label="Next invoice">Next ›</button><button class="btn sm" id="pvClose" type="button">Close</button></div></div>
+  <div class="mtools">
+    <div class="seg"><label><input type="radio" name="pvdoc" value="inv">Tax Invoice</label><label><input type="radio" name="pvdoc" value="dc">Delivery Challan</label></div>
+    <span class="sp1"></span>
+    <button class="btn pri" id="pvEdit" type="button">Edit</button>
+    <button class="btn" id="pvPrint" type="button" hidden>Print</button>
+    <button class="btn" id="pvPdf" type="button">Download PDF</button>
+    <button class="btn" id="pvBoth" type="button">Invoice + Challan PDF</button>
+    <button class="btn" id="pvPaid" type="button">Mark as paid</button>
+    <button class="btn" id="pvDup" type="button">Duplicate</button>
+    <button class="btn warn" id="pvDel" type="button">Delete</button>
+  </div>
+  <div class="mbody"><dl id="pvInfo"></dl><div class="fit" id="pvFit"><div id="pvStage"></div></div></div>
+</div></div>
 
 <!-- ================= INVOICES REGISTER ================= -->
 <style>
@@ -286,6 +328,7 @@ button,input,select,textarea{font:inherit;color:inherit}
       <input class="sel" id="q" type="search" placeholder="Search number, customer, order no., delivery place…">
       <select class="sel" id="fFy"></select>
       <select class="sel" id="fSt"><option value="">All statuses</option><option>Unpaid</option><option>Part paid</option><option>Paid</option></select>
+      <div class="colpick"><button class="btn" id="bCols" type="button" aria-expanded="false" aria-controls="colPop">Columns</button><div class="pop" id="colPop" hidden></div></div>
       <button class="btn" id="bCsv">Export CSV</button>
       <button class="btn pri" id="bNew">+ New invoice</button>
     </div>
@@ -794,7 +837,7 @@ function renderDash(){
     due.map(i=>{const m=money(i),sc=i.status==='Part paid'?'Part':'Unpaid';return `<tr data-id="${esc(i.id)}"><td><b>${esc(i.invNo)}</b></td><td>${esc(fShort(i.date))}</td><td>${esc(i.delivery)}</td><td class="n">${days(i.date)}</td><td class="n">${inr(m.out)}</td><td><span class="pill ${sc}">${esc(i.status||'Unpaid')}</span></td></tr>`}).join('')+'</tbody>';
 }
 $('dFy').addEventListener('change',renderDash);
-$('dDue').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(!tr)return;const s=D.invoices.find(x=>x.id===tr.dataset.id);if(s){openInvoice(s);show('edit')}});
+$('dDue').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(!tr)return;openPreview(tr.dataset.id,[...$('dDue').querySelectorAll('tbody tr[data-id]')].map(r=>r.dataset.id))});
 {const tip=$('tip');
  const showTip=t=>{tip.textContent=t.dataset.tip;tip.hidden=false;const r=t.getBoundingClientRect();tip.style.left=Math.min(innerWidth-tip.offsetWidth-8,Math.max(8,r.left+r.width/2-tip.offsetWidth/2))+'px';tip.style.top=Math.max(8,r.top-tip.offsetHeight-8)+'px'};
  document.addEventListener('pointerover',e=>{const t=e.target.closest('[data-tip]');if(t)showTip(t);else tip.hidden=true});
@@ -812,17 +855,58 @@ function filtered(){
   return D.invoices.filter(i=>(!y||fy(i.date)===y)&&(!st||i.status===st)&&(!q||[i.invNo,i.dcNo,i.ordNo,i.delivery,...(i.bill||[]),...(i.ship||[])].join(' ').toLowerCase().includes(q)))
     .sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.invNo||'').localeCompare(a.invNo||''));
 }
+const tq=i=>(i.items||[]).reduce((a,x)=>a+num(x.qty),0);
+const COLDEF=[
+  {k:'inv',l:'Invoice no.',v:i=>i.invNo,b:1,on:1,fix:1},
+  {k:'dc',l:'Challan no.',v:i=>i.dcNo,on:1},
+  {k:'date',l:'Date',v:i=>fShort(i.date),s:i=>i.date||'',on:1},
+  {k:'bill',l:'Bill to',v:i=>L(i.bill,0),sub:i=>L(i.bill,1)},
+  {k:'bgst',l:'Buyer GST',v:i=>i.billGst},
+  {k:'ship',l:'Ship to',v:i=>L(i.ship,1)||L(i.ship,0)},
+  {k:'del',l:'Delivery at',v:i=>i.delivery,on:1},
+  {k:'ord',l:'Order no.',v:i=>i.ordNo,on:1},
+  {k:'ordd',l:'Order date',v:i=>fShort(i.ordDate),s:i=>i.ordDate||''},
+  {k:'sch',l:'Scheme',v:i=>i.scheme},
+  {k:'item',l:'Items',v:i=>(i.items||[]).map(x=>x.name).filter(Boolean).join(', ')},
+  {k:'qty',l:'Quantity',v:i=>qty(tq(i)),s:tq,n:1,on:1,sum:tq,fmt:qty},
+  {k:'veh',l:'Vehicle no.',v:i=>i.vehicle,on:1},
+  {k:'eway',l:'E-way bill no.',v:i=>i.eway,on:1},
+  {k:'tax',l:'Taxable value',v:i=>inr(calc(i).taxable),s:i=>calc(i).taxable,n:1,sum:i=>calc(i).taxable,fmt:inr},
+  {k:'cgst',l:'CGST',v:i=>inr(calc(i).cg),s:i=>calc(i).cg,n:1,sum:i=>calc(i).cg,fmt:inr},
+  {k:'sgst',l:'SGST',v:i=>inr(calc(i).cg),s:i=>calc(i).cg,n:1,sum:i=>calc(i).cg,fmt:inr},
+  {k:'tot',l:'Total',v:i=>inr(calc(i).total),s:i=>calc(i).total,n:1,on:1,sum:i=>calc(i).total,fmt:inr},
+  {k:'rec',l:'Received',v:i=>inr(money(i).rec),s:i=>money(i).rec,n:1,sum:i=>money(i).rec,fmt:inr},
+  {k:'out',l:'Outstanding',v:i=>{const o=money(i).out;return o?inr(o):'—'},s:i=>money(i).out,n:1,on:1,sum:i=>money(i).out,fmt:inr},
+  {k:'st',l:'Status',v:i=>i.status||'Unpaid',pill:1,on:1},
+  {k:'pdon',l:'Received on',v:i=>fShort(i.paidOn),s:i=>i.paidOn||''},
+  {k:'ref',l:'Payment ref.',v:i=>i.payRef},
+  {k:'notes',l:'Notes',v:i=>i.notes}
+];
+const CKEY='eama-invoice-columns';
+let colsOn=new Set(COLDEF.filter(c=>c.on).map(c=>c.k)),sortK='',sortDir=-1;
+try{const c=JSON.parse(localStorage.getItem(CKEY)||'null');if(Array.isArray(c)&&c.length)colsOn=new Set(c)}catch(e){}
+colsOn.add('inv');
+const saveCols=()=>{try{localStorage.setItem(CKEY,JSON.stringify([...colsOn]))}catch(e){}};
+function colPop(){
+  $('colPop').innerHTML='<p class="ph">Show columns</p><div class="cg">'+COLDEF.map(c=>`<label class="ck"><input type="checkbox" data-col="${c.k}"${colsOn.has(c.k)?' checked':''}${c.fix?' disabled':''}> ${c.l}</label>`).join('')+
+    '</div><div class="row" style="margin-top:10px"><button class="btn sm" id="colAll" type="button">Show all</button><button class="btn sm" id="colDef" type="button">Default</button></div>';
+}
 function renderList(){
   fillFy();
-  const list=filtered();let tot=0,rec=0,out=0;
+  let list=filtered();let tot=0,rec=0,out=0;
   for(const i of list){const m=money(i);tot+=m.total;rec+=m.rec;out+=m.out}
   $('stats').innerHTML=[['Invoices',list.length],['Billed',inr(tot)],['Received',inr(rec)],['Outstanding',inr(out),'out']].map(s=>`<div class="stat ${s[2]||''}"><span>${s[0]}</span><b>${s[1]}</b></div>`).join('');
   if(!Store.ok){$('invTbl').innerHTML='<tbody><tr><td class="empty">Loading your invoices…</td></tr></tbody>';return}
   if(!list.length){$('invTbl').innerHTML=`<tbody><tr><td class="empty">${D.invoices.length?'No invoices match these filters.':'No invoices yet. Click “New invoice” to make your first one.'}</td></tr></tbody>`;return}
-  $('invTbl').innerHTML='<thead><tr><th>Invoice</th><th>Date</th><th>Bill to</th><th>Delivery at</th><th>Order no.</th><th class="n">Total</th><th class="n">Outstanding</th><th>Status</th><th></th></tr></thead><tbody>'+
-    list.map(i=>{const m=money(i),sc=i.status==='Part paid'?'Part':esc(i.status||'Unpaid');
-      return `<tr data-id="${esc(i.id)}"><td><b>${esc(i.invNo)}</b><br><small style="color:var(--mute)">${esc(i.dcNo)}</small></td><td>${esc(fShort(i.date))}</td><td>${esc(L(i.bill,0))}<br><small style="color:var(--mute)">${esc(L(i.bill,1))}</small></td><td>${esc(i.delivery)}</td><td><small>${esc(i.ordNo)}</small></td><td class="n">${inr(m.total)}</td><td class="n">${m.out?inr(m.out):'—'}</td><td><span class="pill ${sc}">${esc(i.status||'Unpaid')}</span></td>
-      <td class="n"><button class="btn sm" data-dup="${esc(i.id)}">Duplicate</button> <button class="btn sm warn" data-del="${esc(i.id)}">Delete</button></td></tr>`}).join('')+'</tbody>';
+  const cols=COLDEF.filter(c=>colsOn.has(c.k));
+  if(sortK){const c=COLDEF.find(c=>c.k===sortK);if(c){const f=c.s||c.v;list=[...list].sort((a,b)=>{const x=f(a),y=f(b);return (typeof x==='number'?x-y:String(x||'').localeCompare(String(y||''),'en',{numeric:true}))*sortDir})}}
+  listIds=list.map(i=>i.id);
+  const head='<thead><tr>'+cols.map(c=>`<th class="${c.n?'n':''}" aria-sort="${sortK===c.k?(sortDir>0?'ascending':'descending'):'none'}"><button class="sh" data-sort="${c.k}" type="button">${c.l}<span>${sortK===c.k?(sortDir>0?' ▲':' ▼'):''}</span></button></th>`).join('')+'</tr></thead>';
+  const body='<tbody>'+list.map(i=>`<tr data-id="${esc(i.id)}" tabindex="0">`+cols.map(c=>{const v=c.v(i);
+      const inner=c.pill?`<span class="pill ${v==='Part paid'?'Part':esc(v)}">${esc(v)}</span>`:c.b?`<b>${esc(v)}</b>`:esc(v)+(c.sub&&c.sub(i)?`<br><small class="mu">${esc(c.sub(i))}</small>`:'');
+      return `<td class="${c.n?'n':''}" data-l="${esc(c.l)}">${inner}</td>`}).join('')+'</tr>').join('')+'</tbody>';
+  const sums=cols.some(c=>c.sum)?'<tfoot><tr>'+cols.map((c,j)=>`<td class="${c.n?'n':''}" data-l="${esc(c.l)}">${c.sum?c.fmt(list.reduce((a,i)=>a+c.sum(i),0)):j===0?`Total · ${list.length}`:''}</td>`).join('')+'</tr></tfoot>':'';
+  $('invTbl').innerHTML=head+body+sums;
 }
 ['q','fFy','fSt'].forEach(id=>$(id).addEventListener('input',renderList));
 $('bNew').onclick=()=>{newInvoice();show('edit')};
@@ -832,13 +916,60 @@ function twoStep(btn,key,label,fn){
   armed.set(key,1);const old=btn.textContent;btn.textContent=label;
   setTimeout(()=>{if(armed.get(key)){armed.delete(key);if(btn.isConnected)btn.textContent=old}},4000);
 }
+let listIds=[];
 $('invTbl').addEventListener('click',e=>{
-  const dup=e.target.closest('[data-dup]'),del=e.target.closest('[data-del]');
-  if(dup){e.stopPropagation();const s=D.invoices.find(x=>x.id===dup.dataset.dup);if(s){duplicate(s);show('edit')}return}
-  if(del){e.stopPropagation();const id=del.dataset.del,inv=D.invoices.find(x=>x.id===id);
-    twoStep(del,'del'+id,'Confirm delete',async()=>{try{await Store.del('invoices',id);if(cur&&cur.id===id)cur=null;renderList();toast(`Deleted ${inv?inv.invNo:'invoice'}`)}catch(er){toast(failMsg(er))}});return}
-  const tr=e.target.closest('tr[data-id]');if(tr){const s=D.invoices.find(x=>x.id===tr.dataset.id);if(s){openInvoice(s);show('edit')}}
+  const sh=e.target.closest('[data-sort]');
+  if(sh){const k=sh.dataset.sort;if(sortK===k)sortDir=-sortDir;else{sortK=k;sortDir=COLDEF.find(c=>c.k===k).n?-1:1}renderList();return}
+  const tr=e.target.closest('tbody tr[data-id]');if(tr)openPreview(tr.dataset.id,listIds);
 });
+$('invTbl').addEventListener('keydown',e=>{if(e.key==='Enter'){const tr=e.target.closest('tbody tr[data-id]');if(tr)openPreview(tr.dataset.id,listIds)}});
+$('bCols').onclick=e=>{e.stopPropagation();const p=$('colPop'),o=p.hidden;if(o)colPop();p.hidden=!o;$('bCols').setAttribute('aria-expanded',String(o))};
+$('colPop').addEventListener('click',e=>{e.stopPropagation();
+  if(e.target.id==='colAll'){COLDEF.forEach(c=>colsOn.add(c.k));saveCols();colPop();renderList()}
+  if(e.target.id==='colDef'){colsOn=new Set(COLDEF.filter(c=>c.on).map(c=>c.k));saveCols();colPop();renderList()}});
+$('colPop').addEventListener('change',e=>{const k=e.target.dataset.col;if(!k)return;if(e.target.checked)colsOn.add(k);else colsOn.delete(k);colsOn.add('inv');saveCols();renderList()});
+document.addEventListener('click',()=>{if(!$('colPop').hidden){$('colPop').hidden=true;$('bCols').setAttribute('aria-expanded','false')}});
+
+/* ---------- invoice preview ---------- */
+let pv=null,pvDoc='inv',pvIds=[],pvBack=null;
+function openPreview(id,ids){
+  pv=D.invoices.find(x=>x.id===id);if(!pv)return;
+  pvIds=ids&&ids.length?ids:[id];pvBack=document.activeElement;
+  $('pvModal').hidden=false;document.body.style.overflow='hidden';renderPv();$('pvClose').focus();
+}
+function closePv(){$('pvModal').hidden=true;document.body.style.overflow='';pv=null;if(pvBack&&pvBack.focus)pvBack.focus()}
+function renderPv(){
+  const i=pv,m=money(i),k=calc(i),ix=pvIds.indexOf(i.id);
+  $('pvTitle').textContent='Invoice '+(i.invNo||'');
+  $('pvMeta').textContent=[fShort(i.date),i.delivery,i.status||'Unpaid'].filter(Boolean).join(' · ');
+  $('pvPrev').disabled=ix<=0;$('pvNext').disabled=ix<0||ix>=pvIds.length-1;
+  $('pvPos').textContent=pvIds.length>1?`${ix+1} of ${pvIds.length}`:'';
+  document.querySelectorAll('#pvModal input[name=pvdoc]').forEach(r=>{r.checked=r.value===pvDoc});
+  const sc=i.status==='Part paid'?'Part':(i.status||'Unpaid');
+  const rows=[['Status',`<span class="pill ${esc(sc)}">${esc(i.status||'Unpaid')}</span>`],['Total',inr(m.total)],['Received',inr(m.rec)],['Outstanding',m.out?`<b style="color:var(--red)">${inr(m.out)}</b>`:'—'],
+    ['Challan no.',esc(i.dcNo)],['Order no.',esc(i.ordNo)],['Order date',esc(fShort(i.ordDate))],['Quantity',esc(qty(tq(i)))+' '+esc((i.items[0]||{}).unit||'')],
+    ['Vehicle no.',esc(i.vehicle)||'—'],['E-way bill no.',esc(i.eway)||'—'],['Ship to',esc([L(i.ship,1),L(i.ship,2)].filter(Boolean).join(', '))],
+    ['Received on',esc(fShort(i.paidOn))||'—'],['Payment ref.',esc(i.payRef)||'—'],['Notes',esc(i.notes)||'—']];
+  $('pvInfo').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
+  $('pvPaid').hidden=i.status==='Paid';
+  $('pvStage').innerHTML=page(pvDoc,i);pvFit();
+}
+function pvFit(){const f=$('pvFit'),st=$('pvStage'),pg=st.firstElementChild;if(!pg||!f.clientWidth)return;const sc=Math.min(1,(f.clientWidth-2)/794);st.style.transform=`scale(${sc})`;f.style.height=Math.ceil(pg.offsetHeight*sc)+'px'}
+const pro=new ResizeObserver(pvFit);pro.observe($('pvFit'));
+const pvGo=d=>{const ix=pvIds.indexOf(pv.id)+d;if(ix<0||ix>=pvIds.length)return;const n=D.invoices.find(x=>x.id===pvIds[ix]);if(n){pv=n;renderPv()}};
+$('pvClose').onclick=closePv;$('pvPrev').onclick=()=>pvGo(-1);$('pvNext').onclick=()=>pvGo(1);
+$('pvModal').addEventListener('click',e=>{if(e.target.id==='pvModal')closePv()});
+$('pvModal').addEventListener('change',e=>{if(e.target.name==='pvdoc'){pvDoc=e.target.value;renderPv()}});
+document.addEventListener('keydown',e=>{if($('pvModal').hidden)return;
+  if(e.key==='Escape')closePv();
+  else if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))pvGo(e.key==='ArrowLeft'?-1:1)});
+$('pvEdit').onclick=()=>{const go=()=>{openInvoice(pv);closePv();show('edit')};
+  if(dirty&&cur&&cur.id!==pv.id){twoStep($('pvEdit'),'pvedit','Discard editor changes?',go);return}go()};
+$('pvDup').onclick=()=>{const s=pv;closePv();duplicate(s);show('edit')};
+$('pvPaid').onclick=async()=>{const n=clone(pv);n.status='Paid';n.received=String(calc(n).total);if(!n.paidOn)n.paidOn=today();n.updated=new Date().toISOString();
+  try{await Store.put('invoices',n);pv=n;if(cur&&cur.id===n.id&&!dirty)cur=clone(n);renderPv();renderList();toast(`${n.invNo} marked as paid`)}catch(er){toast(failMsg(er))}};
+$('pvDel').onclick=()=>{const i=pv;twoStep($('pvDel'),'pvdel'+i.id,'Confirm delete',async()=>{try{await Store.del('invoices',i.id);if(cur&&cur.id===i.id){cur=null;dirty=false;stashDraft()}closePv();renderList();if(view==='dash')renderDash();toast(`Deleted ${i.invNo}`)}catch(er){toast(failMsg(er))}})};
+
 $('bCsv').onclick=()=>{
   const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
   const head=['Invoice No','Date','Challan No','Bill To','Buyer GST','Order No','Order Date','Scheme','Delivery At','Taxable Value','CGST','SGST','Total','Status','Received','Outstanding','Received On','Reference'];
@@ -1062,10 +1193,10 @@ async function libs(){
   if(!window.html2canvas)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
   if(!window.jspdf)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
 }
-async function makePdf(types){
+async function makePdf(types,inv){inv=inv||cur;
   await libs();try{await document.fonts.ready}catch(e){}
   const box=document.createElement('div');box.style.cssText='position:fixed;left:-20000px;top:0;width:794px;background:#fff';
-  box.innerHTML=types.map(t=>page(t,cur)).join('');document.body.appendChild(box);
+  box.innerHTML=types.map(t=>page(t,inv)).join('');document.body.appendChild(box);
   const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',compress:true});let first=true;
   try{
     for(const el of box.children){
@@ -1096,6 +1227,10 @@ $('bHtml').onclick=e=>run(e.currentTarget,async()=>{
 $('sbPdf').onclick=()=>$('bPdf').click();
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&view==='edit'){e.preventDefault();$('eSave').click()}});
 if(/Mac|iPhone|iPad/.test(navigator.platform))$('sbKey').textContent='⌘S';
+$('pvPdf').onclick=e=>run(e.currentTarget,async()=>{const i=pv;saveFile(pvDoc==='dc'?`Delivery Challan ${i.dcNo}.pdf`:`Tax Invoice ${i.invNo}.pdf`,await makePdf([pvDoc],i))});
+$('pvBoth').onclick=e=>run(e.currentTarget,async()=>{const i=pv;saveFile(`Invoice ${i.invNo} and Challan ${i.dcNo}.pdf`,await makePdf(['inv','dc'],i))});
+if(!inClaude)$('pvPrint').hidden=false;
+$('pvPrint').onclick=()=>{$('printArea').innerHTML=page(pvDoc,pv);window.print()};
 $('bPrint').onclick=()=>{$('printArea').innerHTML=page(docView,cur);window.print()};
 
 /* ---------- GitHub sync (copy hosted on GitHub only; token stays in this browser) ---------- */
