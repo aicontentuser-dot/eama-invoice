@@ -890,7 +890,7 @@ body.has-bar{padding-bottom:84px}
 
 <!-- ================= CUSTOMERS / PLACES / PRODUCTS ================= -->
 <style>
-.crud{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px;align-items:start}
+.crud.open{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}.crud{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
 @media(max-width:1000px){.crud{grid-template-columns:minmax(0,1fr)}}
 .crud .filters input{flex:1 1 200px}
 </style>
@@ -905,8 +905,8 @@ body.has-bar{padding-bottom:84px}
       <div class="filters"><input class="sel" id="cq" type="search" placeholder="Search…"><button class="btn pri" id="cNew">+ Add</button></div>
       <div class="scroll"><table class="tbl stack" id="cTbl"></table></div>
     </div>
-    <div class="card" id="cFormCard">
-      <h2 id="cFormTitle"></h2>
+    <div class="card" id="cFormCard" hidden>
+      <h2><span id="cFormTitle"></span><button class="btn sm" id="cClose" type="button" aria-label="Close the form">Close</button></h2>
       <div class="fg" id="cForm"></div>
       <div class="row" style="margin-top:12px"><button class="btn pri" id="cSave">Save</button><button class="btn warn" id="cDel">Delete</button></div>
       <div class="chk" id="cChk" style="margin-top:10px"></div>
@@ -1251,7 +1251,7 @@ function show(v){
   if(v==='edit'){if(!cur)newInvoice();else{fillEditor();renderPreview()}}
   if(ed)sbUpdate();
   navDraft();
-  if(SCH[v]){crudCol=v;crudSel=null;renderCrud()}
+  if(SCH[v]){crudCol=v;crudSel=null;crudOpen=false;renderCrud()}
   if(v==='settings')fillSettings();
   window.scrollTo(0,0);
 }
@@ -1670,7 +1670,8 @@ const SCH={
       if(!/\{month\}/.test(l.desc||''))o.push({lv:'info',t:'Description has no {month}: every month’s invoice will read the same.'});return o},
     used:l=>D.invoices.filter(x=>x.leaseId===l.id).length}
 };
-let crudCol='customers',crudSel=null;
+let crudCol='customers',crudSel=null,crudOpen=false;
+function crudShow(b){crudOpen=b;if(!b)crudSel=null;renderCrud();if(b&&innerWidth<1000)$('cFormCard').scrollIntoView({behavior:'smooth',block:'start'})}
 function renderCrud(){
   const S=SCH[crudCol],q=$('cq').value.trim().toLowerCase();
   $('cTitle').textContent=S.t;$('cSub').textContent=S.sub||'';$('cNew').textContent='+ Add '+S.one;
@@ -1688,13 +1689,14 @@ function renderCrud(){
     else inp=`<input data-f="${k}" value="${esc(v)}"${['rate','gst','stock','amount','day','dueDays','totalRent','sharePct'].includes(k)?' inputmode="decimal"':''}>`;
     return `<label class="fl ${w?'w':''}"><span>${l}</span>${inp}</label>`}).join('');
   $('cChk').innerHTML=S.chk&&crudSel?chkHtml(S.chk(x)):'';renderLeaseExtra();
-  $('cDel').hidden=!crudSel;
+  $('cDel').hidden=!crudSel;$('cFormCard').hidden=!crudOpen;document.querySelector('#v-crud .crud').classList.toggle('open',crudOpen);
   const u=crudSel?S.used(x):0;
   $('cHint').textContent=crudSel&&u?`Used on saved invoices — editing here won’t change those invoices.`:crudCol==='products'?'Fill either rate — the other is worked out from the GST %. Govt-supply invoices use the rate incl. GST, standard invoices the rate before GST. In stock = opening + bought (Purchases) − sold.':crudCol==='leases'?'Tick and make invoices above. Changing a tenancy doesn’t change invoices already made.':'';
 }
 $('cq').addEventListener('input',renderCrud);
-$('cTbl').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(!tr)return;crudSel=tr.dataset.id;renderCrud();if(innerWidth<1000)$('cFormCard').scrollIntoView({behavior:'smooth'})});
-$('cNew').onclick=()=>{crudSel=null;renderCrud();const i=$('cForm').querySelector('input');if(i)i.focus()};
+$('cTbl').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(!tr)return;if(crudOpen&&crudSel===tr.dataset.id){crudShow(false);return}crudSel=tr.dataset.id;crudShow(true)});
+$('cNew').onclick=()=>{crudSel=null;crudShow(true);const i=$('cForm').querySelector('input,select');if(i)i.focus()};
+$('cClose').onclick=()=>crudShow(false);
 $('cSave').onclick=async()=>{
   const S=SCH[crudCol],o=crudSel?clone(D[crudCol].find(r=>r.id===crudSel)):{id:uid(crudCol[0]+'-')};
   $('cForm').querySelectorAll('[data-f]').forEach(el=>{o[el.dataset.f]=el.tagName==='TEXTAREA'?el.value:el.value.trim()});
@@ -1703,9 +1705,9 @@ $('cSave').onclick=async()=>{
   if(crudCol==='leases'){for(const k of ['amount','gst','day','dueDays','seq'])o[k]=num(o[k]);o.roundOff=String(o.roundOff||'').trim()}
   if(S.chk){const e=S.chk(o).filter(c=>c.lv==='err');if(e.length){toast(e[0].t);return}}
   if(!String(o[S.f[0][0]]||'').trim()){toast('Fill in the first field');return}
-  try{await Store.put(crudCol,o);crudSel=o.id;renderCrud();toast('Saved')}catch(er){toast(failMsg(er))}
+  try{await Store.put(crudCol,o);crudShow(false);toast('Saved')}catch(er){toast(failMsg(er))}
 };
-$('cDel').onclick=()=>twoStep($('cDel'),'cdel'+crudSel,'Confirm delete',async()=>{try{await Store.del(crudCol,crudSel);crudSel=null;renderCrud();toast('Deleted')}catch(er){toast(failMsg(er))}});
+$('cDel').onclick=()=>twoStep($('cDel'),'cdel'+crudSel,'Confirm delete',async()=>{try{await Store.del(crudCol,crudSel);crudShow(false);toast('Deleted')}catch(er){toast(failMsg(er))}});
 
 /* ---------- settings & backup ---------- */
 let sDraft=null;
@@ -2925,7 +2927,8 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape'||e.defaultPrevented)
   if(open.length){const m=open[open.length-1];if(m.id==='pvModal')return;const bs=[...m.querySelectorAll('.mhead .btn')],c=bs.find(x=>/close/i.test(x.id)||/^close$/i.test(x.textContent.trim()))||bs[bs.length-1];if(c){e.preventDefault();c.click()}return}
   if(document.activeElement&&document.activeElement.tagName==='SELECT')return;
   if(view==='edit'||view==='redit'){e.preventDefault();if(document.activeElement)document.activeElement.blur();show('list');toast((view==='edit'?dirty:rdirty)?'Unsaved changes kept — open “Unsaved draft” to continue':'Back to invoices')}
-  else if(view==='cons'){e.preventDefault();$('kBack').click()}});
+  else if(view==='cons'){e.preventDefault();$('kBack').click()}
+  else if(SCH[view]&&crudOpen){e.preventDefault();crudShow(false)}});
 
 /* ================= nav badges ================= */
 function navBadges(){const set=(v,n,t)=>{const b=document.querySelector(`#nav [data-v=${v}]`);if(!b)return;let s=b.querySelector('.nb');if(!n){if(s)s.remove();return}if(!s){s=document.createElement('i');s.className='nb';b.appendChild(s)}s.textContent=n;s.title=t};
