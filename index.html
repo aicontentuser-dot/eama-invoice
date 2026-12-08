@@ -211,6 +211,29 @@ button,input,select,textarea{font:inherit;color:inherit}
 .page .si-sign{text-align:right;margin-top:10px}
 .page .si-sign.l{text-align:left}
 .page .si-sign .sp{height:46px}
+
+/* --- Consolidated invoice --- */
+.page.cs .cs-sch{margin:0;border:1px solid var(--ln);border-top:0;font-weight:400;text-align:left}
+.page.cs table.cs-it,.page.cs table.cs-dc{margin-top:12px}
+.page.cs .cs-it th,.page.cs .cs-it td,.page.cs .cs-dc th,.page.cs .cs-dc td{border:1px solid var(--ln);padding:3px 6px;height:24px}
+.page.cs .cs-it th,.page.cs .cs-dc th{font-weight:700;text-align:center;white-space:nowrap}
+.page.cs .n{text-align:right;white-space:nowrap}.page.cs .c{text-align:center}.page.cs .r{text-align:right}
+.page.cs .cs-it tr.tot td{border-top:1.5px solid var(--ln)}
+.page.cs .cs-it tr.gt td{font-size:1.07em}
+.page.cs .cs-dc{width:84%;margin-left:auto;margin-right:auto}
+.page.cs .cs-dc th.cap{font-size:1.02em}
+.page.cs .cs-note{margin-top:10px}
+.page.cs .cs-sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:34px}
+.page.cs .cs-sig>div{text-align:right}.page.cs .cs-sig .sp{height:46px}
+.page.t-classic.cs .cs-it th,.page.t-classic.cs .cs-dc th{background:#f3f5f4}
+.page.t-green.cs .cs-it th,.page.t-green.cs .cs-dc th{background:#046136;color:#fff;border-color:#046136}
+.page.t-green.cs .cs-it tr.gt td,.page.t-green.cs .cs-dc tr.tot td{background:var(--soft)}
+.page.t-heritage.cs .cs-it th,.page.t-heritage.cs .cs-dc th{font-variant:small-caps;border-bottom:3px double var(--ln)}
+.page.t-heritage.cs .cs-it,.page.t-heritage.cs .cs-dc{border:3px double var(--ln)}
+.page.t-modern.cs .cs-it th,.page.t-modern.cs .cs-it td,.page.t-modern.cs .cs-dc th,.page.t-modern.cs .cs-dc td{border:0;border-bottom:1px solid var(--ln)}
+.page.t-modern.cs .cs-it th,.page.t-modern.cs .cs-dc th{color:#046136;border-bottom:2px solid #046136}
+.page.t-modern.cs .cs-it tr.gt td{color:#046136;border-bottom:2px solid #046136}
+.page.t-modern.cs .cs-sch{border:0}
 </style>
 </head>
 <body>
@@ -297,6 +320,7 @@ button,input,select,textarea{font:inherit;color:inherit}
     <button data-v="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M9 11h6M9 15h6M9 7h3"/></svg><span>Invoices</span></button>
     <button data-v="edit" class="draft" hidden id="navDraft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg><span>Unsaved draft</span></button>
     <button data-v="leases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15l2.5 2.5L16 13"/></svg><span>Monthly rent</span></button>
+    <button data-v="orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 6H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-2"/><path d="M9 12h6M9 16h4"/></svg><span>Orders &amp; consolidated</span></button>
     <p class="grp">Buying</p>
     <button data-v="purch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.2a1 1 0 0 0 1-.8L20 8H7"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span>Purchases</span></button>
     <p class="grp">Records</p>
@@ -409,6 +433,7 @@ button,input,select,textarea{font:inherit;color:inherit}
     <button class="btn" id="pvPrint" type="button" hidden>Print</button>
     <button class="btn" id="pvPdf" type="button">Download PDF</button>
     <button class="btn" id="pvBoth" type="button">Invoice + Challan PDF</button>
+    <button class="btn" id="pvPack" type="button">Delivery pack</button>
     <button class="btn" id="pvPaid" type="button">Mark as paid</button>
     <button class="btn" id="pvDup" type="button">Duplicate</button>
     <button class="btn warn" id="pvDel" type="button">Delete</button>
@@ -455,7 +480,7 @@ button,input,select,textarea{font:inherit;color:inherit}
       <button class="btn" id="bCsv">Export CSV</button>
 
     </div>
-    <div class="bulk" id="bulk" hidden><b id="bulkN"></b><button class="btn sm pri" id="bulkPaid" type="button">Mark as paid</button><button class="btn sm" id="bulkCsv" type="button">Export these</button><button class="btn sm" id="bulkClr" type="button">Clear</button></div>
+    <div class="bulk" id="bulk" hidden><b id="bulkN"></b><button class="btn sm pri" id="bulkPaid" type="button">Mark as paid</button><button class="btn sm" id="bulkCons" type="button">Consolidated invoice</button><button class="btn sm" id="bulkCsv" type="button">Export these</button><button class="btn sm" id="bulkClr" type="button">Clear</button></div>
     <div class="scroll"><table class="tbl stack" id="invTbl"></table></div>
   </div>
 </section>
@@ -693,6 +718,104 @@ body.has-bar{padding-bottom:84px}
     <div class="scroll"><table class="tbl stack" id="pTbl"></table></div>
   </div>
 </section>
+
+<!-- ================= ORDERS ================= -->
+<style>
+.osum{display:flex;flex-direction:column;gap:4px;margin-top:10px;font-size:14px}
+.kinvs{display:flex;flex-direction:column;gap:4px;max-height:320px;overflow:auto;margin-top:6px}
+.kinv{display:grid;grid-template-columns:22px auto minmax(0,1fr);gap:8px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:9px;cursor:pointer;font-size:14px}
+.kinv:has(input:checked){background:var(--g2);border-color:var(--g)}
+.kinv input{width:18px;height:18px;accent-color:var(--g)}.kinv span{color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pkrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:var(--panel)}
+.pkrow label{display:flex;gap:9px;align-items:center;flex:1 1 280px;font-size:14.5px;cursor:pointer}.pkrow label input{width:19px;height:19px;accent-color:var(--g)}
+.pkc{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center}.pkc input{width:58px}.pkm{display:flex;gap:4px}
+.omnote{background:var(--g2);border-radius:10px;padding:10px 12px;font-size:14px;margin:0 0 12px}
+.omtext pre{white-space:pre-wrap;font-size:12.5px;max-height:240px;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px}
+</style>
+<section class="view" id="v-orders" hidden>
+  <div class="phead"><div><h2>Orders &amp; consolidated invoices</h2><p>Keep each supply order with its PDF, see what has been invoiced against it, and make the consolidated bill for submission.</p></div>
+    <div class="row"><label class="btn file">Upload order PDF<input type="file" id="oPdfIn" accept="application/pdf,.pdf,image/*"></label><button class="btn pri" id="oNew">+ Add order</button></div></div>
+  <div class="banner" id="oBanner" hidden><span id="oBannerTxt"></span><button class="btn sm pri" id="oBannerBtn">Add them</button></div>
+  <div class="stats" id="oStats" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))"></div>
+  <div class="card"><div class="filters"><input class="sel" id="oq" type="search" placeholder="Search order no., customer, scheme, item…"></div>
+    <div class="scroll"><table class="tbl stack" id="oTbl"></table></div></div>
+  <div class="card" style="margin-top:14px"><div class="filters" style="justify-content:space-between"><h2 style="margin:0;font-size:18px">Consolidated invoices <small class="mu" style="font-weight:400;font-size:13px">summaries for submitting bills — not counted as invoices</small></h2><button class="btn" id="kNew">+ Consolidated invoice</button></div>
+    <div class="scroll"><table class="tbl stack" id="kTbl"></table></div></div>
+</section>
+
+<section class="view" id="v-cons" hidden>
+  <div class="ebar">
+    <div><button class="back" id="kBack" type="button">← Orders &amp; consolidated</button><h2 id="kTitle">Consolidated invoice</h2><p id="kState"></p></div>
+    <div class="row"><button class="btn warn" id="kDel">Delete</button><button class="btn pri" id="kSave">Save</button></div>
+  </div>
+  <div class="ctl">
+    <div class="grp"><label class="h">Template</label>
+      <div class="seg"><label><input type="radio" name="ktpl" value="classic">Classic</label><label><input type="radio" name="ktpl" value="green">Agro Green</label><label><input type="radio" name="ktpl" value="heritage">Heritage</label><label><input type="radio" name="ktpl" value="modern">Modern</label></div></div>
+    <div class="grp"><label class="h">Supplier address</label>
+      <div class="seg"><label><input type="radio" name="koff" value="both">Head office + Branch</label><label><input type="radio" name="koff" value="branch">Branch only</label></div></div>
+    <div class="acts"><button class="btn" id="kPrint" hidden>Print</button><button class="btn" id="kPack">Delivery pack</button><button class="btn pri" id="kPdf">Download PDF</button></div>
+  </div>
+  <div class="ed">
+    <div class="form">
+      <div class="card chk"><h2>Checks</h2><div id="kChk"></div></div>
+      <div class="card"><h2>Invoices included</h2><label class="ck"><input type="checkbox" id="kAll"> Show invoices of every customer</label><div class="kinvs" id="kInv"></div></div>
+      <div class="card"><h2>Details</h2><div class="fg">
+        <label class="fl"><span>Number <small>(last invoice + A)</small></span><input data-c="no"></label>
+        <label class="fl"><span>Invoice dated</span><input type="date" data-c="date"></label>
+        <label class="fl w"><span>To — line 1 (bold)</span><input data-c="to.0"></label>
+        <label class="fl w"><span>To — line 2</span><input data-c="to.1"></label>
+        <label class="fl w"><span>To — line 3</span><input data-c="to.2"></label>
+        <label class="fl w"><span>To — line 4</span><input data-c="to.3"></label>
+        <label class="fl"><span>GSTIN (blank = not printed)</span><input data-c="toGst"></label>
+        <label class="ck w"><input type="checkbox" data-c="sameBy"> “Order By” is the same as “To”</label>
+        <div class="w fg" id="kBy" style="margin:0">
+          <label class="fl w"><span>Order By — line 1 (bold)</span><input data-c="by.0"></label>
+          <label class="fl w"><span>Order By — line 2</span><input data-c="by.1"></label>
+          <label class="fl w"><span>Order By — line 3</span><input data-c="by.2"></label>
+          <label class="fl w"><span>Order By — line 4</span><input data-c="by.3"></label>
+        </div>
+        <label class="fl w"><span>Order number</span><input data-c="ordNo"></label>
+        <label class="fl"><span>Order dated</span><input type="date" data-c="ordDate"></label>
+        <label class="fl w"><span>Scheme</span><input data-c="scheme"></label>
+        <label class="ck w"><input type="checkbox" data-c="showInv"> Show invoice numbers in the challan table</label>
+        <label class="fl w"><span>Note printed under the tables (optional)</span><input data-c="note"></label>
+      </div></div>
+    </div>
+    <div class="pv"><div class="pvbar"><span>Live preview · A4</span></div><div class="fit" id="kFit"><div id="kStage" style="transform-origin:0 0;width:794px;position:absolute;left:0;top:0"></div></div></div>
+  </div>
+</section>
+
+<div class="modal" id="oModal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="omTitle" style="max-width:960px">
+  <div class="mhead"><div><h2 id="omTitle">Order</h2><p>Invoices are linked to an order by its order number.</p></div><div class="row"><button class="btn sm" id="omClose" type="button">Close</button></div></div>
+  <div style="padding:16px 18px;overflow:auto">
+    <p class="omnote" id="omNote" hidden></p>
+    <div class="fg">
+      <label class="fl w"><span>Order number</span><input data-o="orderNo"></label>
+      <label class="fl"><span>Order date</span><input type="date" data-o="date"></label>
+      <label class="fl"><span>Status</span><select data-o="status"><option>Open</option><option>Closed</option></select></label>
+      <label class="fl w"><span>Customer</span><select id="omCust"></select></label>
+      <label class="fl w"><span>From — line 1 (bold)</span><input data-o="from.0"></label>
+      <label class="fl"><span>Line 2</span><input data-o="from.1"></label><label class="fl"><span>Line 3</span><input data-o="from.2"></label>
+      <label class="fl"><span>GSTIN (or URP)</span><input data-o="gst"></label>
+      <label class="fl"><span>Order value (₹, blank = qty × rate)</span><input data-o="value" inputmode="decimal"></label>
+      <label class="fl w"><span>Scheme</span><input data-o="scheme"></label>
+    </div>
+    <h3 style="font-size:15px;margin:16px 0 8px">Items ordered</h3><div id="omItems"></div><button class="btn sm" id="omAddI" type="button">+ Add item</button>
+    <div class="sum" id="omSum" style="margin-top:10px"></div>
+    <h3 style="font-size:15px;margin:16px 0 8px">Delivery places</h3><div id="omSplit"></div><datalist id="omPlaces"></datalist><button class="btn sm" id="omAddS" type="button">+ Add place</button>
+    <h3 style="font-size:15px;margin:16px 0 8px">Order copy &amp; documents</h3><div id="omFiles"></div><label class="btn sm file">Attach files<input type="file" id="omFileIn" multiple accept="application/pdf,image/*"></label>
+    <h3 style="font-size:15px;margin:16px 0 8px">Invoices against this order</h3><div id="omLinked"></div>
+    <label class="fl w" style="margin-top:12px"><span>Notes (not printed)</span><textarea data-o="notes"></textarea></label>
+    <details class="omtext" id="omText" hidden><summary>Text read from the PDF</summary><pre id="omTextPre"></pre></details>
+    <div class="row" style="margin-top:14px"><button class="btn pri" id="omSave">Save order</button><button class="btn" id="omInv">New invoice from this order</button><button class="btn" id="omCons">Consolidated invoice</button><button class="btn warn" id="omDel">Delete</button></div>
+  </div>
+</div></div>
+
+<div class="modal" id="pkModal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="pkTitle" style="max-width:760px">
+  <div class="mhead"><div><h2 id="pkTitle">Delivery pack</h2><p id="pkMeta"></p></div><div class="row"><button class="btn sm" id="pkClose" type="button">Close</button></div></div>
+  <div style="padding:16px 18px;overflow:auto"><div id="pkList"></div><p class="hint" id="pkHint"></p>
+    <div class="row" style="margin-top:12px"><button class="btn pri" id="pkGo">Download pack PDF</button></div></div>
+</div></div>
 <div class="modal" id="pModal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="pmTitle" style="max-width:900px">
   <div class="mhead"><div><h2 id="pmTitle">Purchase bill</h2><p id="pmMeta"></p></div><div class="row"><button class="btn sm" id="pmClose" type="button">Close</button></div></div>
   <div style="padding:16px 18px;overflow:auto" id="pmBody">
@@ -846,7 +969,7 @@ body.has-bar{padding-bottom:84px}
 <script>
 {
 const LOGO='data:image/png;base64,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';
-const COLS=['customers','places','products','invoices','issuers','leases','purchases'];
+const COLS=['customers','places','products','invoices','issuers','leases','purchases','orders','consols'];
 const LKEY='eama-invoice-manager-v2',DKEY='eama-invoice-manager-draft';
 const inClaude=!!(window.claude&&typeof window.claude.use==='function');
 
@@ -1077,14 +1200,14 @@ const page=(t,inv)=>inv&&inv.kind==='rent'?rentPage(inv):inv&&inv.fmt==='std'?(t
 let view='dash';
 function show(v){
   view=v;if(v==='edit'||v==='redit')lastEd=v;
-  const nv=v==='redit'||v==='edit'?'list':v;document.body.classList.remove('navopen');$('menuBtn').setAttribute('aria-expanded','false');
+  const nv=v==='redit'||v==='edit'?'list':v==='cons'?'orders':v;document.body.classList.remove('navopen');$('menuBtn').setAttribute('aria-expanded','false');
   document.querySelectorAll('#nav button').forEach(b=>{if(b.dataset.v===nv)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   const ed=v==='edit'||v==='redit';
   $('v-dash').hidden=v!=='dash';$('saveBar').hidden=!ed;document.body.classList.toggle('has-bar',ed);
-  $('v-list').hidden=v!=='list';$('v-edit').hidden=v!=='edit';$('v-redit').hidden=v!=='redit';$('v-purch').hidden=v!=='purch';$('v-settings').hidden=v!=='settings';
+  $('v-list').hidden=v!=='list';$('v-edit').hidden=v!=='edit';$('v-redit').hidden=v!=='redit';$('v-purch').hidden=v!=='purch';$('v-orders').hidden=v!=='orders';$('v-cons').hidden=v!=='cons';$('v-settings').hidden=v!=='settings';
   $('v-crud').hidden=!SCH[v];
   if(v==='redit'){if(!rcur)newRent();else{fillRent();renderRent()}}
-  if(v==='purch')renderPurch();
+  if(v==='purch')renderPurch();if(v==='orders')renderOrders();if(v==='cons')renderCons();
   if(v==='list')renderList();
   if(v==='dash')renderDash();
   if(v==='edit'){if(!cur)newInvoice();else{fillEditor();renderPreview()}}
@@ -1359,7 +1482,7 @@ function fillEditor(){
   $('pickCust').innerHTML=opts(D.customers,cur.customerId,D.customers.length?'Pick a saved customer…':'No saved customers yet',c=>c.l0+(c.l1?' — '+c.l1:''));
   $('pickPlace').innerHTML=opts(D.places,cur.placeId,D.places.length?'Pick a saved delivery address…':'No saved addresses yet',p=>p.l0+(p.l1?' — '+p.l1:''));
   const P=cur.sup||D.settings;$('supTxt').textContent=`${P.firm||'—'} · GSTIN ${P.gst||'—'}. Kept with this invoice so later changes in Settings don’t alter it.`;
-  $('ordList').innerHTML=[...new Set(D.invoices.map(i=>i.ordNo).filter(Boolean))].map(o=>`<option value="${esc(o)}">`).join('');
+  $('ordList').innerHTML=[...new Set([...(D.orders||[]).map(o=>o.orderNo),...D.invoices.map(i=>i.ordNo)].filter(Boolean))].map(o=>`<option value="${esc(o)}">`).join('');
   renderFilesE();itemsUI();state();
 }
 function state(){
@@ -1419,6 +1542,7 @@ function fit(){
 const ro=new ResizeObserver(fit);ro.observe($('fit'));
 function touch(){dirty=true;stashDraft();state();renderPreview()}
 $('eForm').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;setP(cur,k,e.target.value);
+  if(k==='ordNo'){const so=(D.orders||[]).find(x=>normOrd(x.orderNo)===normOrd(cur.ordNo));cur.orderId=so?so.id:'';if(so){let f=false;for(const [x,y] of [['ordDate','date'],['scheme','scheme']])if(!cur[x]&&so[y]){cur[x]=so[y];document.querySelector(`[data-k=${x}]`).value=so[y];f=true}if(f)toast('Order date and scheme filled from the saved order')}}
   if(k==='ordNo'){const o=D.invoices.find(i=>i.id!==cur.id&&i.ordNo===cur.ordNo);if(o){let f=false;for(const x of ['ordDate','scheme'])if(!cur[x]&&o[x]){cur[x]=o[x];document.querySelector(`[data-k=${x}]`).value=o[x];f=true}if(f)toast('Order date and scheme filled from '+o.invNo)}}
   if(k==='status'&&e.target.value==='Paid'&&!num(cur.received)){cur.received=String(calc(cur).total);document.querySelector('[data-k=received]').value=cur.received}
   touch()});
@@ -1600,10 +1724,11 @@ async function libs(){
   if(!window.html2canvas)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
   if(!window.jspdf)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
 }
-async function makePdf(types,inv){inv=inv||cur;
+async function makePdf(types,inv){inv=inv||cur;return makePdfHtml(types.map(t=>page(t,inv)))}
+async function makePdfHtml(pages){
   await libs();try{await document.fonts.ready}catch(e){}
   const box=document.createElement('div');box.style.cssText='position:fixed;left:-20000px;top:0;width:794px;background:#fff';
-  box.innerHTML=types.map(t=>page(t,inv)).join('');document.body.appendChild(box);
+  box.innerHTML=pages.join('');document.body.appendChild(box);
   const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',compress:true});let first=true;
   try{
     for(const el of box.children){
@@ -2262,6 +2387,271 @@ function matchDocket(d){
   const c=D.invoices.filter(i=>i.kind!=='rent'&&i.status!=='Cancelled');
   return c.find(i=>d.cargo&&Math.abs(calc(i).total-d.cargo)<=1&&(!d.date||Math.abs(daysBetween(i.date,d.date))<=7))||c.find(i=>other.includes(normG(i.shipGst))||other.includes(normG(i.billGst)))||null;
 }
+
+/* ================= ORDERS ================= */
+KIND.order='Order copy';
+const normOrd=s=>String(s||'').toUpperCase().replace(/[\s.]+/g,'');
+const pad5=a=>{const o=[...(a||[])].slice(0,5);while(o.length<5)o.push('');return o};
+const tqInv=i=>(i.items||[]).reduce((a,it)=>a+num(it.qty),0);
+const unitOf=list=>{const u=[...new Set(list.map(x=>String(x||'').trim()).filter(Boolean))];return u.length===1?u[0]:''};
+function invsOfOrder(o){const n=normOrd(o.orderNo);return D.invoices.filter(i=>i.kind!=='rent'&&i.status!=='Cancelled'&&(i.orderId===o.id||(n&&normOrd(i.ordNo)===n)))}
+function orderOfInv(i){if(!i||i.kind==='rent')return null;const os=D.orders||[];return os.find(o=>o.id===i.orderId)||(normOrd(i.ordNo)?os.find(o=>normOrd(o.orderNo)===normOrd(i.ordNo)):null)||null}
+const oQty=o=>(o.items||[]).reduce((a,it)=>a+num(it.qty),0);
+const oVal=o=>String(o.value??'').trim()!==''?num(o.value):r2((o.items||[]).reduce((a,it)=>a+num(it.qty)*num(it.rate),0));
+function orderStat(o){const inv=invsOfOrder(o),q=oQty(o),dq=inv.reduce((a,i)=>a+tqInv(i),0),v=oVal(o),dv=r2(inv.reduce((a,i)=>a+calc(i).total,0));
+  return {inv,q,dq,bal:r2(q-dq),v,dv,done:o.status==='Closed'||(q>0&&dq>=q-1e-9)}}
+const sameItem=(a,b)=>(a.pid&&b.pid&&a.pid===b.pid)||String(a.name||'').trim().toLowerCase()===String(b.name||'').trim().toLowerCase();
+const placeKey=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+function deliveredAt(o,sp,invs){const k=placeKey(sp.place);return (invs||invsOfOrder(o)).filter(i=>(sp.placeId&&i.placeId===sp.placeId)||(k&&(placeKey(i.delivery)===k||placeKey(L(i.ship,1)).includes(k)))).reduce((a,i)=>a+tqInv(i),0)}
+
+/* --- reading an order PDF --- */
+const MONTHS=['january','february','march','april','may','june','july','august','september','october','november','december'];
+function parseAnyDate(s){s=String(s||'').trim().replace(/,/g,' ');let m=/^(\d{1,2})[\/\.\-](\d{1,2})[\/\.\-](\d{2,4})$/.exec(s.replace(/\s+/g,''));
+  if(m){let y=+m[3];if(y<100)y+=2000;const mo=+m[2],d=+m[1];if(mo>=1&&mo<=12&&d>=1&&d<=31)return `${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`;return ''}
+  m=/^(\d{1,2})(?:st|nd|rd|th)?[\s\-\.\/]*([A-Za-z]{3,9})[\s\-\.\/]*(\d{2,4})$/.exec(s.replace(/\s+/g,' '));
+  if(m){const mi=MONTHS.findIndex(x=>x.startsWith(m[2].toLowerCase().slice(0,3)));let y=+m[3];if(y<100)y+=2000;if(mi>=0)return `${y}-${String(mi+1).padStart(2,'0')}-${String(+m[1]).padStart(2,'0')}`}
+  m=/^([A-Za-z]{3,9})\s+(\d{1,2})(?:st|nd|rd|th)?\s+(\d{4})$/.exec(s.replace(/\s+/g,' '));
+  if(m){const mi=MONTHS.findIndex(x=>x.startsWith(m[1].toLowerCase().slice(0,3)));if(mi>=0)return `${m[3]}-${String(mi+1).padStart(2,'0')}-${String(+m[2]).padStart(2,'0')}`}
+  return ''}
+function parseOrder(r){
+  const lines=r.lines.map(l=>l.t.replace(/\s+/g,' ').trim()).filter(Boolean),flat=lines.join(' \n '),one=flat.replace(/\s*\n\s*/g,' ');
+  const o={found:[]},hit=k=>o.found.push(k);
+  let m=/(?:Work\s*Order|Supply\s*Order|Purchase\s*Order|Order|Memo|Letter|Ref(?:erence)?|Sanction)\s*(?:No|Number)\.?\s*[:\-]?\s*([A-Z0-9][A-Z0-9\/\-\.\(\)&]{4,})/i.exec(one);
+  if(m&&/[\/\-]/.test(m[1])&&/\d/.test(m[1]))o.orderNo=m[1].replace(/[.,;:]+$/,'');
+  if(!o.orderNo){const c=(one.match(/\b[A-Z0-9][A-Z0-9\-\(\)\.]*(?:\/[A-Z0-9\-\(\)\.]+){3,}/gi)||[]).filter(x=>/\d/.test(x)&&!/^\d{1,2}\/\d{1,2}\/\d{2,4}$/.test(x)).sort((a,b)=>b.length-a.length);if(c[0])o.orderNo=c[0].replace(/[.,;:]+$/,'')}
+  if(o.orderNo)hit('order number');
+  const DT=/(\d{1,2}(?:st|nd|rd|th)?[\s\/\.\-]+(?:\d{1,2}|[A-Za-z]{3,9})[\s\/\.\-,]+\d{2,4})/;
+  const near=o.orderNo?one.slice(Math.max(0,one.indexOf(o.orderNo)),one.indexOf(o.orderNo)+o.orderNo.length+120):'';
+  for(const src of [near,one]){const dm=new RegExp('(?:Dated|Date|Dt)\\.?\\s*[:\\-]?\\s*'+DT.source,'i').exec(src);if(dm){const d=parseAnyDate(dm[1]);if(d){o.date=d;hit('order date');break}}}
+  {const SR=/(?:under\s+(?:the\s+)?(?:scheme|head)(?:\s+of)?|Scheme\s*(?:Name)?\s*[:\-])\s*[:\-]?\s*(.{6,170})/i;for(let i=0;i<lines.length;i++){const sm=SR.exec(lines[i]);if(sm){let t=sm[1];if(t.length<40&&lines[i+1]&&!/^\s*(sl|s\.?\s*no|\d+\s)/i.test(lines[i+1]))t+=' '+lines[i+1];o.scheme=t.replace(/\s+/g,' ').replace(/\.\s.*$/,'').replace(/[.;,\s]+$/,'').trim();hit('scheme');break}}}
+  const lc=one.toLowerCase();
+  const cu=(D.customers||[]).find(c=>[c.l0,c.l1].some(x=>x&&x.length>5&&lc.includes(String(x).toLowerCase())));
+  if(cu){o.customerId=cu.id;o.from=pad5([cu.l0,cu.l1,cu.l2,cu.l3,cu.l4]);o.gst=cu.gst||'';hit('customer')}
+  const qOn=t=>{const ns=(t.replace(/\b\d{6}\b/g,'').replace(/\b(19|20)\d{2}\b/g,'').match(/\b\d[\d,]*(?:\.\d+)?\b/g)||[]).map(x=>parseFloat(x.replace(/,/g,''))).filter(x=>x>0&&x<1e7);return ns};
+  o.items=[];
+  for(const p of D.products||[]){const nm=String(p.name||'').toLowerCase();if(nm.length<4)continue;const ln=lines.find(l=>l.toLowerCase().includes(nm));if(!ln)continue;
+    const u=new RegExp('(\\d[\\d,]*(?:\\.\\d+)?)\\s*(?:'+(p.unit?p.unit.replace(/[^A-Za-z]/g,'')+'|':'')+'nos|numbers|pcs|kgs?|qtls?|quintals?|sets?|bags?|units?)\\b','i').exec(ln);
+    const q=u?parseFloat(u[1].replace(/,/g,'')):null;o.items.push({pid:p.id,name:p.name,desc:p.desc||'',hsn:p.hsn||'',qty:q??'',unit:p.unit||'',rate:p.rate??'',gst:p.gst??''})}
+  if(o.items.length)hit('items');
+  o.split=[];
+  for(const pl of D.places||[]){const keys=[pl.delivery,pl.l1].filter(x=>x&&x.length>3);for(const k of keys){const kk=k.toLowerCase().replace(/\s*(municipal board|town committee|mb|tc)\s*$/,'').trim();if(kk.length<4)continue;
+      const ln=lines.find(l=>l.toLowerCase().includes(kk));if(!ln)continue;const ns=qOn(ln.toLowerCase().split(kk).slice(1).join(' ')||ln);o.split.push({placeId:pl.id,place:pl.delivery||pl.l1,qty:ns.length?ns[0]:''});break}}
+  if(o.split.length)hit('delivery places');
+  const am=[...one.matchAll(/(?:₹|Rs\.?|INR)\s*([\d,]+(?:\.\d{1,2})?)/gi)].map(x=>parseFloat(x[1].replace(/,/g,''))).filter(x=>x>0);if(am.length){o.value=Math.max(...am);hit('order value')}
+  o.text=lines.join('\n');return o}
+
+/* --- orders view --- */
+let ocur=null,oPend=[];
+function renderOrders(){
+  const q=($('oq').value||'').toLowerCase().trim(),os=(D.orders||[]).filter(o=>!q||[o.orderNo,L(o.from,0),o.scheme,(o.items||[]).map(i=>i.name).join(' ')].join(' ').toLowerCase().includes(q)).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+  const st=os.map(o=>[o,orderStat(o)]);let v=0,dv=0,open=0;for(const [o,s] of st){v+=s.v;dv+=Math.min(s.dv,s.v||s.dv);if(!s.done)open++}
+  $('oStats').innerHTML=[['Orders',os.length],['Still open',open,open?'out':''],['Order value',inr(v)],['Invoiced',inr(dv)],['Yet to supply',inr(Math.max(0,v-dv)),'out']].map(s=>`<div class="stat ${s[2]||''}"><span>${s[0]}</span><b>${s[1]}</b></div>`).join('');fitNums();
+  const un=unsavedOrders();$('oBanner').hidden=!un.length;$('oBannerTxt').textContent=un.length?`${un.length} order${un.length>1?'s are':' is'} mentioned on invoices but not saved here yet: ${un.map(x=>x.no).slice(0,3).join(', ')}${un.length>3?'…':''}`:'';
+  $('oTbl').innerHTML=!os.length?`<tbody><tr><td class="empty">${(D.orders||[]).length?'Nothing matches.':'No orders yet. Upload an order PDF, or add one by hand.'}</td></tr></tbody>`:
+    '<thead><tr><th>Order date</th><th>Order no.</th><th>From</th><th class="n">Ordered</th><th class="n">Invoiced</th><th class="n">Balance</th><th class="n">Value</th><th>Invoices</th><th>Status</th></tr></thead><tbody>'+
+    st.map(([o,s])=>{const u=unitOf((o.items||[]).map(i=>i.unit));return `<tr data-oid="${esc(o.id)}" tabindex="0"><td data-l="Order date">${esc(fShort(o.date))||'—'}</td><td data-l="Order no."><b>${esc(o.orderNo||'(no number)')}</b>${o.scheme?`<br><small class="mu">${esc(o.scheme.slice(0,70))}</small>`:''}</td><td data-l="From">${esc(L(o.from,0))}</td>
+      <td class="n" data-l="Ordered">${s.q?qty(s.q)+' '+esc(u):'—'}</td><td class="n" data-l="Invoiced">${qty(s.dq)}</td><td class="n" data-l="Balance">${s.q?`<b class="${s.bal>0?'out':''}">${qty(s.bal)}</b>`:'—'}</td><td class="n" data-l="Value">${s.v?inr(s.v):'—'}</td>
+      <td data-l="Invoices">${s.inv.map(i=>esc(i.invNo)).join(', ')||'—'}</td><td data-l="Status"><span class="pill ${s.done?'Paid':'Part'}">${s.done?'Supplied':'Open'}</span>${(o.files||[]).length?' 📎':''}</td></tr>`}).join('')+'</tbody>';
+  const cs=(D.consols||[]).slice().sort((a,b)=>String(b.no).localeCompare(String(a.no)));
+  $('kTbl').innerHTML=!cs.length?'<tbody><tr><td class="empty">None yet. Tick invoices in Invoices and choose “Consolidated invoice”, or use the button above.</td></tr></tbody>':
+    '<thead><tr><th>No.</th><th>Date</th><th>To</th><th>Invoices included</th><th class="n">Quantity</th><th class="n">Amount</th></tr></thead><tbody>'+
+    cs.map(c=>{const d=consData(c);return `<tr data-kid="${esc(c.id)}" tabindex="0"><td data-l="No."><b>${esc(c.no)}</b></td><td data-l="Date">${esc(fShort(c.date))}</td><td data-l="To">${esc(L(c.to,0))}</td><td data-l="Invoices">${esc(d.invs.map(i=>i.invNo).join(', '))}</td><td class="n" data-l="Quantity">${qty(d.rows.reduce((a,x)=>a+x.q,0))}</td><td class="n" data-l="Amount">${inr(d.total)}</td></tr>`}).join('')+'</tbody>';
+}
+function unsavedOrders(){const m=new Map();for(const i of D.invoices){if(i.kind==='rent'||i.status==='Cancelled'||!String(i.ordNo||'').trim()||orderOfInv(i))continue;const k=normOrd(i.ordNo);if(!m.has(k))m.set(k,{no:i.ordNo,invs:[]});m.get(k).invs.push(i)}return [...m.values()]}
+function orderFromInvoices(x){const f=x.invs[0],items=[];
+  for(const i of x.invs)for(const it of i.items||[]){const e=items.find(y=>sameItem(y,it)&&num(y.rate)===num(it.rate));if(e)e.qty=r2(num(e.qty)+num(it.qty));else items.push({pid:it.pid||'',name:it.name,desc:it.desc||'',hsn:it.hsn||'',qty:num(it.qty),unit:it.unit||'',rate:it.rate,gst:it.gst})}
+  const split=[];for(const i of x.invs){const p=i.delivery||L(i.ship,1);const e=split.find(s=>placeKey(s.place)===placeKey(p));if(e)e.qty=r2(num(e.qty)+tqInv(i));else split.push({placeId:i.placeId||'',place:p,qty:tqInv(i)})}
+  return {id:uid('o-'),orderNo:x.no,date:f.ordDate||'',customerId:f.customerId||'',from:pad5(f.bill),gst:f.billGst||'',scheme:f.scheme||'',items,split,value:'',status:'Open',notes:'Made from invoices '+x.invs.map(i=>i.invNo).join(', ')+' — check the quantities against the order.',files:[],created:new Date().toISOString(),updated:new Date().toISOString()}}
+$('oBannerBtn').onclick=async()=>{const b=$('oBannerBtn');b.disabled=true;try{for(const x of unsavedOrders())await Store.put('orders',orderFromInvoices(x));toast('Orders added — open each to check the ordered quantity');renderOrders()}catch(er){toast(failMsg(er))}finally{b.disabled=false}};
+$('oq').addEventListener('input',renderOrders);
+$('oNew').onclick=()=>openOrder(null);
+$('oTbl').addEventListener('click',e=>{const tr=e.target.closest('tr[data-oid]');if(tr)openOrder((D.orders||[]).find(o=>o.id===tr.dataset.oid))});
+$('oTbl').addEventListener('keydown',e=>{if(e.key==='Enter'){const tr=e.target.closest('tr[data-oid]');if(tr)openOrder((D.orders||[]).find(o=>o.id===tr.dataset.oid))}});
+$('kTbl').addEventListener('click',e=>{const tr=e.target.closest('tr[data-kid]');if(tr)openCons((D.consols||[]).find(c=>c.id===tr.dataset.kid))});
+$('kNew').onclick=()=>newCons([]);
+$('oPdfIn').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;const f=fs[0];
+  const o=blankOrder();oPend=fs.slice();let note='';
+  if(/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name)){toast('Reading the order…');try{const r=await pdfRead(f);const p=parseOrder(r);
+      if(p.text.replace(/\s/g,'').length<40)note='This PDF has no readable text (probably a scan). The file will be kept with the order — please type the details.';
+      else{Object.assign(o,{orderNo:p.orderNo||'',date:p.date||'',scheme:p.scheme||'',customerId:p.customerId||'',from:p.from||o.from,gst:p.gst||'',value:p.value??''});if(p.items.length)o.items=p.items;if(p.split.length)o.split=p.split;
+        note=p.found.length?'Read from the PDF: '+p.found.join(', ')+'. Please check every field against the order before saving.':'Could not find the order details automatically — please type them. The text read from the PDF is below.'}
+      o._text=p.text}catch(er){note=er&&er.message==='load'?'Could not load the PDF reader — check your internet. The file will still be kept.':'Could not read this PDF. The file will still be kept with the order.'}}
+  else note='Photo or image of the order — it will be kept with the order; please type the details.';
+  o._note=note;openOrder(o,true)};
+function blankOrder(){return {id:uid('o-'),orderNo:'',date:'',customerId:'',from:pad5([]),gst:'',scheme:'',items:[{pid:'',name:'',desc:'',hsn:'',qty:'',unit:'Nos',rate:'',gst:18}],split:[],value:'',status:'Open',notes:'',files:[],created:'',updated:''}}
+function openOrder(o,isNew){ocur=o?clone(o):blankOrder();if(!isNew&&o)oPend=[];if(!o)oPend=[];ocur.from=pad5(ocur.from);ocur.items=ocur.items||[];ocur.split=ocur.split||[];ocur.files=ocur.files||[];
+  $('omTitle').textContent=ocur.created?'Order '+(ocur.orderNo||''):'New order';$('omNote').hidden=!ocur._note;$('omNote').textContent=ocur._note||'';
+  $('omText').hidden=!ocur._text;$('omTextPre').textContent=ocur._text||'';
+  $('omCust').innerHTML=opts(D.customers,ocur.customerId,'Pick a saved customer…',c=>c.l0+(c.l1?' — '+c.l1:''));
+  document.querySelectorAll('#oModal [data-o]').forEach(el=>{const v=getP(ocur,el.dataset.o);el.value=v??''});
+  oItemsUI();oSplitUI();oFilesUI();oLinked();$('omDel').hidden=!ocur.created;
+  $('oModal').hidden=false;document.body.style.overflow='hidden'}
+function closeOrder(){$('oModal').hidden=true;document.body.style.overflow='';ocur=null;oPend=[]}
+$('omClose').onclick=closeOrder;
+function oItemsUI(){$('omItems').innerHTML=ocur.items.map((it,i)=>`<div class="item"><div class="ihd"><span>Item ${i+1}</span><button class="btn sm warn" type="button" data-orm="${i}">Remove</button></div><div class="fg">
+  <label class="fl w"><span>Product</span><select data-oi="${i}.pid">${opts(D.products,it.pid,'Pick from Products…',p=>p.name+(p.desc?' — '+p.desc:''))}</select></label>
+  <label class="fl"><span>Item</span><input data-oi="${i}.name" value="${esc(it.name)}"></label><label class="fl"><span>Description / variety</span><input data-oi="${i}.desc" value="${esc(it.desc)}"></label>
+  <label class="fl"><span>HSN</span><input data-oi="${i}.hsn" value="${esc(it.hsn)}"></label><label class="fl"><span>Quantity ordered</span><input data-oi="${i}.qty" inputmode="decimal" value="${esc(it.qty)}"></label>
+  <label class="fl"><span>Unit</span><input data-oi="${i}.unit" value="${esc(it.unit)}"></label><label class="fl"><span>Rate (as in the order, ₹)</span><input data-oi="${i}.rate" inputmode="decimal" value="${esc(it.rate)}"></label>
+  <label class="fl"><span>GST %</span><input data-oi="${i}.gst" inputmode="decimal" value="${esc(it.gst)}"></label></div></div>`).join('')||'<p class="hint">No items yet.</p>';oSum()}
+function oSplitUI(){const st=ocur.created||ocur.orderNo?invsOfOrder(ocur):[];
+  $('omSplit').innerHTML=ocur.split.length?`<table class="cmp"><thead><tr><th>Place</th><th>Ordered</th><th>Delivered</th><th>Balance</th><th></th></tr></thead><tbody>${ocur.split.map((s,i)=>{const dl=deliveredAt(ocur,s,st),b=r2(num(s.qty)-dl);return `<tr><td><input data-os="${i}.place" value="${esc(s.place)}" list="omPlaces" style="min-width:150px"></td><td><input data-os="${i}.qty" inputmode="decimal" value="${esc(s.qty)}" style="width:100px"></td><td>${qty(dl)}</td><td class="${b>0?'bad':'good'}">${qty(b)}</td><td><button class="btn sm warn" type="button" data-osr="${i}">✕</button></td></tr>`}).join('')}</tbody></table>`:'<p class="hint">Optional: the quantity for each delivery place, if the order splits it.</p>';
+  $('omPlaces').innerHTML=(D.places||[]).map(p=>`<option value="${esc(p.delivery||p.l1)}">`).join('')}
+function oSum(){const v=oVal(ocur),q=oQty(ocur);$('omSum').innerHTML=`<span>Ordered <b>${qty(q)} ${esc(unitOf(ocur.items.map(i=>i.unit)))}</b></span><span>Value <b>${inr(v)}</b></span>`}
+function oFilesUI(){$('omFiles').innerHTML=filesHtml(ocur.files,true)+(oPend.length?`<p class="hint">Will be kept when you save: ${oPend.map(f=>esc(f.name)).join(', ')}</p>`:'')}
+function oLinked(){const inv=ocur.orderNo||ocur.created?invsOfOrder(ocur):[];
+  if(!inv.length){$('omLinked').innerHTML='<p class="hint">No invoices for this order yet. Invoices are linked by the order number.</p>';return}
+  const rows=inv.sort((a,b)=>String(a.invNo).localeCompare(String(b.invNo)));
+  $('omLinked').innerHTML=`<table class="cmp"><thead><tr><th>Invoice</th><th>Challan</th><th>Date</th><th>Place</th><th class="n">Qty</th><th class="n">Amount</th></tr></thead><tbody>${rows.map(i=>`<tr><td><a href="#" data-goinv="${esc(i.id)}">${esc(i.invNo)}</a></td><td>${esc(i.dcNo)}</td><td>${esc(fShort(i.date))}</td><td>${esc(i.delivery||L(i.ship,1))}</td><td class="n">${qty(tqInv(i))}</td><td class="n">${inr(calc(i).total)}</td></tr>`).join('')}</tbody></table>`+
+    (ocur.items.length?'<div class="osum">'+ocur.items.filter(it=>it.name).map(it=>{const d=rows.reduce((a,i)=>a+(i.items||[]).filter(x=>sameItem(x,it)).reduce((b,x)=>b+num(x.qty),0),0),b=r2(num(it.qty)-d);return `<span>${esc(it.name)}: ordered <b>${qty(num(it.qty))}</b> · invoiced <b>${qty(d)}</b> · balance <b class="${b>0?'out':''}">${qty(b)}</b></span>`}).join('')+'</div>':'')}
+$('oModal').addEventListener('input',e=>{const t=e.target;if(!ocur)return;
+  if(t.dataset.o){setP(ocur,t.dataset.o,t.value);if(t.dataset.o==='value')oSum();if(t.dataset.o==='orderNo')oLinked()}
+  if(t.dataset.oi){const [i,k]=t.dataset.oi.split('.');ocur.items[+i][k]=t.value;oSum()}
+  if(t.dataset.os){const [i,k]=t.dataset.os.split('.');ocur.split[+i][k]=t.value;if(k==='place'){const p=(D.places||[]).find(p=>(p.delivery||p.l1)===t.value);ocur.split[+i].placeId=p?p.id:''}}});
+$('oModal').addEventListener('change',e=>{const t=e.target;if(!ocur)return;
+  if(t.id==='omCust'){const c=D.customers.find(x=>x.id===t.value);ocur.customerId=t.value;if(c){ocur.from=pad5([c.l0,c.l1,c.l2,c.l3,c.l4]);ocur.gst=c.gst||'';document.querySelectorAll('#oModal [data-o^="from."],#oModal [data-o=gst]').forEach(el=>el.value=getP(ocur,el.dataset.o)??'')}}
+  if(t.dataset.oi&&t.dataset.oi.endsWith('.pid')){const i=+t.dataset.oi.split('.')[0],p=D.products.find(x=>x.id===t.value);if(p)Object.assign(ocur.items[i],{pid:p.id,name:p.name,desc:p.desc||'',hsn:p.hsn||'',unit:p.unit||'',rate:String(p.rate??'')!==''?p.rate:p.rateEx,gst:p.gst});oItemsUI()}
+  if(t.dataset.os&&t.dataset.os.endsWith('.qty'))oSplitUI()});
+$('oModal').addEventListener('click',e=>{const t=e.target;if(!ocur)return;
+  if(t.dataset.orm!=null){ocur.items.splice(+t.dataset.orm,1);oItemsUI()}
+  if(t.dataset.osr!=null){ocur.split.splice(+t.dataset.osr,1);oSplitUI()}
+  const g=t.closest('[data-goinv]');if(g){e.preventDefault();const id=g.dataset.goinv;closeOrder();show('list');openPreview(id,[id])}});
+$('omAddI').onclick=()=>{ocur.items.push({pid:'',name:'',desc:'',hsn:'',qty:'',unit:(ocur.items[0]||{}).unit||'Nos',rate:'',gst:(ocur.items[0]||{}).gst??18});oItemsUI()};
+$('omAddS').onclick=()=>{ocur.split.push({placeId:'',place:'',qty:''});oSplitUI()};
+$('omFileIn').onchange=e=>{oPend.push(...e.target.files);e.target.value='';oFilesUI()};
+fileClicks($('omFiles'),()=>ocur,()=>oFilesUI());
+function oChecks(o){const e=[];if(!String(o.orderNo||'').trim())e.push('Enter the order number.');const dup=(D.orders||[]).find(x=>x.id!==o.id&&normOrd(x.orderNo)===normOrd(o.orderNo));if(dup&&o.orderNo)e.push('Another saved order has this number.');return e}
+$('omSave').onclick=async()=>{const er=oChecks(ocur);if(er.length){toast(er[0]);return}const b=$('omSave');b.disabled=true;
+  try{for(const f of oPend){const rec=await storeFile(f,{invNo:'order-'+safeName(ocur.orderNo)},'order');ocur.files.push(rec)}oPend=[];
+    const o=clone(ocur);delete o._note;delete o._text;o.items=o.items.filter(it=>it.name||it.qty);for(const it of o.items){it.qty=it.qty===''?'':num(it.qty)}for(const s of o.split)s.qty=s.qty===''?'':num(s.qty);
+    o.updated=new Date().toISOString();if(!o.created)o.created=o.updated;await Store.put('orders',o);toast('Order saved');closeOrder();if(view==='orders')renderOrders()}catch(er){toast(failMsg(er))}finally{b.disabled=false}};
+$('omDel').onclick=async()=>{if(!ocur||!confirm('Delete order '+(ocur.orderNo||'')+'? Its invoices are not touched.'))return;try{for(const f of ocur.files||[])await dropFile(f).catch(()=>{});await Store.del('orders',ocur.id);toast('Order deleted');closeOrder();renderOrders()}catch(er){toast(failMsg(er))}};
+$('omInv').onclick=()=>{if(!ocur)return;const o=ocur;if(dirty&&!confirm('You have an unsaved EAMA invoice. Start a new one from this order anyway?'))return;
+  const inv=blankInvoice('gov');Object.assign(inv,{orderId:o.created?o.id:'',ordNo:o.orderNo,ordDate:o.date,scheme:o.scheme,customerId:o.customerId,bill:pad5(o.from),billGst:o.gst});
+  const done=invsOfOrder(o);inv.items=o.items.filter(it=>it.name).map(it=>{const d=done.reduce((a,i)=>a+(i.items||[]).filter(x=>sameItem(x,it)).reduce((b,x)=>b+num(x.qty),0),0);const p=D.products.find(x=>x.id===it.pid)||{};
+    return {pid:it.pid||'',name:it.name,desc:it.desc,hsn:it.hsn||p.hsn||'',qty:Math.max(0,r2(num(it.qty)-d))||'',unit:it.unit||'Nos',rate:it.rate,gst:it.gst===''?18:num(it.gst)}});
+  if(!inv.items.length)inv.items=blankInvoice('gov').items;
+  const nx=(o.split||[]).find(s=>num(s.qty)-deliveredAt(o,s,done)>0);if(nx){const p=(D.places||[]).find(x=>x.id===nx.placeId);inv.placeId=nx.placeId||'';inv.delivery=nx.place;if(p)inv.ship=pad5([p.l0,p.l1,p.l2,p.l3,p.l4]);const bal=r2(num(nx.qty)-deliveredAt(o,nx,done));if(inv.items.length===1)inv.items[0].qty=bal}
+  closeOrder();cur=inv;dirty=true;stashDraft&&stashDraft();show('edit');toast('New invoice from order '+o.orderNo+(nx?' for '+nx.place:''))};
+$('omCons').onclick=()=>{if(!ocur)return;const ids=invsOfOrder(ocur).map(i=>i.id);if(ids.length<1){toast('No invoices for this order yet');return}const o=ocur;closeOrder();newCons(ids,o)};
+
+/* ================= CONSOLIDATED INVOICE ================= */
+let ccur=null,cdirty=false;
+const byNo=(a,b)=>String(a.invNo).localeCompare(String(b.invNo));
+function nextConsNo(invs,selfId){const last=invs.map(i=>i.invNo).filter(Boolean).sort().pop()||'';if(!last)return '';for(const ch of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'){const n=last+ch;if(!(D.consols||[]).some(c=>c.no===n&&c.id!==selfId))return n}return last+'A'}
+function newCons(ids,o){const invs=ids.map(id=>D.invoices.find(x=>x.id===id)).filter(Boolean).sort(byNo),f=invs[0]||{};
+  ccur={id:uid('k-'),no:nextConsNo(invs),autoNo:true,date:today(),invIds:invs.map(i=>i.id),to:pad5(f.bill),toGst:f.billGst||'',sameBy:true,by:pad5(f.bill),ordNo:(o&&o.orderNo)||f.ordNo||'',ordDate:(o&&o.date)||f.ordDate||'',scheme:(o&&o.scheme)||f.scheme||'',tpl:f.tpl||'classic',office:f.office||'both',showInv:true,note:'',created:'',updated:''};
+  cdirty=true;show('cons')}
+function openCons(c){ccur=clone(c);cdirty=false;show('cons')}
+function consData(c){const invs=(c.invIds||[]).map(id=>D.invoices.find(x=>x.id===id)).filter(Boolean).sort(byNo);
+  const std=!!invs.length&&invs.every(i=>i.fmt==='std'),groups=new Map();let total=0,taxable=0,cg=0,ig=0,ro=0;
+  for(const i of invs){const k=calc(i);total+=k.total;taxable+=k.taxable;cg+=k.cg;ig+=k.ig||0;ro+=k.ro||0;
+    for(const x of k.rows){const key=[x.it.pid||x.it.name,x.it.desc,x.it.hsn,x.r,x.g,x.it.unit].join('|');const g=groups.get(key)||{it:x.it,r:x.r,g:x.g,q:0,amt:0};g.q=r2(g.q+x.q);g.amt=r2(g.amt+x.amt);groups.set(key,g)}}
+  const rows=[...groups.values()],gs=[...new Set(rows.map(x=>x.g))];
+  return {invs,rows,std,total:r2(total),taxable:r2(taxable),cg:r2(cg),ig:r2(ig),ro:r2(ro),gs,taxed:rows.some(x=>x.g>0),mixed:invs.some(i=>i.fmt==='std')&&invs.some(i=>i.fmt!=='std'),unit:unitOf(rows.map(x=>x.it.unit))}}
+const ORD=n=>n+(n%100>=11&&n%100<=13?'th':['th','st','nd','rd'][n%10]||'th');
+const fOrd=s=>{const d=pd(s);return d?`${ORD(d[2])} ${MONTHS[d[1]][0].toUpperCase()+MONTHS[d[1]].slice(1)} ${d[0]}`:''};
+function consPage(c){const d=consData(c),f=d.invs[0]||{},P=f.sup||D.settings,o={sup:P,office:c.office,tpl:c.tpl},by=c.sameBy?c.to:c.by,ttl=d.taxed?'TAX INVOICE':'INVOICE';
+  const blk=(lab,a,g)=>{const out=[C(lab,'b lbl'),C(L(a,0),'b')];for(let i=1;i<5;i++)if(String(L(a,i)).trim())out.push(C(L(a,i)));if(g)out.push(C('GST - '+g));return out};
+  const top=blk('To',c.to,c.toGst);while(top.length<6)top.push(C(''));
+  const c1=[...top,C('','sep'),...blk('Order By',by,c.sameBy?'':'')];
+  const c2=[C('Invoice Dated','k'),C(fOrd(c.date)),C(''),C('Invoice No','k'),C(c.no,'b'),C(''),C(''),C('Order Number','b k'),C(c.ordNo,'sm'),C('Order Dated','k'),C(c.ordDate?dmy(c.ordDate):'')];
+  const pct=g=>(g%2?(g/2).toFixed(1):g/2)+'%',gsTxt=d.gs.length===1?d.gs[0]:null;
+  const rows=d.rows.map((x,i)=>`<tr><td class="c">${i+1}</td><td>${esc(x.it.name)}</td><td>${esc(x.it.desc||'')}</td><td class="c">${esc(x.it.hsn||'')}</td><td class="n">${qty(x.q)}</td><td class="c">${esc(x.it.unit||'')}</td><td class="n">${inr(x.r)}</td>${d.taxed?`<td class="c">${x.g}%</td>`:''}<td class="n">${inr(x.amt)}</td></tr>`).join('');
+  const sumQ=d.rows.reduce((a,x)=>a+x.q,0),cols=d.taxed?9:8;
+  let tax='';
+  if(d.taxed){if(d.std){tax=`<tr><td colspan="${cols-1}" class="r">Taxable value</td><td class="n">${inr(d.taxable)}</td></tr>`+(d.ig?`<tr><td colspan="${cols-1}" class="r">IGST${gsTxt!=null?' '+gsTxt+'%':''}</td><td class="n">${inr(d.ig)}</td></tr>`:'')+(d.cg?`<tr><td colspan="${cols-1}" class="r">CGST${gsTxt!=null?' '+pct(gsTxt):''}</td><td class="n">${inr(d.cg)}</td></tr><tr><td colspan="${cols-1}" class="r">SGST${gsTxt!=null?' '+pct(gsTxt):''}</td><td class="n">${inr(d.cg)}</td></tr>`:'')+(d.ro?`<tr><td colspan="${cols-1}" class="r">Round off</td><td class="n">${inr(d.ro)}</td></tr>`:'')}
+    else tax=`<tr><td colspan="${cols-1}" class="r">Inclusive of CGST${gsTxt!=null?' '+pct(gsTxt):''}</td><td class="n">${inr(d.cg)}</td></tr><tr><td colspan="${cols-1}" class="r">Inclusive of SGST${gsTxt!=null?' '+pct(gsTxt):''}</td><td class="n">${inr(d.cg)}</td></tr>`}
+  const dc=d.invs.map((i,n)=>`<tr><td class="c">${n+1}</td><td>${esc(i.delivery||L(i.ship,1)||L(i.ship,0))}</td>${c.showInv!==false?`<td class="c">${esc(i.invNo)}</td>`:''}<td class="c">${esc(i.dcNo)}</td><td class="c">${esc(dmy(i.date))}</td><td class="n">${qty(tqInv(i))}</td></tr>`).join('');
+  return `<div class="page cs t-${esc(c.tpl||'classic')}">${title(ttl,o)}
+  ${headTable(c1,c2,supplierCol(o))}
+  ${c.scheme?`<div class="bar cs-sch">Scheme - ${esc(c.scheme)}</div>`:''}
+  <table class="cs-it"><colgroup><col style="width:5.5%"><col style="width:${d.taxed?17.5:22}%"><col style="width:${d.taxed?16.5:21}%"><col style="width:10%"><col style="width:10%"><col style="width:7%"><col style="width:11%">${d.taxed?'<col style="width:6.5%">':''}<col></colgroup>
+  <tr><th>SN</th><th>Item</th><th>Description</th><th>HSN</th><th class="n">Quantity</th><th>Unit</th><th class="n">${d.std||!d.taxed?'Rate':'Rate<br><small>incl. GST</small>'}</th>${d.taxed?'<th>GST</th>':''}<th class="n">Amount</th></tr>${rows}
+  <tr class="tot"><td></td><td colspan="3" class="r b">TOTAL</td><td class="n b">${d.unit?qty(sumQ):''}</td><td class="c">${esc(d.unit)}</td><td></td>${d.taxed?'<td></td>':''}<td class="n b">${inr(d.std?d.taxable:d.total)}</td></tr>
+  ${tax}<tr class="gt"><td colspan="${cols-1}" class="r b">GRAND TOTAL</td><td class="n b">${inr(d.total)}</td></tr>
+  <tr><td colspan="${cols-2}" class="c b">${esc(/only\s*$/i.test(words(d.total))?words(d.total):words(d.total)+' Only')}</td><td colspan="2" class="c">${d.taxed?(d.std?'GST included above':'GST inclusive'):'GST EXEMPTED'}</td></tr></table>
+  <table class="cs-dc"><colgroup><col style="width:7%"><col>${c.showInv!==false?'<col style="width:17%">':''}<col style="width:17%"><col style="width:15%"><col style="width:16%"></colgroup>
+  <tr><th colspan="${c.showInv!==false?6:5}" class="cap">Quantity delivered as per the challans below (enclosed)</th></tr>
+  <tr><th>SN</th><th>Place</th>${c.showInv!==false?'<th>Invoice No</th>':''}<th>Challan No</th><th>Date</th><th class="n">Quantity${d.unit?' ('+esc(d.unit)+')':''}</th></tr>${dc}
+  <tr class="tot"><td></td><td></td>${c.showInv!==false?'<td></td>':''}<td></td><td class="r b">TOTAL</td><td class="n b">${qty(d.invs.reduce((a,i)=>a+tqInv(i),0))}</td></tr></table>
+  ${c.note?`<p class="cs-note">${esc(c.note)}</p>`:''}
+  <div class="cs-sig"><span>E &amp; OE</span><div><p class="b">For ${esc(P.firm)}</p><div class="sp"></div><p>Authorised Signatory</p></div></div></div>`}
+function consChecks(c){const d=consData(c),out=[];if(!d.invs.length)out.push({lv:'err',t:'Tick the invoices to include.'});if(d.invs.length===1)out.push({lv:'info',t:'Only one invoice is included.'});
+  if(d.mixed)out.push({lv:'warn',t:'Mixes standard and govt-format invoices — rates are shown as each invoice has them.'});
+  const cust=[...new Set(d.invs.map(i=>normG(i.billGst)+'|'+L(i.bill,0).toLowerCase()))];if(cust.length>1)out.push({lv:'warn',t:'The invoices are billed to different customers.'});
+  const on=[...new Set(d.invs.map(i=>normOrd(i.ordNo)).filter(Boolean))];if(on.length>1)out.push({lv:'warn',t:'The invoices refer to different order numbers.'});
+  if(!String(c.no||'').trim())out.push({lv:'err',t:'Enter the consolidated invoice number.'});else if((D.consols||[]).some(x=>x.id!==c.id&&x.no===c.no))out.push({lv:'err',t:'Another consolidated invoice has this number.'});
+  else if(D.invoices.some(i=>i.invNo===c.no))out.push({lv:'err',t:'That number belongs to a real invoice.'});
+  return out}
+function consCands(){const sel=new Set(ccur.invIds),f=D.invoices.find(x=>x.id===ccur.invIds[0]),all=$('kAll').checked;
+  return D.invoices.filter(i=>i.kind!=='rent'&&i.status!=='Cancelled'&&(all||sel.has(i.id)||!f||(normG(i.billGst)===normG(f.billGst)&&L(i.bill,0)===L(f.bill,0)))).sort((a,b)=>String(b.invNo).localeCompare(String(a.invNo)))}
+function renderCons(){if(!ccur){show('orders');return}
+  $('kTitle').textContent=(ccur.created?'Consolidated invoice ':'New consolidated invoice ')+(ccur.no||'');$('kState').textContent=cdirty?'Unsaved changes':'Saved';$('kState').classList.toggle('dirty',cdirty);
+  document.querySelectorAll('#v-cons [data-c]').forEach(el=>{const v=getP(ccur,el.dataset.c);if(el.type==='checkbox')el.checked=!!v;else if(document.activeElement!==el)el.value=v??''});
+  document.querySelectorAll('#v-cons input[name=ktpl]').forEach(r=>r.checked=r.value===ccur.tpl);document.querySelectorAll('#v-cons input[name=koff]').forEach(r=>r.checked=r.value===ccur.office);
+  $('kBy').hidden=!!ccur.sameBy;
+  const sel=new Set(ccur.invIds);$('kInv').innerHTML=consCands().map(i=>`<label class="kinv"><input type="checkbox" data-kinv="${esc(i.id)}"${sel.has(i.id)?' checked':''}><b>${esc(i.invNo)}</b><span>${esc(fShort(i.date))} · ${esc(i.delivery||L(i.ship,1))} · ${qty(tqInv(i))} · ${inr(calc(i).total)}</span></label>`).join('')||'<p class="hint">No invoices to choose from.</p>';
+  const ch=consChecks(ccur);$('kChk').innerHTML=ch.map(c=>`<div class="ci ${c.lv}"><i>!</i><span>${esc(c.t)}</span></div>`).join('')||'<div class="ci ok"><i>✓</i><span>Ready. This is only a summary for submitting the bills — it is not counted as an invoice.</span></div>';
+  $('kStage').innerHTML=consPage(ccur);fitTo($('kFit'),$('kStage'));$('kDel').hidden=!ccur.created}
+function kTouch(){cdirty=true;renderCons()}
+$('v-cons').addEventListener('input',e=>{const t=e.target;if(!ccur)return;if(t.dataset.c){if(t.type==='checkbox')setP(ccur,t.dataset.c,t.checked);else setP(ccur,t.dataset.c,t.value);if(t.dataset.c==='no')ccur.autoNo=false;
+  if(t.dataset.c==='sameBy'&&!t.checked&&!ccur.by.some(x=>x))ccur.by=pad5(ccur.to);kTouch()}});
+$('v-cons').addEventListener('change',e=>{const t=e.target;if(!ccur)return;
+  if(t.dataset.kinv){const s=new Set(ccur.invIds);if(t.checked)s.add(t.dataset.kinv);else s.delete(t.dataset.kinv);ccur.invIds=[...s];const invs=ccur.invIds.map(id=>D.invoices.find(x=>x.id===id)).filter(Boolean);
+    if(invs.length&&ccur.invIds.length===1&&!ccur.to.some(x=>x)){const f=invs[0];Object.assign(ccur,{to:pad5(f.bill),toGst:f.billGst||'',by:pad5(f.bill),ordNo:f.ordNo||ccur.ordNo,ordDate:f.ordDate||ccur.ordDate,scheme:f.scheme||ccur.scheme,tpl:f.tpl||ccur.tpl})}
+    if(ccur.autoNo)ccur.no=nextConsNo(invs,ccur.id);kTouch()}
+  if(t.name==='ktpl'){ccur.tpl=t.value;kTouch()}if(t.name==='koff'){ccur.office=t.value;kTouch()}if(t.id==='kAll')renderCons()});
+$('kSave').onclick=async()=>{const er=consChecks(ccur).filter(c=>c.lv==='err');if(er.length){toast(er[0].t);return}const c=clone(ccur);c.updated=new Date().toISOString();if(!c.created)c.created=c.updated;if(c.sameBy)c.by=pad5(c.to);
+  try{await Store.put('consols',c);ccur=c;cdirty=false;toast('Consolidated invoice saved');renderCons()}catch(er){toast(failMsg(er))}};
+$('kDel').onclick=async()=>{if(!confirm('Delete consolidated invoice '+ccur.no+'? The invoices inside are not touched.'))return;try{await Store.del('consols',ccur.id);ccur=null;cdirty=false;show('orders')}catch(er){toast(failMsg(er))}};
+$('kBack').onclick=()=>{if(cdirty&&!confirm('Leave without saving this consolidated invoice?'))return;cdirty=false;show('orders')};
+$('kPdf').onclick=e=>run(e.currentTarget,async()=>saveFile(`${consData(ccur).taxed?'Tax Invoice':'Invoice'} ${ccur.no} (consolidated).pdf`,await makePdfHtml([consPage(ccur)])));
+$('kPrint').onclick=()=>{$('printArea').innerHTML=consPage(ccur);window.print()};if(!inClaude)$('kPrint').hidden=false;
+$('kPack').onclick=()=>openPack({cons:ccur});
+const kro=new ResizeObserver(()=>{if(view==='cons')fitTo($('kFit'),$('kStage'))});kro.observe($('kFit'));
+$('bulkCons').onclick=()=>{const ids=[...selIds].filter(id=>{const i=D.invoices.find(x=>x.id===id);return i&&i.kind!=='rent'&&i.status!=='Cancelled'});if(!ids.length){toast('Tick EAMA invoices (not rent) first');return}selIds.clear();newCons(ids)};
+
+/* ================= DELIVERY PACK ================= */
+let pk=null;
+function packParts(src){const P=[];
+  if(src.cons){const c=src.cons,d=consData(c);P.push({key:'cons',label:`Consolidated ${d.taxed?'tax invoice':'invoice'} ${c.no}`,html:()=>[consPage(c)],on:true,copies:1});
+    P.push({key:'invs',label:`Each tax invoice (${d.invs.length})`,html:()=>d.invs.map(i=>page('inv',i)),on:true,copies:1});
+    P.push({key:'dcs',label:`Each delivery challan (${d.invs.length})`,html:()=>d.invs.map(i=>page('dc',i)),on:true,copies:1});
+    const os=[...new Set(d.invs.map(orderOfInv).filter(Boolean))];for(const o of os)for(const f of o.files||[])P.push({key:'f'+f.fid,label:`Order copy — ${f.name}`,file:f,on:true,copies:1});
+    for(const k of ['ewb','einv','docket','dc','inv','other']){const fs=d.invs.flatMap(i=>(i.files||[]).filter(f=>(f.kind||'other')===k).map(f=>({f,i})));if(fs.length)P.push({key:'k'+k,label:`${KIND[k]||'Document'}s attached to the invoices (${fs.length})`,files:fs.map(x=>x.f),on:k==='ewb'||k==='einv',copies:1})}
+    return P}
+  const i=src.inv;
+  if(i.kind==='rent')P.push({key:'rent',label:`Invoice ${i.invNo}`,html:()=>[rentPage(i)],on:true,copies:1});
+  else{P.push({key:'inv',label:`Tax invoice ${i.invNo}`,html:()=>[page('inv',i)],on:true,copies:1});P.push({key:'dc',label:`Delivery challan ${i.dcNo}`,html:()=>[page('dc',i)],on:true,copies:2})}
+  const o=orderOfInv(i);if(o)for(const f of o.files||[])P.push({key:'f'+f.fid,label:`Order copy — ${f.name}`,file:f,on:true,copies:1});
+  const ord={einv:1,ewb:2,docket:3,order:0,inv:4,dc:5,other:6};
+  for(const f of (i.files||[]).slice().sort((a,b)=>(ord[a.kind]??6)-(ord[b.kind]??6)))P.push({key:'f'+f.fid,label:`${KIND[f.kind]||'Document'} — ${f.name}`,file:f,on:f.kind!=='inv'&&f.kind!=='dc',copies:1});
+  return P}
+function openPack(src){pk={src,parts:packParts(src)};const nm=src.cons?src.cons.no:src.inv.invNo;$('pkTitle').textContent='Delivery pack — '+nm;
+  $('pkMeta').textContent='One PDF with everything that goes with the delivery, in this order. Untick what you don’t need.';renderPack();$('pkModal').hidden=false;document.body.style.overflow='hidden'}
+function renderPack(){$('pkList').innerHTML=pk.parts.map((p,i)=>`<div class="pkrow"><label><input type="checkbox" data-pk="${i}"${p.on?' checked':''}> <span>${esc(p.label)}</span></label><span class="pkc">copies <input type="number" min="1" max="5" value="${p.copies}" data-pkc="${i}"></span><span class="pkm"><button class="btn sm" type="button" data-pku="${i}" aria-label="Move up"${i?'':' disabled'}>↑</button><button class="btn sm" type="button" data-pkd="${i}" aria-label="Move down"${i<pk.parts.length-1?'':' disabled'}>↓</button></span></div>`).join('');
+  const m=pk.src.inv&&!orderOfInv(pk.src.inv)&&pk.src.inv.kind!=='rent';$('pkHint').textContent=m?'No order copy: save the order under Orders (with its PDF) and it will be added here automatically.':''}
+$('pkList').addEventListener('change',e=>{const t=e.target;if(t.dataset.pk!=null)pk.parts[+t.dataset.pk].on=t.checked;if(t.dataset.pkc!=null)pk.parts[+t.dataset.pkc].copies=Math.max(1,Math.min(5,parseInt(t.value)||1))});
+$('pkList').addEventListener('click',e=>{const t=e.target;const u=t.dataset.pku,d=t.dataset.pkd;if(u==null&&d==null)return;const i=+(u??d),j=u!=null?i-1:i+1;[pk.parts[i],pk.parts[j]]=[pk.parts[j],pk.parts[i]];renderPack()});
+$('pkClose').onclick=()=>{$('pkModal').hidden=true;document.body.style.overflow=''};
+async function pdfLib(){if(!window.PDFLib)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js')}
+async function imgToJpeg(blob){const u=URL.createObjectURL(blob);try{const im=await new Promise((res,rej)=>{const x=new Image();x.onload=()=>res(x);x.onerror=rej;x.src=u});const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0);
+  return {bytes:await (await fetch(c.toDataURL('image/jpeg',.9))).arrayBuffer(),w:c.width,h:c.height}}finally{URL.revokeObjectURL(u)}}
+async function addPdfBytes(out,bytes,copies){const PL=window.PDFLib;
+  try{const src=await PL.PDFDocument.load(bytes,{ignoreEncryption:true});for(let c=0;c<copies;c++){const ps=await out.copyPages(src,src.getPageIndices());ps.forEach(p=>out.addPage(p))}}
+  catch(e){const lib=await pdfjs();const doc=await lib.getDocument({data:new Uint8Array(bytes)}).promise;
+    for(let n=1;n<=doc.numPages;n++){const pg=await doc.getPage(n),vp=pg.getViewport({scale:2}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
+      const jb=await (await fetch(cv.toDataURL('image/jpeg',.9))).arrayBuffer(),img=await out.embedJpg(jb),w=vp.width/2,h=vp.height/2;for(let c=0;c<copies;c++){const p=out.addPage([w,h]);p.drawImage(img,{x:0,y:0,width:w,height:h})}}}}
+async function addImage(out,blob,copies){const j=await imgToJpeg(blob),img=await out.embedJpg(j.bytes),W=595.28,H=841.89,m=24,s=Math.min((W-2*m)/j.w,(H-2*m)/j.h);for(let c=0;c<copies;c++){const p=out.addPage([W,H]);p.drawImage(img,{x:(W-j.w*s)/2,y:H-m-j.h*s,width:j.w*s,height:j.h*s})}}
+$('pkGo').onclick=e=>run(e.currentTarget,async()=>{await pdfLib();await libs();const out=await window.PDFLib.PDFDocument.create();let n=0,miss=[];
+  for(const p of pk.parts){if(!p.on)continue;
+    if(p.html){const b=await makePdfHtml(p.html());await addPdfBytes(out,await b.arrayBuffer(),p.copies);n++;continue}
+    for(const f of p.files||[p.file]){try{const b=await fileBlob(f);if(/^image\//.test(b.type)||/\.(png|jpe?g|webp|gif)$/i.test(f.name))await addImage(out,b,p.copies);else await addPdfBytes(out,await b.arrayBuffer(),p.copies);n++}catch(er){miss.push(f.name)}}}
+  if(!n){toast('Nothing ticked');return}
+  const bytes=await out.save(),nm=pk.src.cons?pk.src.cons.no:pk.src.inv.invNo;await saveFile(`Delivery pack ${nm}.pdf`,new Blob([bytes],{type:'application/pdf'}));
+  if(miss.length)toast('Could not add: '+miss.join(', '))});
+$('pvPack').onclick=()=>{if(pv)openPack({inv:pv})};
 
 /* ---------- GitHub sync (copy hosted on GitHub only; token stays in this browser) ---------- */
 const GKEY='eama-invoice-manager-github';
