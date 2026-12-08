@@ -7,6 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2064%2064%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%230a6a3f%22/%3E%3Cpath%20d%3D%22M19%2011h19l10%2010v30a3%203%200%200%201-3%203H19a3%203%200%200%201-3-3V14a3%203%200%200%201%203-3z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M38%2011v8a2%202%200%200%200%202%202h8z%22%20fill%3D%22%23bfe3cd%22/%3E%3Crect%20x%3D%2221.5%22%20y%3D%2225%22%20width%3D%2218%22%20height%3D%223.2%22%20rx%3D%221.6%22%20fill%3D%22%239cc7ae%22/%3E%3Crect%20x%3D%2221.5%22%20y%3D%2232%22%20width%3D%2213%22%20height%3D%223.2%22%20rx%3D%221.6%22%20fill%3D%22%239cc7ae%22/%3E%3Crect%20x%3D%2221.5%22%20y%3D%2239%22%20width%3D%228%22%20height%3D%223.2%22%20rx%3D%221.6%22%20fill%3D%22%239cc7ae%22/%3E%3Ccircle%20cx%3D%2244.5%22%20cy%3D%2245.5%22%20r%3D%2211.5%22%20fill%3D%22%23c8f06a%22%20stroke%3D%22%230a6a3f%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M39.3%2045.6l3.6%203.6%206.8-7%22%20fill%3D%22none%22%20stroke%3D%22%230a6a3f%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+<script>try{document.documentElement.dataset.skin=localStorage.getItem('eama-skin')||'forest'}catch(e){}</script>
 <style>
 /* VOICE: a calm office tool for a billing clerk; the paper is the hero, the controls stay quiet.
    IDEA: a ledger book with tabs: invoices register, customers, deliver-to, stock, and the A4 sheet.
@@ -37,6 +38,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .page .hd td.sm{font-size:.96em}
 .page .tt td:nth-child(2),.page .dcb .vl td,.page .hd td.c2{white-space:nowrap}
 .page .hd td.sm{white-space:normal}
+.page .hd td.f{white-space:nowrap;overflow:visible}
 .page .bar{margin:14px 0;padding:4px 6px;font-weight:700;min-height:25px}
 .page.inv .bar{text-align:right}
 .page .it th{font-weight:700;text-align:center;padding:3px 2px}
@@ -788,6 +790,12 @@ body.has-bar{padding-bottom:84px}
       <p class="hint">“Branch only” prints the firm name and branch address directly under SUPPLIER, with no “Branch Office” line.</p>
     </div>
     <div class="form">
+      <div class="card"><h2>Appearance</h2><p class="hint">Changes how the app looks on this device only. Invoices and challans print the same either way.</p>
+        <div class="skins" id="skins">
+          <label><input type="radio" name="skin" value="forest"><span class="pv"><i style="background:#06331f"></i><i style="background:#eef2ef"><b style="background:#046136;width:70%"></b><b style="background:#c8f06a;width:40%"></b><b style="background:#d5ded8"></b></i></span>Forest green</label>
+          <label><input type="radio" name="skin" value="graphite"><span class="pv"><i style="background:#15161a"></i><i style="background:#f3f1ec"><b style="background:#22252b;width:70%"></b><b style="background:#c9a96e;width:40%"></b><b style="background:#e3dfd6"></b></i></span>Graphite &amp; brass</label>
+        </div>
+      </div>
       <div class="card"><h2>Numbering &amp; defaults</h2>
         <div class="fg">
           <label class="fl"><span>Next invoice number</span><input data-s="nextInv"></label>
@@ -992,10 +1000,12 @@ function sold(pid,exclude){let s=0;for(const i of D.invoices){if(i.id===exclude)
 
 /* ---------- paper documents ---------- */
 const C=(t,c='')=>({t,c});
+const _mc=document.createElement('canvas').getContext('2d');
+function fitPx(t,base,maxW,fam,min){_mc.font=`700 ${base}px ${fam||'Arial,Helvetica,sans-serif'}`;const w=_mc.measureText(String(t||'')).width;return w<=maxW?base:Math.max(min||10.5,Math.floor(base*maxW/w*4)/4)}
 function supplierCol(inv){
   const P=inv.sup||D.settings,out=[C('SUPPLIER','b lbl')],add=a=>(a||[]).filter(x=>String(x||'').trim()).forEach(x=>out.push(C(x)));
-  out.push(C(P.firm,'f'));
-  if(inv.office!=='branch'){add(P.ho);out.push(C(''));out.push(C('Branch Office'));out.push(C(P.firm,'f'));add(P.br)}
+  const TF={modern:['Inter,Arial,sans-serif',12.5,194],heritage:["'Source Serif 4',Georgia,serif",13,200]}[inv.tpl]||['Carlito,Calibri,Arial,sans-serif',13.5,200],base=TF[1],fs=fitPx(P.firm,base,TF[2],TF[0]),F=()=>C(P.firm,'f'+(fs<base?' fs'+String(fs).replace('.','_'):''));out.push(F());
+  if(inv.office!=='branch'){add(P.ho);out.push(C(''));out.push(C('Branch Office'));out.push(F());add(P.br)}
   else add(P.br);
   out.push(C(''));out.push(C('GST - '+(P.gst||''),'b'));
   return out;
@@ -1003,7 +1013,7 @@ function supplierCol(inv){
 function headTable(c1,c2,c3){
   const n=Math.max(c1.length,c2.length,c3.length)+1;
   let h='<table class="hd"><colgroup><col style="width:33.9%"><col style="width:36.4%"><col style="width:29.7%"></colgroup>';
-  for(let i=0;i<n;i++)h+='<tr>'+[c1,c2,c3].map((c,j)=>{const x=c[i]||C('');return `<td class="c${j+1} ${x.c}">${esc(x.t)}</td>`}).join('')+'</tr>';
+  for(let i=0;i<n;i++)h+='<tr>'+[c1,c2,c3].map((c,j)=>{const x=c[i]||C('');const fm=/\bfs(\d+)(?:_(\d+))?\b/.exec(x.c||'');return `<td class="c${j+1} ${x.c}"${fm?` style="font-size:${fm[1]}${fm[2]?'.'+fm[2]:''}px"`:''}>${esc(x.t)}</td>`}).join('')+'</tr>';
   return h+'</table>';
 }
 const title=(t,inv)=>{const P=inv.sup||D.settings;return `<div class="ttl"><div><h1>${t}</h1><p class="sub">${esc(P.firm)} · GSTIN ${esc(P.gst)}</p></div><img src="${esc(D.settings.logo||LOGO)}" alt=""></div>`};
@@ -1928,7 +1938,26 @@ function parseEinv(r){
   if(out.lineOther&&!out.other)out.other=out.lineOther;
   return out;
 }
+function parseEwbSlip(r){
+  const L=r.lines.map(l=>l.t.replace(/\s+/g,' ').trim());
+  const val=re=>{for(const t of L){const m=re.exec(t);if(m)return t.slice(m.index+m[0].length).replace(/^\s*:?\s*/,'').trim()}return ''};
+  const gst=v=>{const m=/^((?:[0-9A-Z]\s?){15})/i.exec(v||'');if(/^URP\b/i.test(v||''))return 'URP';return m?normG(m[1]):''};
+  const pin=v=>{const m=(v||'').match(/\b\d{6}\b/g);return m?m[m.length-1]:''};
+  const fv=val(/^GSTIN\s*of\s*Supplier/i),tv=val(/^GSTIN\s*of\s*Recipient/i),pd=val(/^Place\s*of\s*Dispatch/i),pl=val(/^Place\s*of\s*Delivery/i);
+  const hs=val(/^HSN\s*Code/i),tr=val(/^Transporter/i),vf=val(/^Valid\s*From/i),vg=val(/^Value\s*of\s*Goods/i);
+  const out={type:'ewb',slip:true,no:val(/^Unique\s*No\.?/i).replace(/\D/g,''),genDt:val(/^Entered\s*Date/i),validUpto:val(/^Valid\s*Upto/i),
+    docNo:val(/^Document\s*No\.?/i).split(/\s/)[0],docDt:(val(/^Document\s*Date/i).match(/\d{2}\/\d{2}\/\d{4}/)||[''])[0],
+    fromGst:gst(fv),toGst:gst(tv),fromName:(fv.split(',').slice(1).join(',')||'').trim(),toName:(tv.split(',').slice(1).join(',')||'').trim(),
+    fromPlace:pd,toPlace:pl,fromPin:pin(pd),toPin:pin(pl),
+    total:vg?parseFloat(vg.replace(/,/g,'')):null,hsn:hs?[(hs.match(/^\d{4,8}/)||[''])[0]].filter(Boolean):[],hsnDesc:hs.replace(/^\d+\s*-?\s*/,''),
+    transporter:tr.includes('&')?tr.split('&').slice(1).join('&').trim():tr.replace(/^\d{2}[A-Z0-9]{13}\s*/,'').trim(),transGst:gst(tr),
+    irn:(val(/^IRN/i).match(/[0-9a-f]{64}/i)||[''])[0],txType:val(/^Transaction\s*Type/i),qty:null,vehicle:'',partA:/Part\s*B\s*is\s*not\s*entered/i.test(vf)||!/Vehicle/i.test(r.flat)};
+  const dm=/(\d+)\s*Kms?\]/i.exec(vf);if(dm)out.distance=dm[1];
+  if(!out.no){const m=/\b(\d{12})\b/.exec(r.flat);if(m)out.no=m[1]}
+  return out;
+}
 function parseEwb(r){
+  if(/Part\s*-?\s*A\s*Slip/i.test(r.flat))return parseEwbSlip(r);
   const flat=r.flat.replace(/\n/g,' ');const g=re=>{const m=re.exec(flat);return m?m[1].trim():''};
   const out={type:'ewb',no:(g(/e-?Way\s*Bill\s*No\.?\s*:?\s*([\d ]{12,17})/i)||g(/Unique\s*No\.?\s*:?\s*([\d ]{12,17})/i)).replace(/\s+/g,''),genDt:g(/Generated\s*Date\s*:?\s*(\d{2}\/\d{2}\/\d{4}\s+\d{1,2}:\d{2}\s*[AP]M)/i),validUpto:g(/Valid\s*Upto\s*:?\s*(\d{2}\/\d{2}\/\d{4})/i),
     distance:g(/Approx\s*Distance\s*:?\s*(\d+)\s*km/i),mode:g(/Mode\s*:\s*([A-Za-z]+)/i)};
@@ -1998,9 +2027,11 @@ function compareRows(it){
   else{row('Invoice number',d.docNo,inv.invNo);row('Document date',d.docDt,dmy(inv.date));row('From GSTIN',d.fromGst,normG(iss.gst));row('To GSTIN',d.toGst||'—',normG(inv.billGst)||'URP');if(d.partA)row('Part B (vehicle)','not entered yet','',null);
     row('Invoice value',d.total!=null?inr(d.total):'—',inr(k.total),d.total!=null&&Math.abs(d.total-k.total)<=1);if(d.qty!==null)row('Quantity',d.qty!==''?qty(d.qty):'—',qty(tq(inv)),d.qty!==''&&Math.abs(d.qty-tq(inv))<0.001);
     const nh=h=>String(h||'').trim().replace(/^0+/,'');row('HSN',(d.hsn||[]).join(', ')||'—',(inv.items||[]).map(x=>x.hsn).join(', '),(inv.items||[]).every(x=>!x.hsn||(d.hsn||[]).map(nh).includes(nh(x.hsn))));
-    row('Vehicle',d.vehicle||'—',inv.vehicle||'(empty — will be filled)',!inv.vehicle||normG(d.vehicle)===normG(inv.vehicle));
+    if(!d.partA)row('Vehicle',d.vehicle||'—',inv.vehicle||'(empty — will be filled)',!inv.vehicle||normG(d.vehicle)===normG(inv.vehicle));
+    if(d.transporter)row('Transporter',d.transporter,inv.transporter||'(empty — will be filled)',!inv.transporter||inv.transporter.toLowerCase().replace(/[^a-z]/g,'').slice(0,8)===d.transporter.toLowerCase().replace(/[^a-z]/g,'').slice(0,8));
+    if(d.irn)row('IRN',d.irn.slice(0,12)+'…',(inv.einv||{}).irn?inv.einv.irn.slice(0,12)+'…':'(no e-invoice yet)',!(inv.einv||{}).irn||inv.einv.irn===d.irn);
     const P0=inv.sup||D.settings,bp=pinOf(P0.br),hp=pinOf(P0.ho);row('Dispatch PIN',d.fromPin||'—',[bp,hp].filter(Boolean).join(' / ')||'—',!d.fromPin||(!bp&&!hp)||d.fromPin===bp||d.fromPin===hp);const tp=pinOf(inv.ship);row('Ship-to PIN',d.toPin||'—',tp||'(not on invoice)',!d.toPin||!tp||d.toPin===tp);
-    row('E-way bill no.',fmtEwb(d.no),'will be saved',/^\d{12}$/.test(d.no));row('Valid up to',d.validUpto||'—','',null)}
+    const ew=String(inv.eway||'').replace(/\D/g,'');row('E-way bill no.',fmtEwb(d.no),ew?fmtEwb(ew):'will be saved',/^\d{12}$/.test(d.no)&&(!ew||ew===d.no));row('Valid up to',d.partA?'not valid for movement until Part B is entered':d.validUpto||'—','',null)}
   return R;
 }
 function renderUp(){
@@ -2118,8 +2149,9 @@ const amt=n=>r2(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFracti
 const qrSrc=q=>q&&(/^data:image\/(png|jpeg);base64,/.test(q)||/^\/_blob\/[0-9a-f]{32}$/.test(q))?q:'';
 function sellerBlock(S){
   const P=S.sup||D.settings,ho=(P.ho||[]).filter(x=>String(x||'').trim()),br=(P.br||[]).filter(x=>String(x||'').trim());
-  return S.office==='branch'?`<b>${esc(P.firm)}</b>${br.map(esc).join('<br>')}<br>GSTIN - ${esc(P.gst)}`:
-    `<b>${esc(P.firm)}</b><span class="si-k">Head Office</span>${ho.map(esc).join('<br>')}<br>GSTIN - ${esc(P.gst)}${br.length?`<span class="si-k">Branch Office</span>${esc(br.join(', '))}`:''}`;
+  const fb=`<b style="white-space:nowrap;font-size:${fitPx(P.firm,14,226,'Helvetica,Arial,sans-serif',11)}px">${esc(P.firm)}</b>`;
+  return S.office==='branch'?`${fb}${br.map(esc).join('<br>')}<br>GSTIN - ${esc(P.gst)}`:
+    `${fb}<span class="si-k">Head Office</span>${ho.map(esc).join('<br>')}<br>GSTIN - ${esc(P.gst)}${br.length?`<span class="si-k">Branch Office</span>${esc(br.join(', '))}`:''}`;
 }
 const partyBlock=(lines,gst,label)=>{const l=(lines||[]).filter(x=>String(x||'').trim());return `<p class="si-l">${label}</p><b>${esc(l[0]||'')}</b>${l.slice(1).map(x=>'<br>'+esc(x)).join('')}${gst?`<br>GST - ${esc(normG(gst)||gst)}`:''}`};
 function stdInvoice(S){
@@ -2332,8 +2364,36 @@ async function start(){
     else{try{await Store.putSettings(Object.assign(clone(D.settings),{histV:4}))}catch(e){}}}
   if((cur&&dirty)||(rcur&&rdirty))toast('Your unsaved invoice draft is in the Invoice editor');
 }
+{const cur0=document.documentElement.dataset.skin||'forest';document.querySelectorAll('#skins input').forEach(r=>{r.checked=r.value===cur0;r.onchange=()=>{document.documentElement.dataset.skin=r.value;try{localStorage.setItem('eama-skin',r.value)}catch(e){}toast(r.value==='graphite'?'Graphite & brass':'Forest green')}})}
 (async()=>{chrome();show('dash');await Store.init();chrome();await start();if(document.fonts)document.fonts.ready.then(fit)})();
 }
 </script>
+<style>
+/* ---- skin: Graphite & brass (quiet, premium) ---- */
+:root[data-skin=graphite]{--bg:light-dark(#f3f1ec,#111214);--panel:light-dark(#fffefb,#1a1b1e);--ink:light-dark(#1b1c1f,#e9e6df);--mute:light-dark(#6c6a64,#a19d94);--line:light-dark(#e3dfd6,#2d2e32);--g:light-dark(#22252b,#d2b47c);--g2:light-dark(#f0ece3,#26272b);--bar:light-dark(#2d3138,#bfa06a);--barH:light-dark(#a8854c,#e0c48e)}
+:root[data-skin=graphite] .side,:root[data-skin=graphite] .mbar{background:#15161a;color:#dcd8cf;border-right:1px solid #24252a}
+:root[data-skin=graphite] .sb-brand p,:root[data-skin=graphite] .mode{color:#948f84}
+:root[data-skin=graphite] .sb-brand svg rect{fill:#2a2c31}
+:root[data-skin=graphite] .sb-new:not(.ls) .btn.pri{background:#c9a96e;border-color:#c9a96e;color:#15161a}
+:root[data-skin=graphite] .nav .grp{color:#7f7b72;letter-spacing:.3px}
+:root[data-skin=graphite] .nav button{color:#cfcbc2}
+:root[data-skin=graphite] .nav button[aria-current=page]{background:#ffffff12;color:#fff;box-shadow:inset 2px 0 0 #c9a96e}
+:root[data-skin=graphite] .nav button[aria-current=page] svg{color:#c9a96e}
+:root[data-skin=graphite] .btn.ghost{border-color:#ffffff26;color:#dcd8cf}
+:root[data-skin=graphite] .btn.pri,:root[data-skin=graphite] .seg label:has(input:checked){color:light-dark(#fff,#15161a)}
+:root[data-skin=graphite] .kpi.hero{background:light-dark(#1d1f24,#22242a);border-color:light-dark(#1d1f24,#3a3b40);color:#f4f1ea}
+:root[data-skin=graphite] .kpi.hero span,:root[data-skin=graphite] .kpi.hero small{color:#c9bfa9}
+:root[data-skin=graphite] .meter i{background:#b08d57}
+:root[data-skin=graphite] :focus-visible{outline-color:#b08d57}
+:root[data-skin=graphite] .ck input,:root[data-skin=graphite] .tbl .sel input{accent-color:#22252b}
+:root[data-skin=graphite] .card,:root[data-skin=graphite] .kpi,:root[data-skin=graphite] .stat{box-shadow:0 1px 0 #0000000a}
+.skins{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+.skins label{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;width:180px;font-size:14px;font-weight:600}
+.skins label:has(input:checked){border-color:var(--g);box-shadow:0 0 0 2px var(--g)}
+.skins input{position:absolute;opacity:0}
+.skins .pv{display:grid;grid-template-columns:34% 1fr;height:64px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.skins .pv i:first-child{display:block}.skins .pv i:last-child{display:flex;flex-direction:column;gap:5px;padding:8px}
+.skins .pv b{display:block;height:7px;border-radius:3px}
+</style>
 </body>
 </html>
