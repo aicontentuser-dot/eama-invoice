@@ -221,6 +221,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .page.cs .cs-it tr.tot td{border-top:1.5px solid var(--ln)}
 .page.cs .cs-it tr.gt td{font-size:1.07em}
 .page.cs .cs-dc{width:84%;margin-left:auto;margin-right:auto}
+.page.cs .cs-dc.noinv{width:72%}
 .page.cs .cs-dc th.cap{font-size:1.02em}
 .page.cs .cs-note{margin-top:10px}
 .page.cs .cs-sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:34px}
@@ -291,7 +292,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .fg .w{grid-column:1/-1}
 .fl{display:block}
 .fl span{display:block;font-size:13px;color:var(--mute);margin-bottom:3px}
-.fl input,.fl select,.fl textarea,.sel{width:100%;min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--field);font-size:16px}
+.fl input,.fl select,.fl textarea,input.sel,select.sel{width:100%;min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--field);font-size:16px}
 .fl textarea{min-height:64px;resize:vertical}
 .hint{font-size:13px;color:var(--mute);margin:8px 0 0}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -452,14 +453,16 @@ button,input,select,textarea{font:inherit;color:inherit}
 .stat.out b{color:var(--red)}
 @media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
-.filters input{flex:1 1 240px}
+.filters input{flex:1 1 180px}
 .filters select{width:auto;flex:none}
 .tbl{width:100%;border-collapse:collapse;font-size:14px}
 .tbl th{text-align:left;font-size:12.5px;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 .tbl td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
 .tbl tbody tr{cursor:pointer}
 .tbl tbody tr:hover{background:var(--g2)}
-.tbl tr.sel{background:var(--g2)}
+.tbl tr.sel,.tbl tr.on{background:var(--g2)}
+#cTbl td{white-space:normal}#cTbl td:first-child{min-width:170px}#cTbl td.n{white-space:nowrap}
+.filters select.sel{flex:0 1 auto;width:auto;max-width:220px}
 .tbl .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tbl .neg{color:var(--red);font-weight:600}
 .pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap}
@@ -712,8 +715,7 @@ body.has-bar{padding-bottom:84px}
 
 <!-- ================= PURCHASES ================= -->
 <section class="view" id="v-purch" hidden>
-  <div class="phead"><div><h2>Purchases</h2><p>Bills received. Rent billed to EAMA by family members is added from the banner.</p></div></div>
-  <div class="banner" id="pBanner" hidden><span id="pBannerTxt"></span><button class="btn sm pri" id="pBannerBtn">Add them</button></div>
+  <div class="phead"><div><h2>Purchases</h2><p>Bills from suppliers. Upload a bill PDF or photo and it is read for you.</p></div></div>
   <div class="stats" id="pStats"></div>
   <div class="card">
     <div class="filters">
@@ -736,7 +738,9 @@ body.has-bar{padding-bottom:84px}
 .kinv input{width:18px;height:18px;accent-color:var(--g)}.kinv span{color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pkrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:var(--panel)}
 .pkrow label{display:flex;gap:9px;align-items:center;flex:1 1 280px;font-size:14.5px;cursor:pointer}.pkrow label input{width:19px;height:19px;accent-color:var(--g)}
-.pkc{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center}.pkc b{min-width:18px;text-align:center;color:var(--ink);font-size:15px}.pkrow.off{opacity:.55}.kseg label{padding:0 12px}
+.pkc{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center}.fvbody{flex:1;overflow:auto;background:#5d6661;padding:16px;display:flex;flex-direction:column;align-items:center;gap:14px}.fvbody canvas{background:#fff;box-shadow:0 6px 24px #0005;max-width:100%;height:auto!important}
+#nav button .nb{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:700;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#ffffff1f;color:inherit;display:inline-flex;align-items:center;justify-content:center}
+.pkc b{min-width:18px;text-align:center;color:var(--ink);font-size:15px}.pkrow.off{opacity:.55}.kseg label{padding:0 12px}
 .orow{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;width:100%;padding:9px 6px;border-bottom:1px solid var(--line);cursor:pointer}.orow:hover{background:var(--g2)}.orow small{display:block;color:var(--mute);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.orow .n{text-align:right}
 .btn.file.busy,.btn.busy{opacity:.6;pointer-events:none}.pkm{display:flex;gap:4px}
 .omnote{background:var(--g2);border-radius:10px;padding:10px 12px;font-size:14px;margin:0 0 12px}
@@ -749,7 +753,7 @@ body.has-bar{padding-bottom:84px}
   <div class="stats" id="oStats" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))"></div>
   <div class="card"><div class="filters"><input class="sel" id="oq" type="search" placeholder="Search order no., customer, scheme, item…"></div>
     <div class="scroll"><table class="tbl stack" id="oTbl"></table></div></div>
-  <div class="card" style="margin-top:14px"><div class="filters" style="justify-content:space-between"><h2 style="margin:0;font-size:18px">Consolidated invoices <small class="mu" style="font-weight:400;font-size:13px">summaries for submitting bills — not counted as invoices</small></h2><button class="btn" id="kNew">+ Consolidated invoice</button></div>
+  <div class="card" style="margin-top:14px"><div class="filters" style="justify-content:space-between"><h2 style="margin:0">Consolidated invoices <small>summaries for submitting bills — not counted as invoices</small></h2><button class="btn" id="kNew">+ Consolidated invoice</button></div>
     <div class="scroll"><table class="tbl stack" id="kTbl"></table></div></div>
 </section>
 
@@ -770,6 +774,7 @@ body.has-bar{padding-bottom:84px}
       <div class="card chk"><h2>Checks</h2><div id="kChk"></div></div>
       <div class="card"><h2>Invoices included</h2><label class="ck"><input type="checkbox" id="kAll"> Show invoices of every customer</label><div class="kinvs" id="kInv"></div></div>
       <div class="card"><h2>Details</h2><div class="fg">
+        <label class="fl w"><span>Title <small>(blank = automatic: TAX INVOICE if any item has GST, else INVOICE)</small></span><input data-c="title" id="kTitleIn" autocapitalize="characters"></label>
         <label class="fl"><span>Number <small>(last invoice + A)</small></span><input data-c="no"></label>
         <label class="fl"><span>Invoice dated</span><input type="date" data-c="date"></label>
         <label class="fl w"><span>To — line 1 (bold)</span><input data-c="to.0"></label>
@@ -825,6 +830,10 @@ body.has-bar{padding-bottom:84px}
   </div>
 </div></div>
 
+<div class="modal" id="fvModal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="fvTitle" style="max-width:1080px;height:calc(100vh - 32px)">
+  <div class="mhead"><div><h2 id="fvTitle">Document</h2><p id="fvMeta"></p></div><div class="row"><button class="btn sm" id="fvDl" type="button">Download</button><button class="btn sm" id="fvClose" type="button">Close</button></div></div>
+  <div class="fvbody" id="fvBody"></div>
+</div></div>
 <div class="modal" id="pkModal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="pkTitle" style="max-width:760px">
   <div class="mhead"><div><h2 id="pkTitle">Delivery pack</h2><p id="pkMeta"></p></div><div class="row"><button class="btn sm" id="pkClose" type="button">Close</button></div></div>
   <div style="padding:16px 18px;overflow:auto"><div id="pkList"></div><p class="hint" id="pkHint"></p>
@@ -881,18 +890,18 @@ body.has-bar{padding-bottom:84px}
 
 <!-- ================= CUSTOMERS / PLACES / PRODUCTS ================= -->
 <style>
-.crud{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+.crud{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px;align-items:start}
 @media(max-width:1000px){.crud{grid-template-columns:minmax(0,1fr)}}
 .crud .filters input{flex:1 1 200px}
 </style>
 <section class="view" id="v-crud" hidden>
+  <div class="phead"><div><h2 id="cTitle"></h2><p id="cSub"></p></div></div>
   <div class="card" id="cExtra" hidden style="margin-bottom:18px"><h2>Make a month’s rent invoices <small>one invoice per active tenancy, dated on its invoice day</small></h2>
     <div class="row" style="margin-bottom:10px"><label class="fl"><span>Month</span><input type="month" class="sel" id="mkMonth"></label><button class="btn pri" id="mkGo" style="margin-top:18px">Make invoices</button></div>
     <div class="scroll"><table class="tbl stack" id="mkTbl"></table></div>
     <p class="hint">Numbers come from each landlord’s “Next invoice number”. Already-made months show “made”. E-invoices still need generating on the portal for AKJ’s bills to registered tenants — then upload the portal PDFs on the Invoices tab.</p></div>
   <div class="crud">
     <div class="card">
-      <h2 id="cTitle"></h2>
       <div class="filters"><input class="sel" id="cq" type="search" placeholder="Search…"><button class="btn pri" id="cNew">+ Add</button></div>
       <div class="scroll"><table class="tbl stack" id="cTbl"></table></div>
     </div>
@@ -1235,6 +1244,7 @@ function show(v){
   $('v-list').hidden=v!=='list';$('v-edit').hidden=v!=='edit';$('v-redit').hidden=v!=='redit';$('v-purch').hidden=v!=='purch';$('v-orders').hidden=v!=='orders';$('v-cons').hidden=v!=='cons';$('v-settings').hidden=v!=='settings';
   $('v-crud').hidden=!SCH[v];
   if(v==='redit'){if(!rcur)newRent();else{fillRent();renderRent()}}
+  try{navBadges()}catch(e){}
   if(v==='purch')renderPurch();if(v==='orders')renderOrders();if(v==='cons')renderCons();
   if(v==='list')renderList();
   if(v==='dash')renderDash();
@@ -1260,7 +1270,7 @@ $('bNew').onclick=e=>{e.stopPropagation();const m=$('lsMenu'),o=m.hidden;closeMe
 document.addEventListener('click',e=>{if(!e.target.closest('.sb-new'))closeMenus()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('sbMenu').hidden){$('sbMenu').hidden=true;$('sbNew').focus()}if(document.body.classList.contains('navopen'))$('scrim').click()}});
 $('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let v=b.dataset.v;if(v==='edit')v=lastEd;show(v)});
-function chrome(){
+function chrome(){try{navBadges()}catch(e){}
   $('brandFirm').textContent=['EAMA',...D.issuers.map(i=>i.code)].join(' · ');
   $('mode').querySelector('span').textContent=Store.mode==='cloud'?'Saved to this Claude page':GH.on()?('Saved in this browser · GitHub '+(GH.last?'synced '+GH.last:'sync on')):'Saved in this browser';
 }
@@ -1470,7 +1480,7 @@ const pvGo=d=>{const ix=pvIds.indexOf(pv.id)+d;if(ix<0||ix>=pvIds.length)return;
 $('pvClose').onclick=closePv;$('pvPrev').onclick=()=>pvGo(-1);$('pvNext').onclick=()=>pvGo(1);
 $('pvModal').addEventListener('click',e=>{if(e.target.id==='pvModal')closePv()});
 $('pvModal').addEventListener('change',e=>{if(e.target.name==='pvdoc'){pvDoc=e.target.value;renderPv()}});
-document.addEventListener('keydown',e=>{if($('pvModal').hidden)return;
+document.addEventListener('keydown',e=>{if($('pvModal').hidden||!$('fvModal').hidden||!$('pkModal').hidden)return;
   if(e.key==='Escape')closePv();
   else if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))pvGo(e.key==='ArrowLeft'?-1:1)});
 $('pvEdit').onclick=()=>{if(pv.kind==='rent'){const go=()=>{openRent(pv);closePv();show('redit')};if(rdirty&&rcur&&rcur.id!==pv.id){twoStep($('pvEdit'),'pvedit','Discard editor changes?',go);return}go();return}
@@ -1634,9 +1644,9 @@ const SCH={
     row:p=>[p.l0,[p.l1,p.l2].filter(Boolean).join(', '),p.delivery,D.invoices.filter(i=>i.placeId===p.id).length],
     used:p=>D.invoices.filter(i=>i.placeId===p.id).length},
   products:{t:'Products & stock',one:'product',empty:'No products yet. Add what you sell to pick it quickly on invoices.',
-    f:[['name','Item name',1],['desc','Description',1],['hsn','HSN code'],['unit','Unit'],['rate','Rate incl. GST (₹) — govt format'],['rateEx','Rate before GST (₹) — standard format'],['gst','GST %'],['pack','Packing size'],['stock','Stock received (blank = don’t track)',1]],
-    head:['Item','HSN','Rate','Opening / received','Purchased','Sold','Available'],n:[2,3,4,5,6],
-    row:p=>{const s=sold(p.id),b=bought(p.id),tr=String(p.stock??'').trim()!==''||b>0,av=num(p.stock)+b-s;return [p.name+(p.desc?' — '+p.desc:''),p.hsn,String(p.rate??'').trim()!==''?inr(num(p.rate)):String(p.rateEx??'').trim()!==''?inr(num(p.rateEx))+' + GST':'—',String(p.stock??'').trim()!==''?qty(num(p.stock)):'—',qty(b),qty(s),tr?{v:qty(av),neg:av<0}:'—']},
+    f:[['name','Item name',1],['desc','Description',1],['hsn','HSN code'],['unit','Unit'],['rateEx','Rate before GST (₹)'],['rate','Rate incl. GST (₹)'],['gst','GST %'],['pack','Packing size'],['stock','Stock received (blank = don’t track)',1]],
+    head:['Item','HSN','Before GST','Incl. GST','Bought','Sold','In stock'],n:[2,3,4,5,6],
+    row:p=>{const s=sold(p.id),b=bought(p.id),tr=String(p.stock??'').trim()!==''||b>0,av=num(p.stock)+b-s;const g=num(p.gst),hasI=String(p.rate??'').trim()!=='',hasE=String(p.rateEx??'').trim()!=='',ex=hasE?num(p.rateEx):hasI?r2(num(p.rate)/(1+g/100)):null,inc=hasI?num(p.rate):hasE?r2(num(p.rateEx)*(1+g/100)):null;return [p.name+(p.desc?' — '+p.desc:''),p.hsn,ex==null?'—':inr(ex),inc==null?'—':inr(inc),qty(num(p.stock)+b),qty(s),tr?{v:qty(av),neg:av<0}:'—']},
     used:p=>sold(p.id)},
   issuers:{t:'Landlords',one:'landlord',empty:'No landlords yet.',
     f:[['code','Short code (e.g. AKJ)'],['name','Name (printed)'],['l1','Address line 1',1],['l2','Address line 2',1],['l3','Address line 3',1],['l4','Address line 4',1],['contact','Contact'],['pan','PAN'],['gst','GSTIN (or URP if not registered)'],['einv','E-invoice needed?',0,'yes'],['nextNo','Next invoice number'],['note','Note printed on invoices',1],
@@ -1663,11 +1673,11 @@ const SCH={
 let crudCol='customers',crudSel=null;
 function renderCrud(){
   const S=SCH[crudCol],q=$('cq').value.trim().toLowerCase();
-  $('cTitle').textContent=S.t;$('cNew').textContent='+ Add '+S.one;
+  $('cTitle').textContent=S.t;$('cSub').textContent=S.sub||'';$('cNew').textContent='+ Add '+S.one;
   const list=D[crudCol].filter(x=>!q||Object.values(x).join(' ').toLowerCase().includes(q));
   $('cTbl').innerHTML=!D[crudCol].length?`<tbody><tr><td class="empty">${S.empty}</td></tr></tbody>`:!list.length?'<tbody><tr><td class="empty">Nothing matches.</td></tr></tbody>':
     '<thead><tr>'+S.head.map((h,j)=>`<th class="${S.n.includes(j)?'n':''}">${h}</th>`).join('')+'</tr></thead><tbody>'+
-    list.map(x=>`<tr data-id="${esc(x.id)}" class="${x.id===crudSel?'sel':''}">`+S.row(x).map((v,j)=>{const o=v&&typeof v==='object';return `<td class="${S.n.includes(j)?'n':''} ${o&&v.neg?'neg':''}">${esc(o?v.v:v)}</td>`}).join('')+'</tr>').join('')+'</tbody>';
+    list.map(x=>`<tr data-id="${esc(x.id)}" class="${x.id===crudSel?'on':''}">`+S.row(x).map((v,j)=>{const o=v&&typeof v==='object';return `<td class="${S.n.includes(j)?'n':''} ${o&&v.neg?'neg':''}">${esc(String(o?v.v:v??'').replace(/,(\s*,)+/g,','))}</td>`}).join('')+'</tr>').join('')+'</tbody>';
   const x=D[crudCol].find(r=>r.id===crudSel)||{};
   $('cFormTitle').textContent=crudSel?'Edit '+S.one:'New '+S.one;
   $('cForm').innerHTML=S.f.map(([k,l,w,t])=>{const v=x[k];let inp;
@@ -1680,7 +1690,7 @@ function renderCrud(){
   $('cChk').innerHTML=S.chk&&crudSel?chkHtml(S.chk(x)):'';renderLeaseExtra();
   $('cDel').hidden=!crudSel;
   const u=crudSel?S.used(x):0;
-  $('cHint').textContent=crudSel&&u?`Used on saved invoices — editing here won’t change those invoices.`:crudCol==='products'?'Available = opening/received + purchased (Purchases tab) − sold (saved invoices).':crudCol==='leases'?'Tick and make invoices above. Changing a tenancy doesn’t change invoices already made.':'';
+  $('cHint').textContent=crudSel&&u?`Used on saved invoices — editing here won’t change those invoices.`:crudCol==='products'?'Fill either rate — the other is worked out from the GST %. Govt-supply invoices use the rate incl. GST, standard invoices the rate before GST. In stock = opening + bought (Purchases) − sold.':crudCol==='leases'?'Tick and make invoices above. Changing a tenancy doesn’t change invoices already made.':'';
 }
 $('cq').addEventListener('input',renderCrud);
 $('cTbl').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(!tr)return;crudSel=tr.dataset.id;renderCrud();if(innerWidth<1000)$('cFormCard').scrollIntoView({behavior:'smooth'})});
@@ -2239,7 +2249,7 @@ function pPaid(p){const t=calcP(p).total;return p.status==='Paid'?t:Math.min(t,n
 async function syncPurchase(inv){
   if(inv.kind!=='rent')return;const eama=normG(D.settings.gst);if(!eama||normG(inv.billGst)!==eama)return;
   if(inv.status==='Cancelled'){const ex=(D.purchases||[]).find(x=>x.srcInv===inv.id);if(ex)await Store.del('purchases',ex.id);return}
-  const ex=(D.purchases||[]).find(x=>x.srcInv===inv.id),p=fromRent(inv,ex);
+  const ex=(D.purchases||[]).find(x=>x.srcInv===inv.id);if(!ex)return;const p=fromRent(inv,ex);
   if(ex&&JSON.stringify(stripP(ex))===JSON.stringify(stripP(p)))return;
   await Store.put('purchases',p);
 }
@@ -2256,7 +2266,6 @@ function pFiltered(){const q=$('pq').value.trim().toLowerCase(),y=$('pFy').value
 function renderPurch(){
   const ys=[...new Set((D.purchases||[]).map(p=>fy(p.billDate)).filter(Boolean))].sort().reverse(),cv=$('pFy').value;
   $('pFy').innerHTML='<option value="">All years</option>'+ys.map(y=>`<option value="${y}">FY ${y}</option>`).join('');if(ys.includes(cv))$('pFy').value=cv;
-  const pend=pendingRent();$('pBanner').hidden=!pend.length;$('pBannerTxt').textContent=pend.length?`${pend.length} rent invoice${pend.length>1?'s':''} billed to EAMA (${pend.map(x=>x.invNo).join(', ')}) ${pend.length>1?'are':'is'} not in purchases yet.`:'';
   const list=pFiltered();let tx=0,gst=0,rcm=0,tot=0,due=0;for(const p of list){const k=calcP(p);tx+=k.taxable;gst+=k.itc;rcm+=k.rcmTax;tot+=k.total;due+=Math.max(0,k.total-pPaid(p))}
   $('pStats').innerHTML=[['Bills',list.length],['Before GST',inr(tx)],['Input GST (ITC)',inr(gst)],['RCM payable',inr(rcm),rcm?'out':''],['To pay',inr(due),'out']].map(s=>`<div class="stat ${s[2]||''}"><span>${s[0]}</span><b>${s[1]}</b></div>`).join('');
   $('pStats').style.gridTemplateColumns='repeat(auto-fit,minmax(170px,1fr))';fitNums();
@@ -2265,7 +2274,6 @@ function renderPurch(){
     list.map(p=>{const k=calcP(p);return `<tr data-pid="${esc(p.id)}" tabindex="0"><td data-l="Bill date">${esc(fShort(p.billDate))}</td><td data-l="Supplier"><b>${esc(p.supplier)}</b><br><small class="mu">${esc(p.supGst)}</small></td><td data-l="Bill no.">${esc(p.billNo)}${(p.files||[]).length?' 📎':''}${p.forInv?`<br><small class="mu">for ${esc((D.invoices.find(i=>i.id===p.forInv)||{}).invNo||'')}</small>`:''}</td><td data-l="Booked in">${esc(p.entity)}</td><td class="n" data-l="Before GST">${inr(k.taxable)}</td><td class="n" data-l="GST">${inr(k.gst)}</td><td data-l="Type">${p.rcm?'<span class="badge warn">RCM</span>':p.itc?'<span class="badge ok">ITC</span>':'—'}${p.srcInv?' <small class="mu">auto</small>':''}</td><td class="n" data-l="Total">${inr(k.total)}</td><td data-l="Status"><span class="pill ${p.status==='Part paid'?'Part':esc(p.status||'Unpaid')}">${esc(p.status||'Unpaid')}</span></td></tr>`}).join('')+'</tbody>';
 }
 $('pq').addEventListener('input',renderPurch);$('pFy').addEventListener('change',renderPurch);
-$('pBannerBtn').onclick=async()=>{const b=$('pBannerBtn');b.disabled=true;try{for(const inv of pendingRent())await Store.put('purchases',fromRent(inv));toast('Added to purchases');renderPurch()}catch(er){toast(failMsg(er))}finally{b.disabled=false}};
 let pcur=null;
 function openP(p,draft){pPend=[];pcur=p?clone(p):Object.assign({id:uid('p-'),entity:'EAMA',supplier:'',supGst:'',billNo:'',billDate:today(),items:[{pid:'',desc:'',hsn:'',qty:1,unit:'Nos',rate:'',gst:18}],rcm:false,itc:true,roundOff:'',status:'Unpaid',paid:'',paidOn:'',notes:'',files:[],created:''},draft||{});pcur.files=pcur.files||[];
   $('pmTitle').textContent=p?'Purchase bill '+(p.billNo||''):draft?'Check this purchase bill':'New purchase bill';$('pmSupPick').innerHTML=opts(D.suppliers||[],pcur.supplierId,(D.suppliers||[]).length?'Pick a saved supplier…':'No saved suppliers yet',x=>x.name+(x.gst?' — '+x.gst:''));fillPForInv();$('pmMeta').textContent=p&&p.srcInv?'Made from a rent invoice billed to EAMA — it updates when that invoice changes.':'';
@@ -2375,7 +2383,7 @@ async function openFile(f){
   }catch(e){toast(e&&e.message&&e.message.length>8?e.message:'Couldn’t open that file.')}
 }
 async function dropFile(f){try{if(f.store==='asset'&&assetsNS)await assetsNS.delete(f.ref);else if(f.store==='idb')await IDB.del(f.ref);else if(f.store==='gh')await GH.delFile(f.ref)}catch(e){}}
-function filesHtml(list,edit){
+function filesHtml(list,edit){if(list&&list.length)return '<div class="files">'+list.map((f,i)=>`<div class="file-row"><span class="fk">${esc(KIND[f.kind]||'Document')}</span><span class="fn" title="${esc(f.name)}">${esc(f.name)}</span><span class="mu fs">${kb(f.size||0)}</span><button class="btn sm" type="button" data-fopen="${i}">View</button>${edit?`<button class="btn sm warn" type="button" data-fdel="${i}">Remove</button>`:''}</div>`).join('')+'</div>';
   if(!list||!list.length)return '<p class="hint" style="margin:0 0 10px">No documents yet. Attach the e-invoice, e-way bill, transport docket or signed copies.</p>';
   return '<div class="files">'+list.map((f,i)=>`<div class="file-row"><span class="fk">${esc(KIND[f.kind]||'Document')}</span><span class="fn" title="${esc(f.name)}">${esc(f.name)}</span><span class="mu fs">${kb(f.size||0)}</span><button class="btn sm" type="button" data-fopen="${i}">${inClaude?'Download':'Open'}</button>${edit?`<button class="btn sm warn" type="button" data-fdel="${i}">Remove</button>`:''}</div>`).join('')+'</div>';
 }
@@ -2570,8 +2578,9 @@ $('omCons').onclick=()=>{if(!ocur)return;const ids=invsOfOrder(ocur).map(i=>i.id
 let ccur=null,cdirty=false;
 const byNo=(a,b)=>String(a.invNo).localeCompare(String(b.invNo));
 function nextConsNo(invs,selfId){const last=invs.map(i=>i.invNo).filter(Boolean).sort().pop()||'';if(!last)return '';for(const ch of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'){const n=last+ch;if(!(D.consols||[]).some(c=>c.no===n&&c.id!==selfId))return n}return last+'A'}
+function joinOrd(list){const u=[...new Set(list.map(x=>String(x||'').trim()).filter(Boolean))];if(u.length<2)return u[0]||'';const pre=u[0].slice(0,u[0].lastIndexOf('/')+1);return pre&&u.every(x=>x.startsWith(pre))?pre+u.map(x=>x.slice(pre.length)).join(' & '):u.join(', ')}
 function newCons(ids,o){const invs=ids.map(id=>D.invoices.find(x=>x.id===id)).filter(Boolean).sort(byNo),f=invs[0]||{};
-  ccur={id:uid('k-'),no:nextConsNo(invs),autoNo:true,date:today(),invIds:invs.map(i=>i.id),to:pad5(f.bill),toGst:f.billGst||'',sameBy:true,by:pad5(f.bill),ordNo:(o&&o.orderNo)||f.ordNo||'',ordDate:(o&&o.date)||f.ordDate||'',scheme:(o&&o.scheme)||f.scheme||'',tpl:f.tpl||'classic',office:f.office||'both',showInv:true,note:'',created:'',updated:''};
+  ccur={id:uid('k-'),no:nextConsNo(invs),autoNo:true,date:today(),invIds:invs.map(i=>i.id),to:pad5(f.bill),toGst:f.billGst||'',sameBy:true,by:pad5(f.bill),ordNo:(o&&o.orderNo)||joinOrd(invs.map(i=>i.ordNo)),ordDate:(o&&o.date)||([...new Set(invs.map(i=>i.ordDate).filter(Boolean))].length===1?f.ordDate:f.ordDate||''),scheme:(o&&o.scheme)||f.scheme||'',tpl:f.tpl||'classic',office:f.office||'both',showInv:true,note:'',created:'',updated:''};
   cdirty=true;show('cons')}
 function openCons(c){ccur=clone(c);cdirty=false;show('cons')}
 function consData(c){const invs=(c.invIds||[]).map(id=>D.invoices.find(x=>x.id===id)).filter(Boolean).sort(byNo);
@@ -2582,7 +2591,7 @@ function consData(c){const invs=(c.invIds||[]).map(id=>D.invoices.find(x=>x.id==
   return {invs,rows,std,total:r2(total),taxable:r2(taxable),cg:r2(cg),ig:r2(ig),ro:r2(ro),gs,taxed:rows.some(x=>x.g>0),mixed:invs.some(i=>i.fmt==='std')&&invs.some(i=>i.fmt!=='std'),unit:unitOf(rows.map(x=>x.it.unit))}}
 const ORD=n=>n+(n%100>=11&&n%100<=13?'th':['th','st','nd','rd'][n%10]||'th');
 const fOrd=s=>{const d=pd(s);return d?`${ORD(d[2])} ${MONTHS[d[1]][0].toUpperCase()+MONTHS[d[1]].slice(1)} ${d[0]}`:''};
-function consPage(c){const d=consData(c),f=d.invs[0]||{},P=f.sup||D.settings,o={sup:P,office:c.office,tpl:c.tpl},by=c.sameBy?c.to:c.by,ttl=d.taxed?'TAX INVOICE':'INVOICE';
+function consPage(c){const d=consData(c),f=d.invs[0]||{},P=f.sup||D.settings,o={sup:P,office:c.office,tpl:c.tpl},by=c.sameBy?c.to:c.by,ttl=String(c.title||'').trim()||(d.taxed?'TAX INVOICE':'INVOICE');
   const blk=(lab,a,g)=>{const out=[C(lab,'b lbl'),C(L(a,0),'b')];for(let i=1;i<5;i++)if(String(L(a,i)).trim())out.push(C(L(a,i)));if(g)out.push(C('GST - '+g));return out};
   const top=blk('To',c.to,c.toGst);while(top.length<6)top.push(C(''));
   const c1=[...top,C('','sep'),...blk('Order By',by,c.sameBy?'':'')];
@@ -2593,7 +2602,7 @@ function consPage(c){const d=consData(c),f=d.invs[0]||{},P=f.sup||D.settings,o={
   let tax='';
   if(d.taxed){if(d.std){tax=`<tr><td colspan="${cols-1}" class="r">Taxable value</td><td class="n">${inr(d.taxable)}</td></tr>`+(d.ig?`<tr><td colspan="${cols-1}" class="r">IGST${gsTxt!=null?' '+gsTxt+'%':''}</td><td class="n">${inr(d.ig)}</td></tr>`:'')+(d.cg?`<tr><td colspan="${cols-1}" class="r">CGST${gsTxt!=null?' '+pct(gsTxt):''}</td><td class="n">${inr(d.cg)}</td></tr><tr><td colspan="${cols-1}" class="r">SGST${gsTxt!=null?' '+pct(gsTxt):''}</td><td class="n">${inr(d.cg)}</td></tr>`:'')+(d.ro?`<tr><td colspan="${cols-1}" class="r">Round off</td><td class="n">${inr(d.ro)}</td></tr>`:'')}
     else tax=`<tr><td colspan="${cols-1}" class="r">Inclusive of CGST${gsTxt!=null?' '+pct(gsTxt):''}</td><td class="n">${inr(d.cg)}</td></tr><tr><td colspan="${cols-1}" class="r">Inclusive of SGST${gsTxt!=null?' '+pct(gsTxt):''}</td><td class="n">${inr(d.cg)}</td></tr>`}
-  const dc=d.invs.map((i,n)=>`<tr><td class="c">${n+1}</td><td>${esc(i.delivery||L(i.ship,1)||L(i.ship,0))}</td>${c.showInv!==false?`<td class="c">${esc(i.invNo)}</td>`:''}<td class="c">${esc(i.dcNo)}</td><td class="c">${esc(dmy(i.date))}</td><td class="n">${qty(tqInv(i))}</td></tr>`).join('');
+  const dc=d.invs.map((i,n)=>`<tr><td class="c">${n+1}</td><td class="c">${esc(i.delivery||L(i.ship,1)||L(i.ship,0))}</td>${c.showInv!==false?`<td class="c">${esc(i.invNo)}</td>`:''}<td class="c">${esc(i.dcNo)}</td><td class="c">${esc(dmy(i.date))}</td><td class="n">${qty(tqInv(i))}</td></tr>`).join('');
   return `<div class="page cs t-${esc(c.tpl||'classic')}">${title(ttl,o)}
   ${headTable(c1,c2,supplierCol(o))}
   ${c.scheme?`<div class="bar cs-sch">Scheme - ${esc(c.scheme)}</div>`:''}
@@ -2602,7 +2611,7 @@ function consPage(c){const d=consData(c),f=d.invs[0]||{},P=f.sup||D.settings,o={
   <tr class="tot"><td></td><td colspan="3" class="r b">TOTAL</td><td class="n b">${d.unit?qty(sumQ):''}</td><td class="c">${esc(d.unit)}</td><td></td>${d.taxed?'<td></td>':''}<td class="n b">${inr(d.std?d.taxable:d.total)}</td></tr>
   ${tax}<tr class="gt"><td colspan="${cols-1}" class="r b">GRAND TOTAL</td><td class="n b">${inr(d.total)}</td></tr>
   <tr><td colspan="${cols-2}" class="c b">${esc(/only\s*$/i.test(words(d.total))?words(d.total):words(d.total)+' Only')}</td><td colspan="2" class="c">${d.taxed?(d.std?'GST included above':'GST inclusive'):'GST EXEMPTED'}</td></tr></table>
-  <table class="cs-dc"><colgroup><col style="width:7%"><col>${c.showInv!==false?'<col style="width:17%">':''}<col style="width:17%"><col style="width:15%"><col style="width:16%"></colgroup>
+  <table class="cs-dc${c.showInv!==false?'':' noinv'}"><colgroup>${c.showInv!==false?'<col style="width:7%"><col style="width:29%"><col style="width:17%"><col style="width:17%"><col style="width:14%"><col style="width:16%">':'<col style="width:9%"><col style="width:35%"><col style="width:20%"><col style="width:17%"><col style="width:19%">'}</colgroup>
   <tr><th colspan="${c.showInv!==false?6:5}" class="cap">Quantity delivered as per the challans below (enclosed)</th></tr>
   <tr><th>SN</th><th>Place</th>${c.showInv!==false?'<th>Invoice No</th>':''}<th>Challan No</th><th>Date</th><th class="n">Quantity${d.unit?' ('+esc(d.unit)+')':''}</th></tr>${dc}
   <tr class="tot"><td></td><td></td>${c.showInv!==false?'<td></td>':''}<td></td><td class="r b">TOTAL</td><td class="n b">${qty(d.invs.reduce((a,i)=>a+tqInv(i),0))}</td></tr></table>
@@ -2611,7 +2620,7 @@ function consPage(c){const d=consData(c),f=d.invs[0]||{},P=f.sup||D.settings,o={
 function consChecks(c){const d=consData(c),out=[];if(!d.invs.length)out.push({lv:'err',t:'Tick the invoices to include.'});if(d.invs.length===1)out.push({lv:'info',t:'Only one invoice is included.'});
   if(d.mixed)out.push({lv:'warn',t:'Mixes standard and govt-format invoices — rates are shown as each invoice has them.'});
   const cust=[...new Set(d.invs.map(i=>normG(i.billGst)+'|'+L(i.bill,0).toLowerCase()))];if(cust.length>1)out.push({lv:'warn',t:'The invoices are billed to different customers.'});
-  const on=[...new Set(d.invs.map(i=>normOrd(i.ordNo)).filter(Boolean))];if(on.length>1)out.push({lv:'warn',t:'The invoices refer to different order numbers.'});
+  const on=[...new Set(d.invs.map(i=>i.ordNo).filter(Boolean))];if(on.length>1&&normOrd(c.ordNo)!==normOrd(joinOrd(on)))out.push({lv:'info',t:'The invoices are against '+on.length+' orders: '+joinOrd(on)+'.'});
   if(!String(c.no||'').trim())out.push({lv:'err',t:'Enter the consolidated invoice number.'});else if((D.consols||[]).some(x=>x.id!==c.id&&x.no===c.no))out.push({lv:'err',t:'Another consolidated invoice has this number.'});
   else if(D.invoices.some(i=>i.invNo===c.no))out.push({lv:'err',t:'That number belongs to a real invoice.'});
   return out}
@@ -2624,20 +2633,20 @@ function renderCons(){if(!ccur){show('orders');return}
   $('kBy').hidden=!!ccur.sameBy;
   const sel=new Set(ccur.invIds);$('kInv').innerHTML=consCands().map(i=>`<label class="kinv"><input type="checkbox" data-kinv="${esc(i.id)}"${sel.has(i.id)?' checked':''}><b>${esc(i.invNo)}</b><span>${esc(fShort(i.date))} · ${esc(i.delivery||L(i.ship,1))} · ${qty(tqInv(i))} · ${inr(calc(i).total)}</span></label>`).join('')||'<p class="hint">No invoices to choose from.</p>';
   const ch=consChecks(ccur);$('kChk').innerHTML=ch.map(c=>`<div class="ci ${c.lv}"><i>!</i><span>${esc(c.t)}</span></div>`).join('')||'<div class="ci ok"><i>✓</i><span>Ready. This is only a summary for submitting the bills — it is not counted as an invoice.</span></div>';
-  $('kStage').innerHTML=consPage(ccur);fitTo($('kFit'),$('kStage'));$('kDel').hidden=!ccur.created}
+  $('kTitleIn').placeholder=consData(ccur).taxed?'TAX INVOICE':'INVOICE';$('kStage').innerHTML=consPage(ccur);fitTo($('kFit'),$('kStage'));$('kDel').hidden=!ccur.created}
 function kTouch(){cdirty=true;renderCons()}
-$('v-cons').addEventListener('input',e=>{const t=e.target;if(!ccur)return;if(t.dataset.c){if(t.type==='checkbox')setP(ccur,t.dataset.c,t.checked);else setP(ccur,t.dataset.c,t.value);if(t.dataset.c==='no')ccur.autoNo=false;
+$('v-cons').addEventListener('input',e=>{const t=e.target;if(!ccur)return;if(t.dataset.c){if(t.type==='checkbox')setP(ccur,t.dataset.c,t.checked);else setP(ccur,t.dataset.c,t.value);if(t.dataset.c==='no')ccur.autoNo=false;if(t.dataset.c==='ordNo')ccur.ordEdited=true;
   if(t.dataset.c==='sameBy'&&!t.checked&&!ccur.by.some(x=>x))ccur.by=pad5(ccur.to);kTouch()}});
 $('v-cons').addEventListener('change',e=>{const t=e.target;if(!ccur)return;
   if(t.dataset.kinv){const s=new Set(ccur.invIds);if(t.checked)s.add(t.dataset.kinv);else s.delete(t.dataset.kinv);ccur.invIds=[...s];const invs=ccur.invIds.map(id=>D.invoices.find(x=>x.id===id)).filter(Boolean);
     if(invs.length&&ccur.invIds.length===1&&!ccur.to.some(x=>x)){const f=invs[0];Object.assign(ccur,{to:pad5(f.bill),toGst:f.billGst||'',by:pad5(f.bill),ordNo:f.ordNo||ccur.ordNo,ordDate:f.ordDate||ccur.ordDate,scheme:f.scheme||ccur.scheme,tpl:f.tpl||ccur.tpl})}
-    if(ccur.autoNo)ccur.no=nextConsNo(invs,ccur.id);kTouch()}
+    if(ccur.autoNo)ccur.no=nextConsNo(invs,ccur.id);if(!ccur.ordEdited)ccur.ordNo=joinOrd(invs.map(i=>i.ordNo))||ccur.ordNo;kTouch()}
   if(t.name==='ktpl'){ccur.tpl=t.value;kTouch()}if(t.name==='koff'){ccur.office=t.value;kTouch()}if(t.id==='kAll')renderCons()});
 $('kSave').onclick=async()=>{const er=consChecks(ccur).filter(c=>c.lv==='err');if(er.length){toast(er[0].t);return}const c=clone(ccur);c.updated=new Date().toISOString();if(!c.created)c.created=c.updated;if(c.sameBy)c.by=pad5(c.to);
   try{await Store.put('consols',c);ccur=c;cdirty=false;toast('Consolidated invoice saved');renderCons()}catch(er){toast(failMsg(er))}};
 $('kDel').onclick=async()=>{if(!confirm('Delete consolidated invoice '+ccur.no+'? The invoices inside are not touched.'))return;try{await Store.del('consols',ccur.id);ccur=null;cdirty=false;show('orders')}catch(er){toast(failMsg(er))}};
 $('kBack').onclick=()=>{if(cdirty&&!confirm('Leave without saving this consolidated invoice?'))return;cdirty=false;show('orders')};
-$('kPdf').onclick=e=>run(e.currentTarget,async()=>saveFile(`${consData(ccur).taxed?'Tax Invoice':'Invoice'} ${ccur.no} (consolidated).pdf`,await makePdfHtml([consPage(ccur)])));
+$('kPdf').onclick=e=>run(e.currentTarget,async()=>saveFile(`${(String(ccur.title||'').trim()||(consData(ccur).taxed?'Tax Invoice':'Invoice')).replace(/\b\w+/g,w=>w[0].toUpperCase()+w.slice(1).toLowerCase())} ${ccur.no} (consolidated).pdf`,await makePdfHtml([consPage(ccur)])));
 $('kPrint').onclick=()=>{$('printArea').innerHTML=consPage(ccur);window.print()};if(!inClaude)$('kPrint').hidden=false;
 $('kPack').onclick=()=>openPack({cons:ccur});
 const kro=new ResizeObserver(()=>{if(view==='cons')fitTo($('kFit'),$('kStage'))});kro.observe($('kFit'));
@@ -2879,6 +2888,49 @@ function renderDashOrders(){const os=(D.orders||[]).map(o=>[o,orderStat(o)]).fil
 $('dOrd').addEventListener('click',e=>{const b=e.target.closest('[data-oid]');if(b){show('orders');openOrder((D.orders||[]).find(o=>o.id===b.dataset.oid))}});
 $('pkOpen').hidden=inClaude;$('pkOpen').onclick=e=>{pk.open=true;$('pkGo').onclick(e)};
 $('pvExtra').addEventListener('click',e=>{const a=e.target.closest('[data-pvord]');if(!a)return;e.preventDefault();const o=(D.orders||[]).find(x=>x.id===a.dataset.pvord);closePv();show('orders');if(o)openOrder(o)});
+
+/* ================= page subtitles ================= */
+Object.assign(SCH.customers,{sub:'Departments, offices and tenants you bill.'});
+Object.assign(SCH.places,{sub:'Where goods are delivered — pick them on invoices and orders.'});
+Object.assign(SCH.products,{sub:'What you sell, with rates and stock in hand.'});
+Object.assign(SCH.issuers,{sub:'Family members who bill rent, with their numbering and bank details.'});
+Object.assign(SCH.leases,{sub:'Make the month’s rent invoices in one go.'});
+Object.assign(SCH.suppliers,{sub:'Who you buy from. New suppliers are added when you save a purchase bill.'});
+
+/* ================= view files without downloading ================= */
+let fv=null;
+async function viewFile(f){if(!f)return;fv=f;$('fvTitle').textContent=f.name;$('fvMeta').textContent=(KIND[f.kind]||'Document')+' · '+kb(f.size||0);
+  const body=$('fvBody');body.innerHTML='<p class="hint" style="padding:20px">Opening…</p>';$('fvModal').hidden=false;document.body.style.overflow='hidden';$('fvClose').focus();
+  try{const b=await fileBlob(f),isImg=/^image\//.test(b.type)||/\.(png|jpe?g|webp|gif)$/i.test(f.name),isPdf=/pdf/i.test(b.type)||/\.pdf$/i.test(f.name);
+    body.innerHTML='';const W=Math.min(1000,body.clientWidth-32)||800,dpr=Math.min(2,window.devicePixelRatio||1);
+    if(isImg){const bm=await createImageBitmap(b),c=document.createElement('canvas'),s=Math.min(1,W/bm.width);c.width=bm.width*s*dpr;c.height=bm.height*s*dpr;c.style.width=bm.width*s+'px';c.getContext('2d').drawImage(bm,0,0,c.width,c.height);body.appendChild(c);return}
+    if(isPdf){const lib=await pdfjs(),doc=await lib.getDocument({data:new Uint8Array(await b.arrayBuffer()),isEvalSupported:false}).promise;
+      for(let n=1;n<=Math.min(doc.numPages,30);n++){if(fv!==f)return;const pg=await doc.getPage(n),v1=pg.getViewport({scale:1}),s=W/v1.width,v=pg.getViewport({scale:s*dpr}),c=document.createElement('canvas');c.width=v.width;c.height=v.height;c.style.width=(v.width/dpr)+'px';
+        const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);body.appendChild(c);await pg.render({canvasContext:g,viewport:v}).promise}
+      if(doc.numPages>30)body.insertAdjacentHTML('beforeend','<p class="hint">Showing the first 30 pages — download to see the rest.</p>');return}
+    body.innerHTML='<p class="hint" style="padding:20px">This kind of file can’t be shown here — use Download.</p>'}
+  catch(e){body.innerHTML=`<p class="hint" style="padding:20px">${esc(e&&e.message==='load'?'Could not load the PDF viewer — check your internet connection.':e&&e.message||'Could not open this file.')}</p>`}}
+function closeFv(){$('fvModal').hidden=true;fv=null;$('fvBody').innerHTML='';if([...document.querySelectorAll('.modal')].every(m=>m.hidden||m.id==='fvModal'))document.body.style.overflow=''}
+$('fvClose').onclick=closeFv;$('fvDl').onclick=()=>{if(fv)openFile(fv)};
+$('fvModal').addEventListener('click',e=>{if(e.target===$('fvModal'))closeFv()});
+// every "Open/Download" button on a document list now opens the viewer
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fopen]');if(!b)return;const box=b.closest('#eFiles,#rFiles,#pvFiles,#omFiles,#pmFiles');if(!box)return;
+  const list=box.id==='eFiles'?cur&&cur.files:box.id==='rFiles'?rcur&&rcur.files:box.id==='pvFiles'?pv&&pv.files:box.id==='omFiles'?ocur&&ocur.files:pcur&&pcur.files;
+  const f=(list||[])[+b.dataset.fopen];if(!f)return;e.stopImmediatePropagation();e.preventDefault();viewFile(f)},true);
+$('pvFiles').addEventListener('click',()=>{});
+
+/* ================= Escape goes back ================= */
+document.addEventListener('keydown',e=>{if(e.key!=='Escape'||e.defaultPrevented)return;
+  const open=[...document.querySelectorAll('.modal')].filter(m=>!m.hidden);
+  if(open.length){const m=open[open.length-1];if(m.id==='pvModal')return;const bs=[...m.querySelectorAll('.mhead .btn')],c=bs.find(x=>/close/i.test(x.id)||/^close$/i.test(x.textContent.trim()))||bs[bs.length-1];if(c){e.preventDefault();c.click()}return}
+  if(document.activeElement&&document.activeElement.tagName==='SELECT')return;
+  if(view==='edit'||view==='redit'){e.preventDefault();if(document.activeElement)document.activeElement.blur();show('list');toast((view==='edit'?dirty:rdirty)?'Unsaved changes kept — open “Unsaved draft” to continue':'Back to invoices')}
+  else if(view==='cons'){e.preventDefault();$('kBack').click()}});
+
+/* ================= nav badges ================= */
+function navBadges(){const set=(v,n,t)=>{const b=document.querySelector(`#nav [data-v=${v}]`);if(!b)return;let s=b.querySelector('.nb');if(!n){if(s)s.remove();return}if(!s){s=document.createElement('i');s.className='nb';b.appendChild(s)}s.textContent=n;s.title=t};
+  const unpaid=D.invoices.filter(i=>i.status!=='Paid'&&i.status!=='Cancelled').length,open=(D.orders||[]).filter(o=>!orderStat(o).done).length,topay=(D.purchases||[]).filter(p=>p.status!=='Paid').length;
+  set('orders',open,open+' orders still to supply');set('purch',topay,topay+' bills to pay')}
 
 /* ---------- GitHub sync (copy hosted on GitHub only; token stays in this browser) ---------- */
 const GKEY='eama-invoice-manager-github';
