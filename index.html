@@ -324,12 +324,7 @@ button,input,select,textarea{font:inherit;color:inherit}
     <button data-v="orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 6H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-2"/><path d="M9 12h6M9 16h4"/></svg><span>Orders &amp; consolidated</span></button>
     <p class="grp">Buying</p>
     <button data-v="purch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.2a1 1 0 0 0 1-.8L20 8H7"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span>Purchases</span></button>
-    <button data-v="suppliers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><span>Suppliers</span></button>
-    <p class="grp">Records</p>
-    <button data-v="customers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg><span>Customers</span></button>
-    <button data-v="places"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Delivery addresses</span></button>
-    <button data-v="products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>Products &amp; stock</span></button>
-    <button data-v="issuers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9.5 21v-5h5v5"/></svg><span>Landlords</span></button>
+    <button data-v="customers" id="navRec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a1 1 0 0 1 1-1h4l2 2h8a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8 12h8M8 15.5h5"/></svg><span>Records</span></button>
     <p class="grp">&nbsp;</p>
     <button data-v="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings &amp; backup</span></button>
   </nav>
@@ -343,14 +338,14 @@ button,input,select,textarea{font:inherit;color:inherit}
 <!-- ================= DASHBOARD ================= -->
 <style>
 .dhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.dhead h2{font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0;text-wrap:balance}
+.dhead h2{font-size:clamp(22px,2.4vw,28px);line-height:1.1;margin:0;text-wrap:balance}
 .dhead p{margin:4px 0 0;color:var(--mute);font-size:15px}
 .dhead select{width:auto}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
 @media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.kpi span{font-size:13px;color:var(--mute)}
-.kpi b{display:block;font-size:clamp(20px,2.3vw,28px);line-height:1.2;margin:2px 0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi span{font-size:12.5px;color:var(--mute)}
+.kpi b{display:block;font-size:clamp(18px,1.65vw,22px);line-height:1.2;margin:2px 0;font-variant-numeric:tabular-nums;white-space:nowrap}
 .kpi small{font-size:13px;color:var(--mute)}
 .kpi.hero{background:var(--g);border-color:var(--g);color:#fff}.kpi.hero span,.kpi.hero small{color:#cfe8d9}
 .kpi.due b{color:var(--red)}
@@ -380,14 +375,17 @@ button,input,select,textarea{font:inherit;color:inherit}
   <div class="kpis" id="kpis"></div>
   <div class="card"><h2>Monthly billing <small id="mSub"></small></h2><div class="cols" id="mChart"></div><div class="cl" id="mLbl"></div></div>
   <div class="dgrid">
-    <div class="card"><h2>Outstanding by age <small>days since invoice date</small></h2><div class="hb" id="dAge"></div></div>
-    <div class="card"><h2>Outstanding by customer</h2><div class="hb" id="dCust"></div></div>
-    <div class="card"><h2>Supplied by delivery place <small>quantity · value</small></h2><div class="hb" id="dPlace"></div></div>
-    <div class="card"><h2>Supplied by product <small>quantity · value</small></h2><div class="hb" id="dProd"></div></div>
-    <div class="card"><h2>Billed by <small>EAMA and each landlord</small></h2><div class="hb" id="dIssB"></div></div>
     <div class="card"><h2>Needs attention <small>checks across invoices</small></h2><div class="hb" id="dChk"></div></div>
+    <div class="card"><h2>Outstanding by customer</h2><div class="hb" id="dCust"></div></div>
     <div class="card" id="dOrdCard" hidden><h2>Orders to supply <small>balance · deadline</small></h2><div id="dOrd"></div></div>
   </div>
+  <details class="more" id="dMore"><summary>More breakdowns <small>by age, delivery place, product and issuer</small></summary>
+  <div class="dgrid">
+    <div class="card"><h2>Outstanding by age <small>days since invoice date</small></h2><div class="hb" id="dAge"></div></div>
+    <div class="card"><h2>Billed by <small>EAMA and each landlord</small></h2><div class="hb" id="dIssB"></div></div>
+    <div class="card"><h2>Supplied by delivery place <small>quantity · value</small></h2><div class="hb" id="dPlace"></div></div>
+    <div class="card"><h2>Supplied by product <small>quantity · value</small></h2><div class="hb" id="dProd"></div></div>
+  </div></details>
   <div class="card"><h2>Payments due <small>oldest first · click to open</small></h2><div class="scroll"><table class="tbl stack" id="dDue"></table></div></div>
 </section>
 <div id="tip" hidden></div>
@@ -435,13 +433,12 @@ button,input,select,textarea{font:inherit;color:inherit}
     <button class="btn pri" id="pvEdit" type="button">Edit</button>
     <button class="btn" id="pvPrint" type="button" hidden>Print</button>
     <button class="btn" id="pvPdf" type="button">Download PDF</button>
-    <button class="btn" id="pvBoth" type="button">Invoice + Challan PDF</button>
     <button class="btn" id="pvPack" type="button">Delivery pack</button>
     <button class="btn" id="pvPaid" type="button">Mark as paid</button>
-    <button class="btn" id="pvDup" type="button">Duplicate</button>
-    <button class="btn warn" id="pvDel" type="button">Delete</button>
+    <span class="more-wrap"><button class="btn" id="pvMore" type="button" aria-expanded="false" aria-controls="pvMenu">More ▾</button>
+      <span class="sb-menu pmenu" id="pvMenu" hidden><button class="btn" id="pvBoth" type="button">Invoice + Challan PDF</button><button class="btn" id="pvDup" type="button">Duplicate</button><button class="btn warn" id="pvDel" type="button">Delete</button></span></span>
   </div>
-  <div class="mbody"><div class="pvside"><dl id="pvInfo"></dl><dl id="pvExtra" hidden></dl><div class="pvdocs"><h3>Documents</h3><div id="pvFiles"></div><label class="btn sm file">Attach files<input type="file" id="pvFileIn" multiple accept="application/pdf,image/*"></label></div></div><div class="fit" id="pvFit"><div id="pvStage"></div></div></div>
+  <div class="mbody"><div class="pvside"><dl id="pvInfo"></dl><dl id="pvExtra" hidden></dl><div id="pvLinkBox"></div><div class="pvdocs"><h3>Documents</h3><div id="pvFiles"></div><label class="btn sm file">Attach files<input type="file" id="pvFileIn" multiple accept="application/pdf,image/*"></label></div></div><div class="fit" id="pvFit"><div id="pvStage"></div></div></div>
 </div></div>
 
 <!-- ================= INVOICES REGISTER ================= -->
@@ -449,7 +446,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
 .stat span{font-size:13px;color:var(--mute)}
-.stat b{display:block;font-size:clamp(19px,2.2vw,26px);line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat b{display:block;font-size:clamp(17px,1.5vw,20px);line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
 .stat.out b{color:var(--red)}
 @media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
@@ -463,6 +460,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .tbl tr.sel,.tbl tr.on{background:var(--g2)}
 #cTbl td{white-space:normal}#cTbl td:first-child{min-width:170px}#cTbl td.n{white-space:nowrap}
 .filters select.sel{flex:0 1 auto;width:auto;max-width:220px}
+@media(min-width:700px){.filters .sel,.filters .btn,.dhead .sel{font-size:14px;min-height:38px}.filters .seg label,.dhead .seg label{min-height:36px;font-size:13.5px}}
 .tbl .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tbl .neg{color:var(--red);font-weight:600}
 .pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap}
@@ -742,6 +740,13 @@ body.has-bar{padding-bottom:84px}
 #nav button .nb{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:700;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#ffffff1f;color:inherit;display:inline-flex;align-items:center;justify-content:center}
 .chips{display:inline-flex;flex-wrap:nowrap;gap:4px}.chip{all:unset;cursor:pointer;font-size:11.5px;font-weight:600;line-height:1;padding:4px 7px;border-radius:6px;background:var(--g2);color:var(--g);border:1px solid transparent;white-space:nowrap}.chip:hover,.chip:focus-visible{border-color:var(--g)}
 .chip.k-ewb{background:light-dark(#e6eefb,#1e2a3d);color:light-dark(#1d4e9e,#9cc0ff)}.chip.k-einv{background:light-dark(#efe8fb,#2b2340);color:light-dark(#5b35a6,#c7b2ff)}.chip.k-order{background:light-dark(#fff1d6,#3a2f17);color:light-dark(#7a5200,#ffd37a)}.chip.k-docket{background:light-dark(#e3f4f4,#163232);color:light-dark(#0f5e5e,#8fe0df)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:-4px 0 18px;overflow-x:auto;scrollbar-width:none}
+.tabs button{all:unset;cursor:pointer;padding:10px 14px;font-size:14.5px;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--g)}.tabs button:hover{color:var(--ink)}.tabs button:focus-visible{outline:2px solid var(--g);outline-offset:-2px}
+details.more{margin:14px 0}details.more>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:10px 2px;font-weight:600;font-size:15px}details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:'▸';color:var(--mute);transition:transform .15s}details.more[open]>summary::before{transform:rotate(90deg)}details.more>summary small{font-weight:400;color:var(--mute);font-size:13px}details.more .dgrid{margin-top:4px}
+.more-wrap{position:relative}.pmenu{left:auto;right:0;width:230px;display:flex;flex-direction:column;gap:4px}.pmenu .btn{width:100%;justify-content:flex-start}
+.pvlink{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:14px}.pvlink label{font-weight:600}.pvlink small{color:var(--mute);font-size:12.5px}.pvlink select{min-height:38px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--field);font-size:14px}
 .pkc b{min-width:18px;text-align:center;color:var(--ink);font-size:15px}.pkrow.off{opacity:.55}.kseg label{padding:0 12px}
 .orow{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;width:100%;padding:9px 6px;border-bottom:1px solid var(--line);cursor:pointer}.orow:hover{background:var(--g2)}.orow small{display:block;color:var(--mute);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.orow .n{text-align:right}
 .btn.file.busy,.btn.busy{opacity:.6;pointer-events:none}.pkm{display:flex;gap:4px}
@@ -897,6 +902,7 @@ body.has-bar{padding-bottom:84px}
 .crud .filters input{flex:1 1 200px}
 </style>
 <section class="view" id="v-crud" hidden>
+  <div class="tabs" id="recTabs" role="tablist" aria-label="Records"><button data-rt="customers" role="tab">Customers</button><button data-rt="places" role="tab">Delivery addresses</button><button data-rt="products" role="tab">Products &amp; stock</button><button data-rt="suppliers" role="tab">Suppliers</button><button data-rt="issuers" role="tab">Landlords</button></div>
   <div class="phead"><div><h2 id="cTitle"></h2><p id="cSub"></p></div></div>
   <div class="card" id="cExtra" hidden style="margin-bottom:18px"><h2>Make a month’s rent invoices <small>one invoice per active tenancy, dated on its invoice day</small></h2>
     <div class="row" style="margin-bottom:10px"><label class="fl"><span>Month</span><input type="month" class="sel" id="mkMonth"></label><button class="btn pri" id="mkGo" style="margin-top:18px">Make invoices</button></div>
@@ -1237,9 +1243,10 @@ const page=(t,inv)=>inv&&inv.kind==='rent'?rentPage(inv):inv&&inv.fmt==='std'?(t
 
 /* ---------- navigation ---------- */
 let view='dash';
+const REC=['customers','places','products','suppliers','issuers'];
 function show(v){
   view=v;if(v==='edit'||v==='redit')lastEd=v;
-  const nv=v==='redit'||v==='edit'?'list':v==='cons'?'orders':v;document.body.classList.remove('navopen');$('menuBtn').setAttribute('aria-expanded','false');
+  if(REC.includes(v))$('navRec').dataset.v=v;const nv=v==='redit'||v==='edit'?'list':v==='cons'?'orders':v;document.body.classList.remove('navopen');$('menuBtn').setAttribute('aria-expanded','false');
   document.querySelectorAll('#nav button').forEach(b=>{if(b.dataset.v===nv)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   const ed=v==='edit'||v==='redit';
   $('v-dash').hidden=v!=='dash';$('saveBar').hidden=!ed;document.body.classList.toggle('has-bar',ed);
@@ -1254,6 +1261,7 @@ function show(v){
   if(ed)sbUpdate();
   navDraft();
   if(SCH[v]){crudCol=v;crudSel=null;crudOpen=false;renderCrud()}
+  $('recTabs').hidden=!REC.includes(v);document.querySelectorAll('#recTabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.rt===v)));
   if(v==='settings')fillSettings();
   window.scrollTo(0,0);
 }
@@ -1463,7 +1471,7 @@ function renderPv(){
   const rent=i.kind==='rent';document.querySelector('#pvModal .mtools .seg').hidden=rent;$('pvBoth').hidden=rent;
   $('pvFiles').innerHTML=filesHtml(i.files,false);
   {const o=orderOfInv(i),m=i.kind==='rent'?null:margin(i),ex=[];if(o){const st=orderStat(o);ex.push(['Order',`<a href="#" data-pvord="${esc(o.id)}">${esc(o.orderNo)}</a><br><small>${qty(st.dq)} of ${qty(st.q)} invoiced</small>`])}
-   if(m)ex.push(['Bought',m.ps.map(p=>esc(p.supplier)+' '+esc(p.billNo)).join('<br>')],['Margin',`${inr(m.m)} <small>(${m.pct}%)</small>`]);$('pvExtra').innerHTML=ex.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');$('pvExtra').hidden=!ex.length}
+   if(m)ex.push(['Bought',m.ps.map(p=>esc(p.supplier)+' '+esc(p.billNo)).join('<br>')],['Margin',`${inr(m.m)} <small>(${m.pct}%)</small>`]);$('pvExtra').innerHTML=ex.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');$('pvExtra').hidden=!ex.length;$('pvLinkBox').innerHTML=pvPurchHtml(i)}
   document.querySelectorAll('#pvModal input[name=pvdoc]').forEach(r=>{r.checked=r.value===pvDoc});
   const sc=i.status==='Part paid'?'Part':(i.status||'Unpaid');
   const ck=checks(i);
@@ -2945,7 +2953,7 @@ function chips(list){list=(list||[]).filter(x=>x&&x.f);if(!list.length)return '<
   return '<span class="chips">'+list.map(({f,lab})=>`<button type="button" class="chip k-${esc(f.kind||'other')}" data-vf="${esc(f.fid)}" title="${esc((lab||CHIP[f.kind]||'Document')+' — '+f.name)}">${esc(lab||CHIP[f.kind]||'Doc')}</button>`).join('')+'</span>'}
 function invDocs(i){const o=orderOfInv(i),out=(i.files||[]).map(f=>({f}));
   if(o)for(const f of o.files||[])out.push({f,lab:'Order'});
-  for(const p of (D.purchases||[]).filter(p=>p.forInv===i.id))for(const f of p.files||[])out.push({f,lab:'Purchase'});return out}
+  for(const p of (D.purchases||[]).filter(p=>p.forInv===i.id))for(const f of p.files||[])out.push({f,lab:'Purchase bill'});return out}
 const docCount=i=>invDocs(i).length;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vf]');if(!b)return;e.stopPropagation();e.preventDefault();const f=findFileById(b.dataset.vf);if(f)viewFile(f);else toast('File not found')},true);
 COLDEF.splice(COLDEF.findIndex(c=>c.k==='docs'),1);COLDEF.splice(COLDEF.findIndex(c=>c.k==='date')+1,0,{k:'docs',l:'Documents',v:i=>String(docCount(i)||''),html:i=>chips(invDocs(i)),s:docCount,on:1});
@@ -2961,6 +2969,30 @@ SCH.products.kind=p=>({trade:true,rent:false});
 const crudKindOk=x=>{const S=SCH[crudCol];if(!kindF||!S.kind)return true;return !!S.kind(x)[kindF==='rent'?'rent':'trade']};
 $('kindC').innerHTML=kindSeg('kindC');
 $('kindC').addEventListener('change',e=>{if(e.target.name==='kindC')setKind(e.target.value)});
+
+/* ================= simpler navigation ================= */
+$('recTabs').addEventListener('click',e=>{const b=e.target.closest('[data-rt]');if(b)show(b.dataset.rt)});
+$('pvMore').onclick=e=>{e.stopPropagation();const m=$('pvMenu'),o=m.hidden;m.hidden=!o;$('pvMore').setAttribute('aria-expanded',String(o))};
+document.addEventListener('click',e=>{if(!$('pvMenu').hidden&&(!e.target.closest('.more-wrap')||e.target.closest('#pvMenu .btn:not(#pvDel)'))){$('pvMenu').hidden=true;$('pvMore').setAttribute('aria-expanded','false')}});
+try{$('dMore').open=localStorage.getItem('eama-dmore')==='1'}catch(e){}
+$('dMore').addEventListener('toggle',()=>{try{localStorage.setItem('eama-dmore',$('dMore').open?'1':'0')}catch(e){}});
+
+/* ================= linking purchase bills to sales ================= */
+function saleCands(p){const pids=new Set((p.items||[]).map(i=>i.pid).filter(Boolean)),hsn=new Set((p.items||[]).map(i=>String(i.hsn||'').replace(/^0+/,'')).filter(Boolean)),q=(p.items||[]).reduce((a,i)=>a+num(i.qty),0),veh=normG(p.vehicle||'');
+  return D.invoices.filter(i=>i.kind!=='rent'&&i.status!=='Cancelled').map(i=>{let sc=0;const same=(i.items||[]).some(it=>(it.pid&&pids.has(it.pid))||hsn.has(String(it.hsn||'').replace(/^0+/,'')));
+      if(same)sc+=3;if(veh&&normG(i.vehicle)===veh)sc+=3;if(q&&Math.abs(tqInv(i)-q)<1e-9)sc+=2;const dd=pd(i.date)&&pd(p.billDate)?daysBetween(p.billDate,i.date):999;if(Math.abs(dd)<=15)sc+=1;else if(dd<-15||dd>120)sc-=2;
+      if(!(D.purchases||[]).some(x=>x.forInv===i.id&&x.id!==p.id))sc+=1;return {i,sc,dd:Math.abs(dd)}}).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc||a.dd-b.dd)}
+// better automatic match when a bill is read
+const _purchDraft=purchDraft;purchDraft=function(x){const d=_purchDraft(x);if(!d.forInv){const c=saleCands(d);if(c.length&&c[0].sc>=6&&(!c[1]||c[1].sc<c[0].sc))d.forInv=c[0].i.id}return d};
+// in the invoice preview: link / change the purchase bill
+function pvPurchHtml(i){if(i.kind==='rent')return '';const linked=(D.purchases||[]).filter(p=>p.forInv===i.id);
+  const cands=(D.purchases||[]).filter(p=>!p.forInv||p.forInv===i.id).map(p=>({p,sc:(saleCands(p).find(x=>x.i.id===i.id)||{sc:0}).sc})).sort((a,b)=>b.sc-a.sc);
+  if(!cands.length&&!linked.length)return '';
+  return `<div class="pvlink"><label for="pvLink">Purchase bill for these goods</label><select id="pvLink"><option value="">— not linked —</option>${cands.map(({p,sc})=>`<option value="${esc(p.id)}"${p.forInv===i.id?' selected':''}>${esc(p.supplier)} · ${esc(p.billNo)} · ${esc(fShort(p.billDate))}${sc>=6&&p.forInv!==i.id?' (likely)':''}</option>`).join('')}</select><small>Linking shows your margin on this sale.</small></div>`}
+document.addEventListener('change',async e=>{if(e.target.id!=='pvLink'||!pv)return;const id=e.target.value;
+  try{for(const p of (D.purchases||[]).filter(p=>p.forInv===pv.id&&p.id!==id)){const c=clone(p);c.forInv='';await Store.put('purchases',c)}
+    if(id){const c=clone((D.purchases||[]).find(p=>p.id===id));c.forInv=pv.id;c.updated=new Date().toISOString();await Store.put('purchases',c)}
+    toast(id?'Purchase bill linked':'Unlinked');renderPv()}catch(er){toast(failMsg(er))}});
 
 /* ---------- GitHub sync (copy hosted on GitHub only; token stays in this browser) ---------- */
 const GKEY='eama-invoice-manager-github';
