@@ -172,6 +172,43 @@ button,input,select,textarea{font:inherit;color:inherit}
 .page .ri-foot{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px;align-items:end}
 .page .ri-sig{text-align:right}
 .page .ri-sig .sp{height:56px}
+
+/* --- EAMA standard tax invoice / challan --- */
+.page.si{font-family:Helvetica,Arial,sans-serif;font-size:14px;line-height:1.42;color:#111;padding:36px 34px 30px}
+.page .si-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px}
+.page .si-top h1{font-size:30px;margin:6px 0 0;font-weight:700}
+.page .si-tr{display:flex;gap:14px;align-items:center}
+.page .si-logo{height:78px;width:auto}
+.page .si-qr{width:104px;height:104px;image-rendering:pixelated}
+.page .si-head{display:grid;grid-template-columns:34% 32% 34%;margin-bottom:14px}
+.page .si-head>div{padding:0 12px}
+.page .si-c1{padding-left:0!important;border-right:1.5px solid #222}
+.page .si-c2{text-align:right;border-right:1.5px solid #222}
+.page .si-c2 small{font-size:10.5px;display:block;line-height:1.5;margin-top:2px}
+.page .si-c1 hr{border:0;border-top:1.5px solid #222;margin:8px 0}
+.page .si-l{font-weight:700;margin:8px 0 1px}
+.page .si-c1 .si-l:first-child,.page .si-c2 .si-l:first-child{margin-top:0}
+.page .si-c3 b{display:block;margin-bottom:2px}
+.page .si-k{display:block;margin-top:6px}
+.page table.si-it{width:100%;border-collapse:collapse;table-layout:fixed}
+.page .si-it th,.page .si-it td{border:1px solid #222;padding:5px 6px;vertical-align:top;font-size:13px;height:auto;overflow-wrap:anywhere}
+.page .si-it th{text-align:left;font-weight:700}
+.page .si-it .n{text-align:right}
+.page .si-tot{display:flex;justify-content:space-between;gap:20px;margin-top:10px;align-items:flex-start}
+.page .si-words{font-weight:700;font-style:italic;margin:4px 0 0}
+.page table.si-sum{border-collapse:collapse;width:auto;min-width:48%;table-layout:auto}
+.page .si-sum td{padding:3px 10px;height:auto;text-align:right;white-space:nowrap}
+.page .si-sum td:first-child{color:#333}
+.page .si-sum td:last-child{border:1.5px solid #222;font-weight:700;min-width:170px}
+.page .si-sum tr.t td:first-child{font-weight:700;color:#111}
+.page .si-foot{display:flex;justify-content:space-between;gap:20px;margin-top:22px;padding-bottom:14px;border-bottom:1px dashed #666}
+.page .si-foot .r{text-align:right}
+.page .si-foot .si-l:first-child{margin-top:0}
+.page .si-foot.dc{align-items:stretch}
+.page .si-rcv{border:1px solid #222;width:48%;min-height:210px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:14px 10px;font-size:12px}
+.page .si-sign{text-align:right;margin-top:10px}
+.page .si-sign.l{text-align:left}
+.page .si-sign .sp{height:46px}
 </style>
 </head>
 <body>
@@ -184,7 +221,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .sb-brand h1{font-size:17px;line-height:1.15;margin:0;color:#fff}
 .sb-brand p{margin:2px 0 0;font-size:12.5px;color:#9fc6b0}
 .sb-new{position:relative;margin:0 4px 6px}
-.sb-new .btn.pri{width:100%;background:#c8f06a;border-color:#c8f06a;color:#06331f;font-weight:700}
+.sb-new:not(.ls) .btn.pri{width:100%;background:#c8f06a;border-color:#c8f06a;color:#06331f;font-weight:700}
 .sb-menu{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 36px #0005;padding:6px}
 .sb-menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:8px;cursor:pointer;color:inherit}
 .sb-menu button:hover,.sb-menu button:focus-visible{background:var(--g2)}
@@ -251,7 +288,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 <aside class="side" id="side">
   <div class="sb-brand"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0a6a3f"/><path d="M19 11h19l10 10v30a3 3 0 0 1-3 3H19a3 3 0 0 1-3-3V14a3 3 0 0 1 3-3z" fill="#fff"/><path d="M38 11v8a2 2 0 0 0 2 2h8z" fill="#bfe3cd"/><rect x="21.5" y="25" width="18" height="3.2" rx="1.6" fill="#9cc7ae"/><rect x="21.5" y="32" width="13" height="3.2" rx="1.6" fill="#9cc7ae"/><rect x="21.5" y="39" width="8" height="3.2" rx="1.6" fill="#9cc7ae"/><circle cx="44.5" cy="45.5" r="11.5" fill="#c8f06a" stroke="#0a6a3f" stroke-width="3"/><path d="M39.3 45.6l3.6 3.6 6.8-7" fill="none" stroke="#0a6a3f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h1>Invoice Manager</h1><p id="brandFirm"></p></div></div>
   <div class="sb-new"><button class="btn pri" id="sbNew" aria-expanded="false" aria-controls="sbMenu">+ New invoice</button>
-    <div class="sb-menu" id="sbMenu" hidden><button data-new="trade"><b>EAMA invoice &amp; challan</b><small>Goods, with delivery challan</small></button><button data-new="rent"><b>Rent invoice</b><small>AKJ · AKH · ANK · SDJ</small></button></div></div>
+    <div class="sb-menu" id="sbMenu" hidden><button data-new="std"><b>EAMA tax invoice</b><small>Standard: rate before GST, with challan</small></button><button data-new="gov"><b>EAMA govt supply</b><small>Rate incl. GST, order &amp; scheme, with challan</small></button><button data-new="rent"><b>Rent invoice</b><small>AKJ · AKH · ANK · SDJ</small></button></div></div>
   <nav class="nav" id="nav" aria-label="Sections">
     <button data-v="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Dashboard</span></button>
     <p class="grp">Sales</p>
@@ -338,6 +375,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 .tbl td{white-space:nowrap}.tbl td small{white-space:normal}
 @media(max-width:600px){.tbl.stack td{white-space:normal}.tbl.stack tfoot tr{display:grid}}
 .mu{color:var(--mute)}
+#v-edit.std .only-gov,#v-edit:not(.std) .only-std{display:none}
+.files{display:grid;gap:6px;margin-bottom:10px}.file-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--field)}
+.file-row .fk{font-size:12px;font-weight:700;color:var(--g);background:var(--g2);border-radius:6px;padding:2px 7px;white-space:nowrap}.file-row .fn{flex:1 1 140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}.file-row .fs{font-size:12px}
+.pvside{display:grid;gap:12px;align-content:start}.pvdocs{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.pvdocs h3{margin:0 0 8px;font-size:14px}
+.pill.Cancelled{background:#e4e7e5;color:#4c5751;text-decoration:line-through}
+.sb-new.ls{margin:0;position:relative}.sb-new.ls .sb-menu{left:auto;right:0;width:280px}
+.stat b,.kpi b{overflow:hidden}
 .bulk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--g2);border-radius:10px;padding:8px 12px;margin-bottom:10px}.bulk b{margin-right:auto;font-size:14px}
 .tbl .sel{width:40px;text-align:center}.tbl .sel input{width:18px;height:18px;accent-color:#046136;cursor:pointer}
 .modal{position:fixed;inset:0;z-index:30;background:#0b120ecc;display:flex;align-items:center;justify-content:center;padding:16px}
@@ -367,7 +411,7 @@ button,input,select,textarea{font:inherit;color:inherit}
     <button class="btn" id="pvDup" type="button">Duplicate</button>
     <button class="btn warn" id="pvDel" type="button">Delete</button>
   </div>
-  <div class="mbody"><dl id="pvInfo"></dl><div class="fit" id="pvFit"><div id="pvStage"></div></div></div>
+  <div class="mbody"><div class="pvside"><dl id="pvInfo"></dl><div class="pvdocs"><h3>Documents</h3><div id="pvFiles"></div><label class="btn sm file">Attach files<input type="file" id="pvFileIn" multiple accept="application/pdf,image/*"></label></div></div><div class="fit" id="pvFit"><div id="pvStage"></div></div></div>
 </div></div>
 
 <!-- ================= INVOICES REGISTER ================= -->
@@ -397,7 +441,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 </style>
 <section class="view" id="v-list" hidden>
   <div class="phead"><div><h2>Invoices</h2><p>Every EAMA and rent invoice. Click a row to preview; tick rows to mark them paid together.</p></div>
-    <div class="row"><label class="btn file">Upload e-invoice / e-way bill<input type="file" id="upIn" accept="application/pdf,.pdf" multiple></label><button class="btn" id="bNewRent">+ Rent invoice</button><button class="btn pri" id="bNew">+ EAMA invoice</button></div></div>
+    <div class="row"><label class="btn file">Upload e-invoice / e-way bill<input type="file" id="upIn" accept="application/pdf,.pdf" multiple></label><div class="sb-new ls"><button class="btn pri" id="bNew" aria-expanded="false">+ New invoice</button><div class="sb-menu" id="lsMenu" hidden><button data-new="std"><b>EAMA tax invoice</b><small>Standard: rate before GST, with challan</small></button><button data-new="gov"><b>EAMA govt supply</b><small>Rate incl. GST, order &amp; scheme, with challan</small></button><button data-new="rent"><b>Rent invoice</b><small>AKJ · AKH · ANK · SDJ</small></button></div></div></div></div>
   <div class="stats" id="stats"></div>
   <div class="card">
     <div class="filters">
@@ -463,7 +507,9 @@ button,input,select,textarea{font:inherit;color:inherit}
   <div class="ctl">
     <div class="grp"><label class="h">Show</label>
       <div class="seg"><label><input type="radio" name="doc" value="inv">Tax Invoice</label><label><input type="radio" name="doc" value="dc">Delivery Challan</label></div></div>
-    <div class="grp"><label class="h">Template</label>
+    <div class="grp"><label class="h">Format</label>
+      <div class="seg"><label><input type="radio" name="fmt" value="std">Standard</label><label><input type="radio" name="fmt" value="gov">Govt supply</label></div></div>
+    <div class="grp" id="tplGrp"><label class="h">Template</label>
       <div class="seg">
         <label><input type="radio" name="tpl" value="classic"><i class="sw" style="background:#fff;border-color:#888"></i>Classic</label>
         <label><input type="radio" name="tpl" value="green"><i class="sw" style="background:#046136"></i>Agro Green</label>
@@ -481,14 +527,16 @@ button,input,select,textarea{font:inherit;color:inherit}
   </div>
   <div class="ed">
     <div class="form" id="eForm">
-      <div class="card chk" id="eChkCard"><h2>Checks <small id="eChkSum"></small></h2><div id="eChk"></div><div class="row" style="margin-top:10px"><label class="btn sm file">Upload e-way bill PDF<input type="file" id="eEwbIn" accept="application/pdf,.pdf"></label></div></div>
+      <div class="card chk" id="eChkCard"><h2>Checks <small id="eChkSum"></small></h2><div id="eChk"></div><div class="row" style="margin-top:10px"><label class="btn sm file">Read e-invoice / e-way bill / docket PDF<input type="file" id="eEwbIn" accept="application/pdf,.pdf" multiple></label></div></div>
       <div class="card"><h2>Bill To <small>“Order By” on challan</small></h2>
         <div class="pick"><select class="sel" id="pickCust"></select><button class="btn sm" id="saveCust" type="button">Save as customer</button></div>
         <div class="fg">
           <label class="fl w"><span>Line 1 (bold)</span><input data-k="bill.0"></label>
           <label class="fl w"><span>Line 2</span><input data-k="bill.1"></label>
           <label class="fl w"><span>Line 3</span><input data-k="bill.2"></label>
-          <label class="fl w"><span>Buyer GST</span><input data-k="billGst"></label>
+          <label class="fl w only-std"><span>Line 4</span><input data-k="bill.3"></label>
+          <label class="fl w only-std"><span>Line 5</span><input data-k="bill.4"></label>
+          <label class="fl w"><span>Buyer GST</span><input data-k="billGst" autocapitalize="characters"></label>
         </div></div>
       <div class="card"><h2>Ship To <small>“To” on challan</small></h2>
         <div class="pick"><select class="sel" id="pickPlace"></select><button class="btn sm" id="savePlace" type="button">Save address</button></div>
@@ -496,29 +544,37 @@ button,input,select,textarea{font:inherit;color:inherit}
           <label class="fl w"><span>Line 1 (bold)</span><input data-k="ship.0"></label>
           <label class="fl w"><span>Line 2</span><input data-k="ship.1"></label>
           <label class="fl w"><span>Line 3</span><input data-k="ship.2"></label>
-          <label class="fl w"><span>Delivery at</span><input data-k="delivery"></label>
+          <label class="fl w only-std"><span>Line 4</span><input data-k="ship.3"></label>
+          <label class="fl w only-std"><span>Line 5</span><input data-k="ship.4"></label>
+          <label class="fl only-std"><span>Ship-to GSTIN</span><input data-k="shipGst" autocapitalize="characters"></label>
+          <label class="fl only-std"><span>Contact at delivery site</span><input data-k="contact"></label>
+          <label class="fl w"><span>Delivery at (place)</span><input data-k="delivery"></label>
         </div></div>
       <div class="card"><h2>Document details</h2>
         <div class="fg">
           <label class="fl"><span>Invoice number</span><input data-k="invNo"></label>
           <label class="fl"><span>Delivery challan no.</span><input data-k="dcNo"></label>
           <label class="fl"><span>Date</span><input type="date" data-k="date"></label>
-          <label class="fl"><span>Order dated</span><input type="date" data-k="ordDate"></label>
-          <label class="fl w"><span>Order number <small>(pick a previous order to fill its date &amp; scheme)</small></span><input data-k="ordNo" list="ordList" autocomplete="off"><datalist id="ordList"></datalist></label>
-          <label class="fl w"><span>Scheme under</span><input data-k="scheme"></label>
+          <label class="fl only-gov"><span>Order dated</span><input type="date" data-k="ordDate"></label>
+          <label class="fl w only-gov"><span>Order number <small>(pick a previous order to fill its date &amp; scheme)</small></span><input data-k="ordNo" list="ordList" autocomplete="off"><datalist id="ordList"></datalist></label>
+          <label class="fl w only-gov"><span>Scheme under</span><input data-k="scheme"></label>
         </div></div>
-      <div class="card"><h2>Items <small>rate is inclusive of GST</small></h2>
+      <div class="card"><h2>Items <small id="itemsHint">rate is inclusive of GST</small></h2>
         <div id="items"></div>
         <button class="btn" id="bAdd" type="button">+ Add item</button>
       </div>
       <div class="card"><h2>Transport</h2>
         <div class="fg">
-          <label class="fl"><span>Vehicle no.</span><input data-k="vehicle" autocapitalize="characters"></label>
+          <label class="fl"><span>Vehicle no.</span><input data-k="vehicle" autocapitalize="characters" placeholder="blank = “To be entered by Transporter”"></label>
           <label class="fl"><span>E-way bill no.</span><input data-k="eway"></label>
+          <label class="fl only-std"><span>Transporter</span><input data-k="transporter"></label>
+          <label class="fl only-std"><span>Docket / LR no.</span><input data-k="docket"></label>
+          <label class="fl w only-std"><span>Note (printed)</span><input data-k="note"></label>
         </div></div>
+      <div class="card"><h2>Documents <small>saved with this invoice</small></h2><div id="eFiles"></div><label class="btn sm file">Attach files<input type="file" id="eFileIn" multiple accept="application/pdf,image/*"></label></div>
       <div class="card"><h2>Payment <small>not printed</small></h2>
         <div class="fg">
-          <label class="fl"><span>Status</span><select data-k="status"><option>Unpaid</option><option>Part paid</option><option>Paid</option></select></label>
+          <label class="fl"><span>Status</span><select data-k="status"><option>Unpaid</option><option>Part paid</option><option>Paid</option><option>Cancelled</option></select></label>
           <label class="fl"><span>Amount received (₹)</span><input data-k="received" inputmode="decimal"></label>
           <label class="fl"><span>Received on</span><input type="date" data-k="paidOn"></label>
           <label class="fl"><span>Reference (UTR / cheque)</span><input data-k="payRef"></label>
@@ -603,9 +659,10 @@ body.has-bar{padding-bottom:84px}
           <label class="fl"><span>Ack date</span><input data-r="einv.ackDt"></label>
           <div class="w qrp" id="rQr"></div>
         </div></div>
+      <div class="card"><h2>Documents <small>saved with this invoice</small></h2><div id="rFiles"></div><label class="btn sm file">Attach files<input type="file" id="rFileIn" multiple accept="application/pdf,image/*"></label></div>
       <div class="card"><h2>Payment <small>not printed</small></h2>
         <div class="fg">
-          <label class="fl"><span>Status</span><select data-r="status"><option>Unpaid</option><option>Part paid</option><option>Paid</option></select></label>
+          <label class="fl"><span>Status</span><select data-r="status"><option>Unpaid</option><option>Part paid</option><option>Paid</option><option>Cancelled</option></select></label>
           <label class="fl"><span>Amount received (₹)</span><input data-r="received" inputmode="decimal"></label>
           <label class="fl"><span>Received on</span><input type="date" data-r="paidOn"></label>
           <label class="fl"><span>Reference (UTR / cheque)</span><input data-r="payRef"></label>
@@ -738,7 +795,14 @@ body.has-bar{padding-bottom:84px}
           <label class="fl"><span>Default template</span><select data-s="tpl"><option value="classic">Classic</option><option value="green">Agro Green</option><option value="heritage">Heritage</option><option value="modern">Modern</option></select></label>
           <label class="fl"><span>Default supplier address</span><select data-s="office"><option value="both">Head office + Branch</option><option value="branch">Branch only</option></select></label>
         </div>
-        <p class="hint">The numbers go up by one each time you save a new invoice. At the start of a new financial year, change them here (e.g. EA2728001).</p>
+        <div class="fg" style="margin-top:12px">
+          <label class="fl w"><span>Bank: account name</span><input data-s="bkName"></label>
+          <label class="fl w"><span>Bank: bank &amp; branch</span><input data-s="bkBank"></label>
+          <label class="fl"><span>Bank: account no.</span><input data-s="bkAc"></label>
+          <label class="fl"><span>Bank: IFSC</span><input data-s="bkIfsc"></label>
+          <label class="fl w"><span>Default note on standard invoices</span><input data-s="note"></label>
+        </div>
+        <p class="hint">Bank details and the note print on EAMA’s standard invoices. The numbers go up by one each time you save a new invoice. At the start of a new financial year, change them here (e.g. EA2728001).</p>
         <button class="btn pri" id="sSave" style="margin-top:12px">Save settings</button>
       </div>
       <div class="card"><h2>Backup</h2>
@@ -832,19 +896,29 @@ const SEED={seedV:2,
     status:'Unpaid',received:'',paidOn:'',payRef:'',notes:'',tpl:'classic',office:'both',sup:{...SUP},created:'2026-12-07T13:47:00Z',updated:'2026-12-07T13:47:00Z'}]
 };
 const BLANK_SET={firm:'',ho:['','',''],br:['','',''],gst:'',logo:'',tpl:'classic',office:'both',nextInv:'',nextDc:'',einv:false};
+const S5={"bank": {"bkName": "Eastern Agro Marketing Agencies", "bkBank": "Bank of Baroda, AT Road Branch, Guwahati", "bkAc": "09090400000347", "bkIfsc": "BARB0ATROAD (Fifth Digit is Zero)", "note": "All subject to Guwahati Jurisdiction"}, "customers": [{"id": "c-krishi-mulya", "l0": "Krishi Mulya Agro Pvt Ltd", "l1": "668 RIICO Industrial Area, Sitapura,", "l2": "Jaipur, Rajasthan 302022", "l3": "", "l4": "", "gst": "08AAICK4691A1ZJ", "pan": "", "phone": "", "email": ""}], "places": [{"id": "p-shri-ahimsa", "l0": "Shri Ahimsa Naturals Limited", "l1": "70,71 / 1 Solur Hubli, Gorur Vill.,", "l2": "Magaditaluk, Bengaluru - Karnataka", "l3": "562127", "l4": "", "gst": "29AABCS9868C1ZX", "contact": "+91-9829107993", "delivery": "Bengaluru"}], "products": [{"id": "pr-lakadong-turmeric", "name": "Lakadong Turmeric Slice", "desc": "Variety - Lakadong", "hsn": "09103020", "unit": "Kgs", "rate": "", "rateEx": 350, "gst": 5, "pack": "20 Kg Bags x 100 Bags", "stock": ""}], "invoices": [{"id": "i-ea2627001", "fmt": "std", "invNo": "EA2627001", "dcNo": "DN2627001", "date": "", "bill": ["", "", "", "", ""], "billGst": "", "ship": ["", "", "", "", ""], "shipGst": "", "items": [], "status": "Cancelled", "received": "", "paidOn": "", "payRef": "", "notes": "Cancelled", "files": [], "tpl": "classic", "office": "both", "created": "2026-07-01T00:00:00Z", "updated": "2026-07-01T00:00:00Z"}, {"id": "i-ea2627002-tur", "fmt": "std", "invNo": "EA2627002", "dcNo": "DN2627002", "date": "2026-07-30", "customerId": "c-krishi-mulya", "bill": ["Krishi Mulya Agro Pvt Ltd", "668 RIICO Industrial Area, Sitapura,", "Jaipur, Rajasthan 302022", "", ""], "billGst": "08AAICK4691A1ZJ", "placeId": "p-shri-ahimsa", "ship": ["Shri Ahimsa Naturals Limited", "70,71 / 1 Solur Hubli, Gorur Vill.,", "Magaditaluk, Bengaluru - Karnataka", "562127", ""], "shipGst": "29AABCS9868C1ZX", "contact": "+91-9829107993", "delivery": "Bengaluru", "transporter": "Allcargo Logistics Limited", "docket": "429751435", "note": "All subject to Guwahati Jurisdiction", "vehicle": "", "eway": "8217 2043 9288", "items": [{"pid": "pr-lakadong-turmeric", "name": "Lakadong Turmeric Slice", "hsn": "09103020", "desc": "Variety - Lakadong", "pack": "20 Kg Bags x 100 Bags", "qty": 2000, "unit": "Kgs", "rate": 350, "gst": 5}], "roundOff": "", "einv": {"irn": "0fd824423b03b621c48a65ad42cfeaf508363443be724bc68e6533c4fc80f0c9", "ackNo": "182623290530674", "ackDt": "30/07/2026 04:29:00", "qr": "data:image/png;base64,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", "docNo": "EA2627002", "docDt": "30/07/2026", "total": 735000, "sellerGst": "18ABYPJ1609B1ZO", "buyerGst": "08AAICK4691A1ZJ", "recName": "KRISHI MULYA AGRO PRIVATE LIMITED", "ewbNo": "821720439288"}, "ewb": {"no": "821720439288", "docNo": "EA2627002", "docDt": "30/07/2026", "total": 735000, "qty": null, "hsn": ["9103020"], "fromPin": "781001", "toPin": "562127", "fromGst": "18ABYPJ1609B1ZO", "toGst": "08AAICK4691A1ZJ", "transporter": "ALLCARGO LOGISTICS LTD", "partA": true}, "files": [], "status": "Unpaid", "received": "", "paidOn": "", "payRef": "", "notes": "", "tpl": "classic", "office": "both", "created": "2026-07-30T11:00:00Z", "updated": "2026-07-30T11:00:00Z"}]};
 const LSEQ={'ls-akj-asg':1,'ls-akj-icici':2,'ls-sdj-icici':1,'ls-sdj-asg':2,'ls-sdj-eama':3,'ls-ank-icici':1,'ls-ank-eama':2,'ls-akh-eama':1};
 const HIST={"ms":["2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"s":[["ls-akj-asg","AKJ2627",[1,3,5,8,10,12,14,16,18]],["ls-akj-icici","AKJ2627",[2,4,6,9,11,13,15,17,19]],["ls-sdj-icici","SDJ2627",[1,4,7,10,13,16,19,22,25]],["ls-sdj-asg","SDJ2627",[2,5,8,11,14,17,20,23,26]],["ls-sdj-eama","SDJ2627",[3,6,9,12,15,18,21,24,27]],["ls-ank-icici","ANK2627",[1,3,5,7,9,11,13,15,17]],["ls-ank-eama","ANK2627",[2,4,6,8,10,12,14,16,18]],["ls-akh-eama","AKH2627",[1,2,3,4,5,6,7,8,9]]],"irn":{"AKJ2627017":"c4974e57ea1b19e8a3bef97d7b0a9100f608a9c9180ec53b6c8d0a1b122698cf","AKJ2627016":"8209c99625849288e72e49e790027793ec13b2b87c4bcaed50e5e07a4bf057b3","AKJ2627015":"5ddbd5bde0bcaf14329652b8a136b65af1d20a207485f81cd97f829812001c9e","AKJ2627014":"b76512136c52184898da9380f6aed40d677c3fce457cf8dac4137a6be6cc0d92","AKJ2627013":"233698c22a6e040c84e4dc5fdc34b60a6b61becdb0824398118b5df403161269","AKJ2627012":"d05251615a47358faa5522444cc7fa57de371c6ca95bef13fe34f2e4f133cc67","AKJ2627011":"343912f8f105761778e4ddfb28ba9a19eadd27a27ccd3326a71c9d05e41ad658","AKJ2627010":"d1462683fa1dd84debf638f1c204886eaa491dee00b99ab1ae3719d0bb8852f7","AKJ2627009":"4980a7c004534decea94b4a8b33f8626d28069edeca8f3296e038a0abf652cef","AKJ2627008":"36906a099ef5157c8d687f7ee4eadde8c78126ab94cffd572138e22d73652383","AKJ2627006":"955580f9ed9a02fbf5bf1412b311107025825b92f543cc59483e22dd4fc7fd84","AKJ2627005":"479dcd2fe9c88fef0309e471a698b0a1943d143be2c0c72a3d0407ce438809dc","AKJ2627004":"c50d1b6a55b127c660d38eed41903a03539a7e81f550787a16c172877e5c5cda","AKJ2627003":"9d30bb81176d22cb13b64492a2071bb4139365e0b508901b5e8a9517fa0b111f","AKJ2627002":"e639817e1d642d913ea857f5432069cea7a13a235cbb48cc77dfbcf420ca18ef","AKJ2627001":"4d2702546b8d97bee7551f045ba45a6a3c31544be29a8b3c524dcc49832ad5d3"}};
 const SEED3={"issuers": [{"id": "iss-akj", "code": "AKJ", "name": "Ashok Kumar Jain", "l1": "Flat 5-F, Pink House,", "l2": "AK Azad Road, Rehabari", "l3": "Guwahati - Assam - 781001", "l4": "", "contact": "9435049043", "pan": "ABYPJ1609B", "gst": "18ABYPJ1609B1ZO", "einv": true, "nextNo": "AKJ2627020", "note": "", "bkName": "Ashok Kumar Jain", "bkAc": "09090100007497", "bkBank": "Bank of Baroda", "bkBranch": "AT Road, Guwahati", "bkIfsc": "BARB0ATROAD (Fifth character is zero)"}, {"id": "iss-akh", "code": "AKH", "name": "Ashok Kumar Jain HUF", "l1": "257 Sreemanta Market,", "l2": "AT Road,", "l3": "Guwahati - Assam", "l4": "781001", "contact": "", "pan": "", "gst": "URP", "einv": false, "nextNo": "AKH2627010", "note": "GST Not Applicable as Turnover of Landlord is below 20 Lakhs", "bkName": "", "bkAc": "", "bkBank": "", "bkBranch": "", "bkIfsc": ""}, {"id": "iss-ank", "code": "ANK", "name": "Ankit Kumar Jain", "l1": "Rehabari", "l2": "Guwahati - Assam", "l3": "781008", "l4": "", "contact": "", "pan": "", "gst": "URP", "einv": false, "nextNo": "ANK2627019", "note": "", "bkName": "", "bkAc": "", "bkBank": "", "bkBranch": "", "bkIfsc": ""}, {"id": "iss-sdj", "code": "SDJ", "name": "Sangeeta Devi Jain", "l1": "Flat 5-F, Pink House,", "l2": "AK Azad Road, Rehabari", "l3": "Guwahati - Assam - 781001", "l4": "", "contact": "9207060504", "pan": "AHPPS4182B", "gst": "18AHPPS4182B1Z2", "einv": false, "nextNo": "SDJ2627028", "note": "", "bkName": "Sangeeta Devi Jain", "bkAc": "09090100007495", "bkBank": "Bank of Baroda", "bkBranch": "AT Road, Guwahati", "bkIfsc": "BARB0ATROAD (Fifth character is zero)"}], "customers": [{"id": "c-asg-hospital", "l0": "ASG Hospital Private Limited", "l1": "Amaze Plaza, Md. Shah Road,", "l2": "Opp. Hotel Hornbill, Paltan Bazar", "l3": "Guwahati - Assam", "l4": "781001", "gst": "18AAHCA2937J1ZH", "pan": "", "phone": "", "email": ""}, {"id": "c-icici-life", "l0": "ICICI Life Insurance Limited", "l1": "413, Amaze Shopping Mall,", "l2": "AT Road,", "l3": "Guwahati - Assam", "l4": "781001", "gst": "18AAACI7351P1Z2", "pan": "AAACI7351P", "phone": "", "email": ""}, {"id": "c-eama-sreemanta", "l0": "Eastern Agro Marketing Agencies", "l1": "257, Sreemanta Market,", "l2": "AT Road,", "l3": "Guwahati - Assam", "l4": "781001", "gst": "18ABYPJ1609B1ZO", "pan": "", "phone": "", "email": ""}, {"id": "c-eama-amaze513a", "l0": "Eastern Agro Marketing Agencies", "l1": "513 (A), Amaze Shopping Mall,", "l2": "AT Road,", "l3": "Guwahati - Assam", "l4": "781001", "gst": "18ABYPJ1609B1ZO", "pan": "", "phone": "", "email": ""}], "leases": [{"id": "ls-akj-asg", "issuerId": "iss-akj", "customerId": "c-asg-hospital", "item": "Rent for Commercial Space", "desc": "Being the Rent for Commercial Space at\nAmaze Plaza, Paltan Bazar,\nGuwahati - Assam - 781001\n1/4 (One-Fourth) of total Rent\nFor the month of {month}", "sac": "997212", "amount": 198375, "gst": 18, "day": 1, "dueDays": 7, "totalRent": "", "sharePct": "25", "active": "Yes"}, {"id": "ls-sdj-asg", "issuerId": "iss-sdj", "customerId": "c-asg-hospital", "item": "Rent for Commercial Space", "desc": "Being the Rent for Commercial Space at\nAmaze Plaza, Paltan Bazar,\nGuwahati - Assam - 781001\n1/4 (One-Fourth) of total Rent\nFor the month of {month}", "sac": "997212", "amount": 198375, "gst": 18, "day": 1, "dueDays": 7, "totalRent": "", "sharePct": "25", "active": "Yes"}, {"id": "ls-akj-icici", "issuerId": "iss-akj", "customerId": "c-icici-life", "item": "Rent for Commercial Space at Amaze Shopping Mall", "desc": "Being the rent for commercial space in\n413, 4th Floor, Amaze Shopping Mall,\nAT Road\nGuwahati - Assam\nFor the month of {month}\n30% of total rent", "sac": "997212", "amount": 41802, "gst": 18, "day": 1, "dueDays": 9, "totalRent": "", "sharePct": "30", "active": "Yes"}, {"id": "ls-sdj-icici", "issuerId": "iss-sdj", "customerId": "c-icici-life", "item": "Rent for Commercial Space at Amaze Shopping Mall", "desc": "Being the rent for commercial space in\n413, 4th Floor, Amaze Shopping Mall,\nAT Road\nGuwahati - Assam\nFor the month of {month}\n40% of total rent", "sac": "997212", "amount": 55737, "gst": 18, "day": 1, "dueDays": 9, "totalRent": "", "sharePct": "40", "active": "Yes"}, {"id": "ls-ank-icici", "issuerId": "iss-ank", "customerId": "c-icici-life", "item": "Rent for Commercial Space at Amaze Shopping Mall", "desc": "Being the rent for commercial space in\n413, 4th Floor, Amaze Shopping Mall,\nAT Road\nGuwahati - Assam\nFor the month of {month}\n30% of total rent", "sac": "997212", "amount": 41802, "gst": 0, "day": 1, "dueDays": 9, "totalRent": "", "sharePct": "30", "active": "Yes"}, {"id": "ls-sdj-eama", "issuerId": "iss-sdj", "customerId": "c-eama-amaze513a", "item": "Rent for Commercial Space at Amaze Shopping Mall", "desc": "Being the rent for commercial space in\n513 A, 5th Floor, Amaze Shopping Mall,\nAT Road\nGuwahati - Assam\nFor the month of {month}", "sac": "997212", "amount": 60000, "gst": 18, "day": 1, "dueDays": 0, "totalRent": "", "sharePct": "", "active": "Yes"}, {"id": "ls-ank-eama", "issuerId": "iss-ank", "customerId": "c-eama-amaze513a", "item": "Rent for Commercial Space at Amaze Shopping Mall", "desc": "Being the rent for commercial space in\n513 A, Amaze Shopping Mall,\nAT Road\nGuwahati - Assam\nFor the month of {month}", "sac": "997212", "amount": 45000, "gst": 0, "day": 1, "dueDays": 0, "totalRent": "", "sharePct": "", "active": "Yes"}, {"id": "ls-akh-eama", "issuerId": "iss-akh", "customerId": "c-eama-sreemanta", "item": "Rent for Commercial Space", "desc": "Rent for Commercial Space / Godown at\nNilachal Apartment\nVIP Road, Patharquarry, Guwahati\nMonth - {month}", "sac": "997212", "amount": 150000, "gst": 0, "day": 1, "dueDays": 10, "totalRent": "", "sharePct": "", "active": "Yes"}], "invoices": [{"id": "r-akj2627018", "kind": "rent", "issuerId": "iss-akj", "invNo": "AKJ2627018", "date": "2026-12-01", "due": "2026-12-08", "month": "2026-12", "customerId": "c-asg-hospital", "bill": ["ASG Hospital Private Limited", "Amaze Plaza, Md. Shah Road,", "Opp. Hotel Hornbill, Paltan Bazar", "Guwahati - Assam", "781001"], "billGst": "18AAHCA2937J1ZH", "billPan": "", "items": [{"name": "Rent for Commercial Space", "desc": "Being the Rent for Commercial Space at\nAmaze Plaza, Paltan Bazar,\nGuwahati - Assam - 781001\n1/4 (One-Fourth) of total Rent\nFor the month of {month}", "sac": "997212", "qty": 1, "rate": 198375, "gst": 18}], "roundOff": "", "einv": {"irn": "a6bba7f41a5c21624aed2847c471c34c0e5ac15c182940affe4992050aaf4186", "ackNo": "182624614974871", "ackDt": "01/12/2026 08:54:00", "qr": "data:image/png;base64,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", "docNo": "AKJ2627018", "docDt": "01/12/2026", "total": 234083, "sellerGst": "18ABYPJ1609B1ZO", "buyerGst": "18AAHCA2937J1ZH", "recName": "ASG EYE CARE (UNIT OF ASG HOSPITAL PVT.LTD.)", "other": 0.5, "file": "Einv18.PDF"}, "status": "Unpaid", "received": "", "paidOn": "", "payRef": "", "notes": "", "leaseId": "ls-akj-asg", "created": "2026-12-01T03:00:00Z", "updated": "2026-12-01T03:00:00Z"}, {"id": "r-akj2627019", "kind": "rent", "issuerId": "iss-akj", "invNo": "AKJ2627019", "date": "2026-12-01", "due": "2026-12-10", "month": "2026-12", "customerId": "c-icici-life", "bill": ["ICICI Life Insurance Limited", "413, Amaze Shopping Mall,", "AT Road,", "Guwahati - Assam", "781001"], "billGst": "18AAACI7351P1Z2", "billPan": "AAACI7351P", "items": [{"name": "Rent for Commercial Space at Amaze Shopping Mall", "desc": "Being the rent for commercial space in\n413, 4th Floor, Amaze Shopping Mall,\nAT Road\nGuwahati - Assam\nFor the month of {month}\n30% of total rent", "sac": "997212", "qty": 1, "rate": 41802, "gst": 18}], "roundOff": "0.64", "einv": {"irn": "bea5dff9210fbc91841c08f48ebebf1f8acd85768edb55ebc51683fb325cde1d", "ackNo": "182624614982481", "ackDt": "01/12/2026 08:55:00", "qr": "data:image/png;base64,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", "docNo": "AKJ2627019", "docDt": "01/12/2026", "total": 49327, "sellerGst": "18ABYPJ1609B1ZO", "buyerGst": "18AAACI7351P1Z2", "recName": "ICICI Life Insurance Limited", "other": 0.64, "file": "Einv19.PDF"}, "status": "Unpaid", "received": "", "paidOn": "", "payRef": "", "notes": "", "leaseId": "ls-akj-icici", "created": "2026-12-01T03:00:00Z", "updated": "2026-12-01T03:00:00Z"}, {"id": "r-sdj2627025", "kind": "rent", "issuerId": "iss-sdj", "invNo": "SDJ2627025", "date": "2026-12-01", "due": "2026-12-10", "month": "2026-12", "customerId": "c-icici-life", "bill": ["ICICI Life Insurance Limited", "413, Amaze Shopping Mall,", "AT Road,", "Guwahati - Assam", "781001"], "billGst": "18AAACI7351P1Z2", "billPan": "AAACI7351P", "items": [{"name": "Rent for Commercial Space at Amaze Shopping Mall", "desc": "Being the rent for commercial space in\n413, 4th Floor, Amaze Shopping Mall,\nAT Road\nGuwahati - Assam\nFor the month of {month}\n40% of total rent", "sac": "997212", "qty": 1, "rate": 55737, "gst": 18}], "roundOff": "", "einv": {}, "status": "Unpaid", "received": "", "paidOn": "", "payRef": "", "notes": "", "leaseId": "ls-sdj-icici", "created": "2026-12-01T03:00:00Z", "updated": "2026-12-01T03:00:00Z"}, {"id": "r-sdj2627026", "kind": "rent", "issuerId": "iss-sdj", "invNo": "SDJ2627026", "date": "2026-12-01", "due": "2026-12-08", "month": "2026-12", "customerId": "c-asg-hospital", "bill": ["ASG Hospital Private Limited", "Amaze Plaza, Md. Shah Road,", "Opp. Hotel Hornbill, Paltan Bazar", "Guwahati - Assam", "781001"], "billGst": "18AAHCA2937J1ZH", "billPan": "", "items": [{"name": "Rent for Commercial Space", "desc": "Being the Rent for Commercial Space at\nAmaze Plaza, Paltan Bazar,\nGuwahati - Assam - 781001\n1/4 (One-Fourth) of total Rent\nFor the month of {month}", "sac": "997212", "qty": 1, "rate": 198375, "gst": 18}], "roundOff": "", "einv": {}, "status": "Unpaid", "received": "", "paidOn": "", "payRef": "", "notes": "", "leaseId": "ls-sdj-asg", "created": "2026-12-01T03:00:00Z", "updated": "2026-12-01T03:00:00Z"}, {"id": "r-sdj2627027", "kind": "rent", "issuerId": "iss-sdj", "invNo": "SDJ2627027", "date": "2026-12-01", "due": "2026-12-01", "month": "2026-12", "customerId": "c-eama-amaze513a", "bill": ["Eastern Agro Marketing Agencies", "513 (A), Amaze Shopping Mall,", "AT Road,", "Guwahati - Assam", "781001"], "billGst": "18ABYPJ1609B1ZO", "billPan": "", "items": [{"name": "Rent for Commercial Space at Amaze Shopping Mall", "desc": "Being the rent for commercial space in\n513 A, 5th Floor, Amaze Shopping Mall,\nAT Road\nGuwahati - Assam\nFor the month of {month}", "sac": "997212", "qty": 1, "rate": 60000, "gst": 18}], "roundOff": "", "einv": {}, "status": "Unpaid", "received": "", "paidOn": "", "payRef": "", "notes": "", "leaseId": "ls-sdj-eama", "created": "2026-12-01T03:00:00Z", "updated": "2026-12-01T03:00:00Z"}, {"id": "r-ank2627017", "kind": "rent", "issuerId": "iss-ank", "invNo": "ANK2627017", "date": "2026-12-01", "due": "2026-12-10", "month": "2026-12", "customerId": "c-icici-life", "bill": ["ICICI Life Insurance Limited", "413, Amaze Shopping Mall,", "AT Road,", "Guwahati - Assam", "781001"], "billGst": "18AAACI7351P1Z2", "billPan": "AAACI7351P", "items": [{"name": "Rent for Commercial Space at Amaze Shopping Mall", "desc": "Being the rent for commercial space in\n413, 4th Floor, Amaze Shopping Mall,\nAT Road\nGuwahati - Assam\nFor the month of {month}\n30% of total rent", "sac": "997212", "qty": 1, "rate": 41802, "gst": 0}], "roundOff": "", "einv": {}, "status": "Unpaid", "received": "", "paidOn": "", "payRef": "", "notes": "", "leaseId": "ls-ank-icici", "created": "2026-12-01T03:00:00Z", "updated": "2026-12-01T03:00:00Z"}, {"id": "r-ank2627018", "kind": "rent", "issuerId": "iss-ank", "invNo": "ANK2627018", "date": "2026-12-01", "due": "2026-12-01", "month": "2026-12", "customerId": "c-eama-amaze513a", "bill": ["Eastern Agro Marketing Agencies", "513 (A), Amaze Shopping Mall,", "AT Road,", "Guwahati - Assam", "781001"], "billGst": "18ABYPJ1609B1ZO", "billPan": "", "items": [{"name": "Rent for Commercial Space at Amaze Shopping Mall", "desc": "Being the rent for commercial space in\n513 A, Amaze Shopping Mall,\nAT Road\nGuwahati - Assam\nFor the month of {month}", "sac": "997212", "qty": 1, "rate": 45000, "gst": 0}], "roundOff": "", "einv": {}, "status": "Unpaid", "received": "", "paidOn": "", "payRef": "", "notes": "", "leaseId": "ls-ank-eama", "created": "2026-12-01T03:00:00Z", "updated": "2026-12-01T03:00:00Z"}, {"id": "r-akh2627009", "kind": "rent", "issuerId": "iss-akh", "invNo": "AKH2627009", "date": "2026-12-01", "due": "2026-12-11", "month": "2026-12", "customerId": "c-eama-sreemanta", "bill": ["Eastern Agro Marketing Agencies", "257, Sreemanta Market,", "AT Road,", "Guwahati - Assam", "781001"], "billGst": "18ABYPJ1609B1ZO", "billPan": "", "items": [{"name": "Rent for Commercial Space", "desc": "Rent for Commercial Space / Godown at\nNilachal Apartment\nVIP Road, Patharquarry, Guwahati\nMonth - {month}", "sac": "997212", "qty": 1, "rate": 150000, "gst": 0}], "roundOff": "", "einv": {}, "status": "Unpaid", "received": "", "paidOn": "", "payRef": "", "notes": "", "leaseId": "ls-akh-eama", "created": "2026-12-01T03:00:00Z", "updated": "2026-12-01T03:00:00Z"}]};
+{for(const x of S5.invoices)x.sup={firm:'Eastern Agro Marketing Agencies',ho:['257, Sreemanta Market, AT Road,','Guwahati - Assam - 781001',''],br:['Bhobanipur, Titaguri','Kokrajhar - Assam - 783373',''],gst:'18ABYPJ1609B1ZO'};
+  const k=SEED.invoices.find(x=>x.id==='i-ea2627002'),b=SEED.invoices.find(x=>x.id==='i-ea2627003');
+  Object.assign(k,{fmt:'gov',invNo:'EA2627003',dcNo:'DN2627003',eway:'8217 7985 4049',ewb:{no:'821779854049',genDt:'07/12/2026 07:41 PM',validUpto:'08/12/2026',distance:'41',vehicle:'AS01GC5666',docNo:'EA2627003',docDt:'07/12/2026',total:3205749,qty:1167,hsn:['84212120'],fromPin:'783370',toPin:'783385',fromGst:'18ABYPJ1609B1ZO',toGst:'URP'}});k.items[0].hsn='84212120';
+  Object.assign(b,{fmt:'gov',invNo:'EA2627004',dcNo:'DN2627004'});b.items[0].hsn='84212120';SEED.products[0].hsn='84212120';
+  Object.assign(SEED.settings,{nextInv:'EA2627005',nextDc:'DN2627005'},S5.bank);
+  for(const c of ['customers','places','products','invoices'])SEED[c]=[...SEED[c],...clone(S5[c])]}
 SEED3.leases.forEach(l=>{if(l.id==='ls-akj-icici')l.roundOff='0.64';l.seq=LSEQ[l.id]||9});
 for(const c of ['issuers','leases'])SEED[c]=clone(SEED3[c]);SEED.customers=[...SEED.customers,...clone(SEED3.customers)];SEED.invoices=[...SEED.invoices,...clone(SEED3.invoices)];SEED.purchases=[];SEED.settings.einv=true;SEED.seedV=3;
 function seedMerge(d){let ch=false;if((d.seedV||0)<3){for(const c of ['issuers','leases','customers','invoices'])for(const r of SEED3[c]||[]){d[c]=d[c]||[];if(!d[c].some(x=>x.id===r.id||(c==='invoices'&&x.invNo===r.invNo))){d[c].push(clone(r));ch=true}}if(d.settings&&d.settings.einv==null){d.settings.einv=true}d.seedV=3;ch=true}
   if((d.seedV||0)<4){const l=(d.leases||[]).find(x=>x.id==='ls-akj-icici');if(l&&l.roundOff==null)l.roundOff='0.64';for(const x of d.leases||[])if(x.seq==null&&LSEQ[x.id])x.seq=LSEQ[x.id];for(const inv of histInvoices(d))d.invoices.push(inv);d.seedV=4;ch=true}
+  if((d.seedV||0)<5){seed5(d);ch=true}
   return ch}
 function histInvoices(d){const out=[];for(const [lid,pre,nos] of HIST.s){const l=(d.leases||[]).find(x=>x.id===lid);if(!l)continue;
   HIST.ms.forEach((m,i)=>{const no=pre+String(nos[i]).padStart(3,'0');if((d.invoices||[]).some(x=>x.invNo===no)||out.some(x=>x.invNo===no))return;
     const inv=leaseInvoice(l,m,no,d);inv.id='r-'+no.toLowerCase();inv.imported='Manager';inv.created=inv.updated=inv.date+'T03:00:00Z';
     if(HIST.irn[no]){const iss=(d.issuers||[]).find(x=>x.id===l.issuerId)||{};inv.einv={irn:HIST.irn[no],docNo:no,docDt:dmy(inv.date),sellerGst:normG(iss.gst),buyerGst:normG(inv.billGst)}}
     out.push(inv)})}return out}
+function seed5(d){let ch=false;for(const c of ['customers','places','products','invoices'])for(const r of S5[c]){d[c]=d[c]||[];if(!d[c].some(x=>x.id===r.id||(c==='invoices'&&x.invNo===r.invNo))){d[c].push(clone(r));ch=true}}
+  for(const [k,v] of Object.entries(S5.bank))if(d.settings&&!d.settings[k]){d.settings[k]=v;ch=true}d.seedV=5;return ch}
 
 /* ---------- storage: Claude page database when available, else this browser ---------- */
 let D={settings:clone(BLANK_SET),customers:[],places:[],products:[],invoices:[],issuers:[],leases:[],purchases:[]};
@@ -905,7 +979,7 @@ const Store={
 const failMsg=e=>{const c=e&&e.code;return c==='quota_exceeded'?'Storage is full — delete old records or export a backup.':c==='invalid_argument'?'You don’t have permission to change this data.':'Could not save — check your connection and try again.'};
 
 /* ---------- money ---------- */
-function calc(inv){return inv&&inv.kind==='rent'?calcRent(inv):calcTrade(inv)}
+function calc(inv){return inv&&(inv.kind==='rent'||inv.fmt==='std')?calcRent(inv):calcTrade(inv)}
 function calcTrade(inv){
   const rows=(inv.items||[]).map(it=>{const q=num(it.qty),r=num(it.rate),g=num(it.gst),amt=r2(q*r),base=r2(r/(1+g/100)),half=r2(base*g/200);
     return {it,q,r,g,amt,base,half,tax:r2(amt*(g/2)/(100+g))}});
@@ -913,7 +987,7 @@ function calcTrade(inv){
   const gs=[...new Set(rows.map(x=>x.g))],pct=gs.length===1?(gs[0]/2).toFixed(2)+'%':'Mixed';
   return {rows,total,cg,pct,taxable:r2(total-2*cg)};
 }
-function money(inv){const t=calc(inv).total,rec=inv.status==='Paid'?Math.max(num(inv.received),t):num(inv.received);return {total:t,rec:Math.min(rec,t),out:inv.status==='Paid'?0:Math.max(0,r2(t-rec))}}
+function money(inv){if(inv.status==='Cancelled')return {total:0,rec:0,out:0};const t=calc(inv).total,rec=inv.status==='Paid'?Math.max(num(inv.received),t):num(inv.received);return {total:t,rec:Math.min(rec,t),out:inv.status==='Paid'?0:Math.max(0,r2(t-rec))}}
 function sold(pid,exclude){let s=0;for(const i of D.invoices){if(i.id===exclude)continue;for(const it of i.items||[])if(it.pid===pid)s+=num(it.qty)}return s}
 
 /* ---------- paper documents ---------- */
@@ -987,7 +1061,7 @@ function challan(S){
   <td class="sg"><div class="sgr"><p>RECEIVED THE ABOVE MATERIALS IN GOOD CONDITION</p><p>SIGNATURE AND SEAL OF THE RECEIVER</p></div></td></tr></table>
   </div>`;
 }
-const page=(t,inv)=>inv&&inv.kind==='rent'?rentPage(inv):t==='dc'?challan(inv):invoice(inv);
+const page=(t,inv)=>inv&&inv.kind==='rent'?rentPage(inv):inv&&inv.fmt==='std'?(t==='dc'?stdChallan(inv):stdInvoice(inv)):t==='dc'?challan(inv):invoice(inv);
 
 /* ---------- navigation ---------- */
 let view='dash';
@@ -1016,10 +1090,13 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-back]'))show('l
 $('menuBtn').onclick=()=>{const o=!document.body.classList.contains('navopen');document.body.classList.toggle('navopen',o);$('menuBtn').setAttribute('aria-expanded',String(o))};
 $('scrim').onclick=()=>{document.body.classList.remove('navopen');$('menuBtn').setAttribute('aria-expanded','false')};
 $('sbNew').onclick=e=>{e.stopPropagation();const m=$('sbMenu');m.hidden=!m.hidden;$('sbNew').setAttribute('aria-expanded',String(!m.hidden));if(!m.hidden)m.querySelector('button').focus()};
-$('sbMenu').addEventListener('click',e=>{const b=e.target.closest('[data-new]');if(!b)return;$('sbMenu').hidden=true;$('sbNew').setAttribute('aria-expanded','false');
-  if(b.dataset.new==='rent'){const go=()=>{newRent();show('redit')};if(rdirty){toast('You have an unsaved rent invoice — opening it');show('redit');return}go()}
-  else{if(dirty){toast('You have an unsaved EAMA invoice — opening it');show('edit');return}newInvoice();show('edit')}});
-document.addEventListener('click',e=>{if(!$('sbMenu').hidden&&!e.target.closest('.sb-new')){$('sbMenu').hidden=true;$('sbNew').setAttribute('aria-expanded','false')}});
+function newChoice(e){const b=e.target.closest('[data-new]');if(!b)return;closeMenus();
+  if(b.dataset.new==='rent'){if(rdirty){toast('You have an unsaved rent invoice — opening it');show('redit');return}newRent();show('redit')}
+  else{if(dirty){toast('You have an unsaved EAMA invoice — opening it');show('edit');return}newInvoice(b.dataset.new);show('edit')}}
+function closeMenus(){$('sbMenu').hidden=true;$('sbNew').setAttribute('aria-expanded','false');$('lsMenu').hidden=true;$('bNew').setAttribute('aria-expanded','false')}
+$('sbMenu').addEventListener('click',newChoice);$('lsMenu').addEventListener('click',newChoice);
+$('bNew').onclick=e=>{e.stopPropagation();const m=$('lsMenu'),o=m.hidden;closeMenus();m.hidden=!o;$('bNew').setAttribute('aria-expanded',String(o));if(o)m.querySelector('button').focus()};
+document.addEventListener('click',e=>{if(!e.target.closest('.sb-new'))closeMenus()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('sbMenu').hidden){$('sbMenu').hidden=true;$('sbNew').focus()}if(document.body.classList.contains('navopen'))$('scrim').click()}});
 $('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let v=b.dataset.v;if(v==='edit')v=lastEd;show(v)});
 function chrome(){
@@ -1041,7 +1118,7 @@ function renderDash(){
   const prev=sel.value;
   sel.innerHTML=all.map(y=>`<option value="${y}">FY ${y}</option>`).join('')+'<option value="">All years</option>';
   sel.value=prev&&[...all,''].includes(prev)?prev:(all.includes(now)?now:(all[0]||''));
-  fillIss($('dIss'),'Everyone');const y=sel.value,is=$('dIss').value,list=D.invoices.filter(i=>(!y||fy(i.date)===y)&&(!is||issCode(i)===is));
+  fillIss($('dIss'),'Everyone');const y=sel.value,is=$('dIss').value,list=D.invoices.filter(i=>i.status!=='Cancelled'&&(!y||fy(i.date)===y)&&(!is||issCode(i)===is));
   let tot=0,rec=0,out=0,nOut=0,mon=0;const mk=today().slice(0,7);
   for(const i of list){const m=money(i);tot+=m.total;rec+=m.rec;out+=m.out;if(m.out>0)nOut++;if((i.date||'').startsWith(mk))mon+=m.total}
   $('dTitle').textContent=list.length?`${short(tot)} billed${y?' in FY '+y:''}`:'No invoices yet';
@@ -1051,6 +1128,7 @@ function renderDash(){
     <div class="kpi"><span>Received</span><b>${inr(rec)}</b><small>${pc}% collected</small><div class="meter"><i style="width:${pc}%"></i></div></div>
     <div class="kpi due"><span>Outstanding</span><b>${inr(out)}</b><small>${nOut} invoice${nOut===1?'':'s'} unpaid</small></div>
     <div class="kpi"><span>Billed this month</span><b>${inr(mon)}</b><small>${ML[new Date().getMonth()]} ${new Date().getFullYear()}</small></div>`;
+  fitNums();
   // monthly
   let mv=Array(12).fill(0),mc=Array(12).fill(0),y0;
   if(y){y0=+y.slice(0,4);for(const i of list){const d=pd(i.date);if(!d)continue;const k=(d[1]+9)%12;mv[k]+=calc(i).total;mc[k]++}$('mSub').textContent='FY '+y}
@@ -1131,6 +1209,8 @@ const COLDEF=[
   {k:'pdon',l:'Received on',v:i=>fShort(i.paidOn),s:i=>i.paidOn||''},
   {k:'ref',l:'Payment ref.',v:i=>i.payRef},
   {k:'irn',l:'E-invoice',v:i=>(i.einv||{}).irn?'IRN ✓':'',on:0},
+  {k:'docs',l:'Documents',v:i=>(i.files||[]).length?String(i.files.length):'',n:1,on:0},
+  {k:'trn',l:'Transporter',v:i=>[i.transporter,i.docket].filter(Boolean).join(' · ')},
   {k:'chk',l:'Checks',v:i=>{const c=checks(i),e=c.filter(x=>x.lv==='err').length,w=c.filter(x=>x.lv==='warn').length;return e?`${e} problem${e>1?'s':''}`:w?`${w} warning${w>1?'s':''}`:'✓'},on:1,chk:1},
   {k:'notes',l:'Notes',v:i=>i.notes}
 ];
@@ -1152,7 +1232,7 @@ function renderList(){
   if(!list.length){$('invTbl').innerHTML=`<tbody><tr><td class="empty">${D.invoices.length?'No invoices match these filters.':'No invoices yet. Click “New invoice” to make your first one.'}</td></tr></tbody>`;return}
   const cols=COLDEF.filter(c=>colsOn.has(c.k));
   if(sortK){const c=COLDEF.find(c=>c.k===sortK);if(c){const f=c.s||c.v;list=[...list].sort((a,b)=>{const x=f(a),y=f(b);return (typeof x==='number'?x-y:String(x||'').localeCompare(String(y||''),'en',{numeric:true}))*sortDir})}}
-  listIds=list.map(i=>i.id);bulkBar();
+  listIds=list.map(i=>i.id);bulkBar();fitNums();
   const allSel=list.length&&list.every(i=>selIds.has(i.id));
   const head='<thead><tr><th class="sel"><input type="checkbox" id="selAll" aria-label="Tick all shown"'+(allSel?' checked':'')+'></th>'+cols.map(c=>`<th class="${c.n?'n':''}" aria-sort="${sortK===c.k?(sortDir>0?'ascending':'descending'):'none'}"><button class="sh" data-sort="${c.k}" type="button">${c.l}<span>${sortK===c.k?(sortDir>0?' ▲':' ▼'):''}</span></button></th>`).join('')+'</tr></thead>';
   const body='<tbody>'+list.map(i=>`<tr data-id="${esc(i.id)}" tabindex="0"><td class="sel"><input type="checkbox" data-sel="${esc(i.id)}" aria-label="Tick ${esc(i.invNo)}"${selIds.has(i.id)?' checked':''}></td>`+cols.map(c=>{const v=c.v(i);
@@ -1162,8 +1242,6 @@ function renderList(){
   $('invTbl').innerHTML=head+body+sums;
 }
 ['q','fFy','fSt','fIss'].forEach(id=>$(id).addEventListener('input',renderList));
-$('bNewRent').onclick=()=>{newRent();show('redit')};
-$('bNew').onclick=()=>{newInvoice();show('edit')};
 const armed=new Map();
 function twoStep(btn,key,label,fn){
   if(armed.get(key)){armed.delete(key);fn();return}
@@ -1172,11 +1250,13 @@ function twoStep(btn,key,label,fn){
 }
 let listIds=[];
 let selIds=new Set();
+function fitNums(){requestAnimationFrame(()=>document.querySelectorAll('.stat b,.kpi b').forEach(b=>{b.style.fontSize='';let fs=parseFloat(getComputedStyle(b).fontSize);while(b.scrollWidth>b.clientWidth+1&&fs>13){fs-=1;b.style.fontSize=fs+'px'}}))}
+addEventListener('resize',()=>{clearTimeout(fitNums.t);fitNums.t=setTimeout(fitNums,120)});
 function bulkBar(){for(const id of [...selIds])if(!D.invoices.some(x=>x.id===id))selIds.delete(id);const n=selIds.size;$('bulk').hidden=!n;if(n){const t=[...selIds].map(id=>D.invoices.find(x=>x.id===id)).reduce((a,i)=>a+money(i).out,0);$('bulkN').textContent=`${n} ticked · ${inr(t)} outstanding`}}
 $('invTbl').addEventListener('change',e=>{const t=e.target;if(t.id==='selAll'){for(const id of listIds){if(t.checked)selIds.add(id);else selIds.delete(id)}renderList();return}if(t.dataset.sel){if(t.checked)selIds.add(t.dataset.sel);else selIds.delete(t.dataset.sel);bulkBar()}});
 $('bulkClr').onclick=()=>{selIds.clear();renderList()};
 $('bulkPaid').onclick=async()=>{const b=$('bulkPaid'),ids=[...selIds];b.disabled=true;let n=0;
-  try{for(const id of ids){const i=D.invoices.find(x=>x.id===id);if(!i||i.status==='Paid')continue;const c=clone(i);c.status='Paid';c.received=String(calc(c).total);if(!c.paidOn)c.paidOn=today();c.updated=new Date().toISOString();await Store.put('invoices',c);n++;b.textContent=`Saving ${n}/${ids.length}…`}
+  try{for(const id of ids){const i=D.invoices.find(x=>x.id===id);if(!i||i.status==='Paid'||i.status==='Cancelled')continue;const c=clone(i);c.status='Paid';c.received=String(calc(c).total);if(!c.paidOn)c.paidOn=today();c.updated=new Date().toISOString();await Store.put('invoices',c);n++;b.textContent=`Saving ${n}/${ids.length}…`}
     selIds.clear();toast(`Marked ${n} invoice${n===1?'':'s'} as paid. Set the received dates in each invoice if they differ.`)}catch(er){toast(failMsg(er))}finally{b.disabled=false;b.textContent='Mark as paid';renderList()}};
 $('bulkCsv').onclick=()=>exportCsv([...selIds].map(id=>D.invoices.find(x=>x.id===id)).filter(Boolean),'Invoices (ticked).csv');
 $('invTbl').addEventListener('click',e=>{
@@ -1204,20 +1284,21 @@ function closePv(){$('pvModal').hidden=true;document.body.style.overflow='';pv=n
 function renderPv(){
   const i=pv,m=money(i),k=calc(i),ix=pvIds.indexOf(i.id);
   $('pvTitle').textContent=(i.kind==='rent'?issCode(i)+' rent invoice ':'Invoice ')+(i.invNo||'');
-  $('pvMeta').textContent=[fShort(i.date),i.kind==='rent'?L(i.bill,0):i.delivery,i.status||'Unpaid'].filter(Boolean).join(' · ');
+  $('pvMeta').textContent=[fShort(i.date),i.kind==='rent'||i.fmt==='std'?L(i.bill,0):i.delivery,i.status||'Unpaid'].filter(Boolean).join(' · ');
   $('pvPrev').disabled=ix<=0;$('pvNext').disabled=ix<0||ix>=pvIds.length-1;
   $('pvPos').textContent=pvIds.length>1?`${ix+1} of ${pvIds.length}`:'';
   const rent=i.kind==='rent';document.querySelector('#pvModal .mtools .seg').hidden=rent;$('pvBoth').hidden=rent;
+  $('pvFiles').innerHTML=filesHtml(i.files,false);
   document.querySelectorAll('#pvModal input[name=pvdoc]').forEach(r=>{r.checked=r.value===pvDoc});
   const sc=i.status==='Part paid'?'Part':(i.status||'Unpaid');
   const ck=checks(i);
   const rows=i.kind==='rent'?[['Checks',chkBadge(ck)],['Status',`<span class="pill ${esc(sc)}">${esc(i.status||'Unpaid')}</span>`],['Total',inr(m.total)],['Received',inr(m.rec)],['Outstanding',m.out?`<b style="color:var(--red)">${inr(m.out)}</b>`:'—'],
     ['Landlord',esc(issuerOf(i).name)],['Tenant',esc(L(i.bill,0))],['Due date',esc(fShort(i.due))],['Month',esc(fillMonth('{month}',i.month))],['E-invoice',(i.einv||{}).irn?'IRN '+esc(i.einv.irn.slice(0,10))+'… · Ack '+esc(i.einv.ackNo||''):'—'],['Notes',esc(i.notes)||'—']]:[['Checks',chkBadge(ck)],['Status',`<span class="pill ${esc(sc)}">${esc(i.status||'Unpaid')}</span>`],['Total',inr(m.total)],['Received',inr(m.rec)],['Outstanding',m.out?`<b style="color:var(--red)">${inr(m.out)}</b>`:'—'],
-    ['Challan no.',esc(i.dcNo)],['Order no.',esc(i.ordNo)],['Order date',esc(fShort(i.ordDate))],['Quantity',esc(qty(tq(i)))+' '+esc((i.items[0]||{}).unit||'')],
+    ['Challan no.',esc(i.dcNo)],...(i.fmt==='std'?[['Bill to',esc(L(i.bill,0))],['Transporter',esc([i.transporter,i.docket&&'docket '+i.docket].filter(Boolean).join(' · '))||'—'],['E-invoice',(i.einv||{}).irn?'IRN '+esc(i.einv.irn.slice(0,10))+'…':'—']]:[['Order no.',esc(i.ordNo)],['Order date',esc(fShort(i.ordDate))]]),['Quantity',esc(qty(tq(i)))+' '+esc((i.items[0]||{}).unit||'')],
     ['Vehicle no.',esc(i.vehicle)||'—'],['E-way bill no.',esc(i.eway)||'—'],['Ship to',esc([L(i.ship,1),L(i.ship,2)].filter(Boolean).join(', '))],
     ['Received on',esc(fShort(i.paidOn))||'—'],['Payment ref.',esc(i.payRef)||'—'],['Notes',esc(i.notes)||'—']];
   $('pvInfo').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')+(ck.length?`<dt style="grid-column:1/-1"><div class="chk">${chkHtml(ck)}</div></dt>`:'');
-  $('pvPaid').hidden=i.status==='Paid';
+  $('pvPaid').hidden=i.status==='Paid'||i.status==='Cancelled';
   $('pvStage').innerHTML=page(pvDoc,i);pvFit();
 }
 function pvFit(){const f=$('pvFit'),st=$('pvStage'),pg=st.firstElementChild;if(!pg||!f.clientWidth)return;const sc=Math.min(1,(f.clientWidth-2)/794);st.style.transform=`scale(${sc})`;f.style.height=Math.ceil(pg.offsetHeight*sc)+'px'}
@@ -1247,28 +1328,29 @@ function exportCsv(rows,fn){
 
 /* ---------- editor ---------- */
 let cur=null,dirty=false,docView='inv';
-function blankInvoice(){
-  const s=D.settings;
-  return {id:uid('i-'),invNo:numFor(s.nextInv,today()),dcNo:numFor(s.nextDc,today()),date:today(),ordNo:'',ordDate:'',scheme:'',delivery:'',customerId:'',bill:['','',''],billGst:'',placeId:'',ship:['','',''],
-    vehicle:'',eway:'',items:[{pid:'',name:'',desc:'',hsn:'',qty:'',unit:'Nos',rate:'',gst:18}],status:'Unpaid',received:'',paidOn:'',payRef:'',notes:'',
+function blankInvoice(fmt){
+  const s=D.settings;fmt=fmt||'std';
+  return {id:uid('i-'),fmt,invNo:numFor(s.nextInv,today()),dcNo:numFor(s.nextDc,today()),date:today(),ordNo:'',ordDate:'',scheme:'',delivery:'',customerId:'',bill:['','','','',''],billGst:'',placeId:'',ship:['','','','',''],shipGst:'',contact:'',transporter:'',docket:'',note:s.note||'',files:[],
+    vehicle:'',eway:'',items:[fmt==='std'?{pid:'',name:'',hsn:'',desc:'',pack:'',qty:'',unit:'Kgs',rate:'',gst:5}:{pid:'',name:'',desc:'',hsn:'',qty:'',unit:'Nos',rate:'',gst:18}],status:'Unpaid',received:'',paidOn:'',payRef:'',notes:'',
     tpl:s.tpl||'classic',office:s.office||'both',sup:{firm:s.firm,ho:clone(s.ho),br:clone(s.br),gst:s.gst},created:'',updated:''};
 }
 const isSaved=()=>cur&&D.invoices.some(x=>x.id===cur.id);
-function newInvoice(){cur=blankInvoice();dirty=false;stashDraft();fillEditor();renderPreview()}
-function openInvoice(s){cur=clone(s);if(!cur.sup)cur.sup={...SUP};dirty=false;stashDraft();fillEditor();renderPreview()}
-function duplicate(s){const n=clone(s),b=blankInvoice();Object.assign(n,{id:b.id,invNo:b.invNo,dcNo:b.dcNo,date:today(),status:'Unpaid',received:'',paidOn:'',payRef:'',created:'',updated:''});cur=n;dirty=true;stashDraft();fillEditor();renderPreview();toast('Copied — check the numbers and dates, then save')}
+function newInvoice(fmt){cur=blankInvoice(fmt);dirty=false;stashDraft();fillEditor();renderPreview()}
+function openInvoice(s){cur=clone(s);if(!cur.sup)cur.sup={...SUP};cur.fmt=cur.fmt||'gov';while((cur.bill||[]).length<5)cur.bill.push('');while((cur.ship||[]).length<5)cur.ship.push('');cur.files=cur.files||[];dirty=false;stashDraft();fillEditor();renderPreview()}
+function duplicate(s){const n=clone(s),b=blankInvoice(s.fmt||'gov');Object.assign(n,{id:b.id,invNo:b.invNo,dcNo:b.dcNo,date:today(),files:[],einv:{},ewb:null,eway:'',docket:'',status:'Unpaid',received:'',paidOn:'',payRef:'',created:'',updated:''});cur=n;dirty=true;stashDraft();fillEditor();renderPreview();toast('Copied — check the numbers and dates, then save')}
 function stashDraft(){try{localStorage.setItem(DKEY,JSON.stringify({cur,dirty}))}catch(e){}}
 const getP=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
 function setP(o,p,v){const ks=p.split('.'),last=ks.pop();const t=ks.reduce((a,k)=>a[k],o);t[last]=v}
 function opts(arr,sel,label,txt){return `<option value="">${label}</option>`+arr.map(x=>`<option value="${esc(x.id)}"${x.id===sel?' selected':''}>${esc(txt(x))}</option>`).join('')}
 function fillEditor(){
   document.querySelectorAll('#eForm [data-k]').forEach(el=>{const v=getP(cur,el.dataset.k);el.value=v??''});
-  for(const [n,v] of [['doc',docView],['tpl',cur.tpl],['office',cur.office]]){const r=document.querySelector(`#v-edit input[name=${n}][value="${v}"]`);if(r)r.checked=true}
+  const std=cur.fmt==='std';$('v-edit').classList.toggle('std',std);$('tplGrp').hidden=std;$('itemsHint').textContent=std?'rates before GST; IGST or CGST+SGST worked out from the buyer’s state':'rate is inclusive of GST';
+  for(const [n,v] of [['doc',docView],['tpl',cur.tpl],['office',cur.office],['fmt',cur.fmt||'gov']]){const r=document.querySelector(`#v-edit input[name=${n}][value="${v}"]`);if(r)r.checked=true}
   $('pickCust').innerHTML=opts(D.customers,cur.customerId,D.customers.length?'Pick a saved customer…':'No saved customers yet',c=>c.l0+(c.l1?' — '+c.l1:''));
   $('pickPlace').innerHTML=opts(D.places,cur.placeId,D.places.length?'Pick a saved delivery address…':'No saved addresses yet',p=>p.l0+(p.l1?' — '+p.l1:''));
   const P=cur.sup||D.settings;$('supTxt').textContent=`${P.firm||'—'} · GSTIN ${P.gst||'—'}. Kept with this invoice so later changes in Settings don’t alter it.`;
   $('ordList').innerHTML=[...new Set(D.invoices.map(i=>i.ordNo).filter(Boolean))].map(o=>`<option value="${esc(o)}">`).join('');
-  itemsUI();state();
+  renderFilesE();itemsUI();state();
 }
 function state(){
   $('eTitle').textContent=(isSaved()?'Invoice ':'New invoice ')+(cur.invNo||'');
@@ -1284,6 +1366,13 @@ function sbUpdate(){
   $('sbNo').innerHTML=esc((r?issCode(c)+' · ':'')+(c.invNo||'No number')+(r?(L(c.bill,0)?' · '+L(c.bill,0):''):(c.delivery?' · '+c.delivery:'')))+' '+chkBadge(checks(c));$('sbTot').textContent=inr(calc(c).total);
 }
 function itemsUI(){
+  if(cur.fmt==='std'){$('items').innerHTML=cur.items.map((it,i)=>`<div class="item" data-i="${i}"><div class="ihd"><span>Item ${i+1}</span>${cur.items.length>1?`<button class="btn sm warn" type="button" data-rm="${i}">Remove</button>`:''}</div><div class="fg">
+      <label class="fl w"><span>Product</span><select data-pick="${i}">${opts(D.products,it.pid,D.products.length?'Pick from Products…':'No saved products — type below',p=>p.name+(p.desc?' — '+p.desc:''))}</select></label>
+      <label class="fl"><span>Item</span><input data-k="items.${i}.name" value="${esc(it.name)}"></label><label class="fl"><span>HSN code</span><input data-k="items.${i}.hsn" inputmode="numeric" value="${esc(it.hsn)}"></label>
+      <label class="fl"><span>Description</span><input data-k="items.${i}.desc" value="${esc(it.desc)}"></label><label class="fl"><span>Packing size</span><input data-k="items.${i}.pack" value="${esc(it.pack||'')}"></label>
+      <label class="fl"><span>Quantity</span><input data-k="items.${i}.qty" inputmode="decimal" value="${esc(it.qty)}"></label><label class="fl"><span>Unit (e.g. Kgs, Nos)</span><input data-k="items.${i}.unit" value="${esc(it.unit)}"></label>
+      <label class="fl"><span>Unit price before GST (₹)</span><input data-k="items.${i}.rate" inputmode="decimal" value="${esc(it.rate)}"></label><label class="fl"><span>GST %</span><input data-k="items.${i}.gst" inputmode="decimal" value="${esc(it.gst)}"></label>
+      <div class="iamt"><span class="stk"></span><span>Amount <b class="am"></b></span></div></div></div>`).join('');return}
   $('items').innerHTML=cur.items.map((it,i)=>`<div class="item" data-i="${i}">
     <div class="ihd"><span>Item ${i+1}</span>${cur.items.length>1?`<button class="btn sm warn" type="button" data-rm="${i}">Remove</button>`:''}</div>
     <div class="fg">
@@ -1326,24 +1415,26 @@ $('eForm').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;
 $('eForm').addEventListener('change',e=>{
   const t=e.target;
   if(t.dataset.pick!=null){const i=+t.dataset.pick,p=D.products.find(x=>x.id===t.value),it=cur.items[i];
-    if(p)Object.assign(it,{pid:p.id,name:p.name,desc:p.desc,hsn:p.hsn,unit:p.unit,rate:p.rate,gst:p.gst});else it.pid='';
+    if(p){if(cur.fmt==='std')Object.assign(it,{pid:p.id,name:p.name,desc:p.desc,hsn:p.hsn,unit:p.unit,pack:p.pack||'',gst:p.gst,rate:String(p.rateEx??'').trim()!==''?num(p.rateEx):r2(num(p.rate)/(1+num(p.gst)/100))});else Object.assign(it,{pid:p.id,name:p.name,desc:p.desc,hsn:p.hsn,unit:p.unit,rate:String(p.rate??'').trim()!==''?p.rate:r2(num(p.rateEx)*(1+num(p.gst)/100)),gst:p.gst})}else it.pid='';
     itemsUI();touch()}
-  if(t.id==='pickCust'){const c=D.customers.find(x=>x.id===t.value);cur.customerId=c?c.id:'';if(c){cur.bill=[c.l0||'',c.l1||'',c.l2||''];cur.billGst=c.gst||''}fillEditor();touch()}
-  if(t.id==='pickPlace'){const p=D.places.find(x=>x.id===t.value);cur.placeId=p?p.id:'';if(p){cur.ship=[p.l0||'',p.l1||'',p.l2||''];if(p.delivery)cur.delivery=p.delivery}fillEditor();touch()}
+  if(t.id==='pickCust'){const c=D.customers.find(x=>x.id===t.value);cur.customerId=c?c.id:'';if(c){cur.bill=[c.l0||'',c.l1||'',c.l2||'',c.l3||'',c.l4||''];cur.billGst=c.gst||''}fillEditor();touch()}
+  if(t.id==='pickPlace'){const p=D.places.find(x=>x.id===t.value);cur.placeId=p?p.id:'';if(p){cur.ship=[p.l0||'',p.l1||'',p.l2||'',p.l3||'',p.l4||''];if(p.delivery)cur.delivery=p.delivery;if(p.gst)cur.shipGst=p.gst;if(p.contact)cur.contact=p.contact}fillEditor();touch()}
 });
 $('items').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;cur.items.splice(+b.dataset.rm,1);itemsUI();touch()});
-$('bAdd').onclick=()=>{cur.items.push({pid:'',name:'',desc:'',hsn:'',qty:'',unit:'Nos',rate:'',gst:18});itemsUI();touch();const s=$('items').querySelector('.item:last-child select');if(s)s.focus()};
-$('v-edit').querySelector('.ctl').addEventListener('change',e=>{const t=e.target;if(t.type!=='radio')return;if(t.name==='doc'){docView=t.value;renderPreview()}else{cur[t.name]=t.value;touch()}});
+$('bAdd').onclick=()=>{cur.items.push(cur.fmt==='std'?{pid:'',name:'',hsn:'',desc:'',pack:'',qty:'',unit:(cur.items[0]||{}).unit||'Kgs',rate:'',gst:(cur.items[0]||{}).gst??5}:{pid:'',name:'',desc:'',hsn:'',qty:'',unit:'Nos',rate:'',gst:18});itemsUI();touch();const s=$('items').querySelector('.item:last-child select');if(s)s.focus()};
+$('v-edit').querySelector('.ctl').addEventListener('change',e=>{const t=e.target;if(t.type!=='radio')return;if(t.name==='doc'){docView=t.value;renderPreview()}
+  else if(t.name==='fmt'){const to=t.value,from=cur.fmt||'gov';if(to===from)return;cur.items.forEach(it=>{const g=num(it.gst);if(it.rate!==''&&it.rate!=null)it.rate=to==='std'?r2(num(it.rate)/(1+g/100)):r2(num(it.rate)*(1+g/100))});cur.fmt=to;while(cur.bill.length<5)cur.bill.push('');while(cur.ship.length<5)cur.ship.push('');fillEditor();touch();toast(to==='std'?'Standard format: rates converted to before-GST':'Govt supply format: rates converted to GST-inclusive')}
+  else{cur[t.name]=t.value;touch()}});
 $('supRefresh').onclick=()=>{const s=D.settings;cur.sup={firm:s.firm,ho:clone(s.ho),br:clone(s.br),gst:s.gst};fillEditor();touch()};
 $('saveCust').onclick=async()=>{
   if(!String(cur.bill[0]||'').trim()){toast('Fill Bill To line 1 first');return}
   const ex=D.customers.find(c=>c.id===cur.customerId);
-  const c=Object.assign(ex?clone(ex):{id:uid('c-'),phone:'',email:''},{l0:cur.bill[0],l1:cur.bill[1],l2:cur.bill[2],gst:cur.billGst});
+  const c=Object.assign(ex?clone(ex):{id:uid('c-'),phone:'',email:''},{l0:cur.bill[0],l1:cur.bill[1],l2:cur.bill[2],l3:cur.bill[3]||'',l4:cur.bill[4]||'',gst:cur.billGst});
   try{await Store.put('customers',c);cur.customerId=c.id;fillEditor();touch();toast(ex?'Customer updated':'Customer saved')}catch(er){toast(failMsg(er))}};
 $('savePlace').onclick=async()=>{
   if(!String(cur.ship[0]||'').trim()){toast('Fill Ship To line 1 first');return}
   const ex=D.places.find(p=>p.id===cur.placeId);
-  const p=Object.assign(ex?clone(ex):{id:uid('p-')},{l0:cur.ship[0],l1:cur.ship[1],l2:cur.ship[2],delivery:cur.delivery});
+  const p=Object.assign(ex?clone(ex):{id:uid('p-')},{l0:cur.ship[0],l1:cur.ship[1],l2:cur.ship[2],l3:cur.ship[3]||'',l4:cur.ship[4]||'',gst:cur.shipGst||'',contact:cur.contact||'',delivery:cur.delivery});
   try{await Store.put('places',p);cur.placeId=p.id;fillEditor();touch();toast(ex?'Address updated':'Address saved')}catch(er){toast(failMsg(er))}};
 $('eNew').onclick=()=>{if(dirty){twoStep($('eNew'),'new','Discard changes?',()=>{newInvoice();toast('New invoice started')});return}newInvoice()};
 $('eDup').onclick=()=>{if(isSaved())duplicate(cur)};
@@ -1373,13 +1464,13 @@ const SCH={
     row:c=>{const iv=D.invoices.filter(i=>i.customerId===c.id),o=iv.reduce((a,i)=>a+money(i).out,0);return [c.l0,[c.l1,c.l2,c.l3,c.l4].filter(Boolean).join(', '),c.gst,iv.length,o?inr(o):'—']},
     chk:c=>{const o=[];if(c.gst&&isReg(c.gst)&&!gstOk(c.gst))o.push({lv:'err',t:'GSTIN fails the check digit.'});if(c.pan&&isReg(c.gst)&&normG(c.gst).slice(2,12)!==normG(c.pan))o.push({lv:'warn',t:'PAN doesn’t match the GSTIN.'});return o},
     used:c=>D.invoices.filter(i=>i.customerId===c.id).length},
-  places:{t:'Deliver to',one:'delivery address',empty:'No delivery addresses yet.',
-    f:[['l0','Line 1 (printed bold)',1],['l1','Line 2',1],['l2','Line 3',1],['delivery','Delivery at (place)',1]],
+  places:{t:'Delivery addresses',one:'delivery address',empty:'No delivery addresses yet.',
+    f:[['l0','Line 1 (printed bold)',1],['l1','Line 2',1],['l2','Line 3',1],['l3','Line 4',1],['l4','Line 5',1],['gst','GSTIN (if any)'],['contact','Contact at site'],['delivery','Delivery at (place)',1]],
     head:['Consignee','Address','Delivery at','Invoices'],n:[3],
     row:p=>[p.l0,[p.l1,p.l2].filter(Boolean).join(', '),p.delivery,D.invoices.filter(i=>i.placeId===p.id).length],
     used:p=>D.invoices.filter(i=>i.placeId===p.id).length},
   products:{t:'Products & stock',one:'product',empty:'No products yet. Add what you sell to pick it quickly on invoices.',
-    f:[['name','Item name',1],['desc','Description (second line)',1],['hsn','HSN code'],['unit','Unit'],['rate','Rate incl. GST (₹)'],['gst','GST %'],['stock','Stock received (blank = don’t track)',1]],
+    f:[['name','Item name',1],['desc','Description',1],['hsn','HSN code'],['unit','Unit'],['rate','Rate incl. GST (₹) — govt format'],['rateEx','Rate before GST (₹) — standard format'],['gst','GST %'],['pack','Packing size'],['stock','Stock received (blank = don’t track)',1]],
     head:['Item','HSN','Rate','Opening / received','Purchased','Sold','Available'],n:[2,3,4,5,6],
     row:p=>{const s=sold(p.id),b=bought(p.id),tr=String(p.stock??'').trim()!==''||b>0,av=num(p.stock)+b-s;return [p.name+(p.desc?' — '+p.desc:''),p.hsn,inr(num(p.rate)),String(p.stock??'').trim()!==''?qty(num(p.stock)):'—',qty(b),qty(s),tr?{v:qty(av),neg:av<0}:'—']},
     used:p=>sold(p.id)},
@@ -1433,7 +1524,7 @@ $('cNew').onclick=()=>{crudSel=null;renderCrud();const i=$('cForm').querySelecto
 $('cSave').onclick=async()=>{
   const S=SCH[crudCol],o=crudSel?clone(D[crudCol].find(r=>r.id===crudSel)):{id:uid(crudCol[0]+'-')};
   $('cForm').querySelectorAll('[data-f]').forEach(el=>{o[el.dataset.f]=el.tagName==='TEXTAREA'?el.value:el.value.trim()});
-  if(crudCol==='products'){o.rate=num(o.rate);o.gst=num(o.gst)}
+  if(crudCol==='products'){o.rate=o.rate===''?'':num(o.rate);o.rateEx=o.rateEx===''?'':num(o.rateEx);o.gst=num(o.gst)}
   if(crudCol==='issuers'){o.einv=o.einv==='Yes';o.code=o.code.toUpperCase();if(D.issuers.some(x=>x.id!==o.id&&x.code===o.code)){toast('That code is already used');return}}
   if(crudCol==='leases'){for(const k of ['amount','gst','day','dueDays','seq'])o[k]=num(o[k]);o.roundOff=String(o.roundOff||'').trim()}
   if(S.chk){const e=S.chk(o).filter(c=>c.lv==='err');if(e.length){toast(e[0].t);return}}
@@ -1574,7 +1665,7 @@ function rentPage(S){
   const addr=[iss.l1,iss.l2,iss.l3,iss.l4].filter(x=>String(x||'').trim());
   const ids=[iss.contact?'Contact - '+iss.contact:'',iss.pan?'PAN - '+iss.pan:'',reg?'GSTIN - '+normG(iss.gst):'GST - URP'].filter(Boolean);
   const bill=(S.bill||[]).filter(x=>String(x||'').trim());
-  const qr=S.einv&&S.einv.qr&&/^data:image\/(png|jpeg);base64,/.test(S.einv.qr)?S.einv.qr:'';
+  const qr=qrSrc(S.einv&&S.einv.qr);
   const showQ=k.rows.some(x=>x.q!==1);
   const rows=k.rows.map(x=>`<tr><td class="b">${esc(x.it.name)}</td><td class="d">${esc(fillMonth(x.it.desc,S.month))}</td><td>${esc(x.it.sac)}</td>${showQ?`<td class="n">${esc(qty(x.q))}</td><td class="n">${inr(x.r)}</td>`:''}<td class="n">${reg&&x.g?`${x.g}%`:'—'}</td><td class="n b">${inr(x.amt)}</td></tr>`).join('');
   const tax=reg?(k.inter?`<div><span>IGST ${k.gpct}</span><b>${inr(k.ig)}</b></div>`:`<div><span>CGST ${k.pct}</span><b>${inr(k.cg)}</b></div><div><span>SGST ${k.pct}</span><b>${inr(k.cg)}</b></div>`):'';
@@ -1602,6 +1693,7 @@ function rentPage(S){
 /* ================= checks ================= */
 function numParts(no){const m=/^(.*?)(\d+)$/.exec(String(no||'').trim());return m?{pre:m[1],n:+m[2],len:m[2].length}:null}
 function checks(inv){
+  if(inv.status==='Cancelled')return [{lv:'info',t:'Cancelled — not counted in totals, but its number stays used.'}];
   const out=[],add=(lv,t)=>out.push({lv,t}),rent=inv.kind==='rent',iss=issuerOf(inv),k=calc(inv),saved=D.invoices.some(x=>x.id===inv.id);
   if(!String(inv.invNo||'').trim())add('err','No invoice number.');
   const dup=D.invoices.find(x=>x.id!==inv.id&&x.invNo&&x.invNo===inv.invNo);if(dup)add('err',`Invoice number ${inv.invNo} is already used.`);
@@ -1612,7 +1704,7 @@ function checks(inv){
     if(!saved){const same=D.invoices.map(x=>numParts(x.invNo)).filter(p=>p&&p.pre===np.pre&&p.len===np.len);const mx=Math.max(0,...same.map(p=>p.n));if(mx&&np.n>mx+1)add('warn',`Number skips ${np.n-mx-1} after the last one (${np.pre}${String(mx).padStart(np.len,'0')}).`)}}
   if(inv.billGst&&isReg(inv.billGst)&&!gstOk(inv.billGst))add('err',`Buyer GSTIN ${normG(inv.billGst)} is not valid (fails the check digit).`);
   if(iss.gst&&isReg(iss.gst)&&!gstOk(iss.gst))add('err',`Seller GSTIN ${normG(iss.gst)} is not valid.`);
-  if(isReg(inv.billGst)&&isReg(iss.gst)&&isInter(iss.gst,inv.billGst))add(rent?'info':'warn','Buyer is in another state: IGST applies'+(rent?' (worked out automatically).':', not CGST + SGST.'));
+  if(isReg(inv.billGst)&&isReg(iss.gst)&&isInter(iss.gst,inv.billGst))add(rent||inv.fmt==='std'?'info':'warn','Buyer is in another state: IGST applies'+(rent||inv.fmt==='std'?' (worked out automatically).':', not CGST + SGST.'));
   if(inv.billPan&&!/^[A-Z]{5}\d{4}[A-Z]$/.test(normG(inv.billPan)))add('warn','Tenant PAN doesn’t look right.');
   if(inv.billPan&&isReg(inv.billGst)&&normG(inv.billGst).slice(2,12)!==normG(inv.billPan))add('warn','Tenant PAN doesn’t match the PAN inside their GSTIN.');
   (inv.items||[]).forEach((it,i)=>{const c=String(rent?it.sac:it.hsn||'').trim();if(!c)add('warn',`Item ${i+1} has no ${rent?'SAC':'HSN'} code.`);else if(!/^\d{4,8}$/.test(c))add('warn',`Item ${i+1}: ${rent?'SAC':'HSN'} code should be 4–8 digits.`)});
@@ -1646,15 +1738,16 @@ function checks(inv){
   }else{
     const w=inv.ewb||{};
     if(k.total>50000&&!w.no&&!String(inv.eway||'').trim())add('warn','No e-way bill number (goods worth more than ₹50,000).');
+    if(inv.fmt==='std'&&isReg(inv.shipGst)&&!gstOk(inv.shipGst))add('err',`Ship-to GSTIN ${normG(inv.shipGst)} is not valid.`);
     if(w.no){
       if(w.docNo&&w.docNo!==inv.invNo)add('err',`E-way bill is for ${w.docNo}, not ${inv.invNo}.`);
       if(w.docDt&&w.docDt!==dmy(inv.date))add('err',`E-way bill document date ${w.docDt} differs from ${dmy(inv.date)}.`);
       if(w.total!=null&&w.total!==''&&Math.abs(num(w.total)-k.total)>1)add('err',`E-way bill value ${inr(num(w.total))} differs from invoice total ${inr(k.total)}.`);
       if(w.vehicle&&inv.vehicle&&normG(w.vehicle)!==normG(inv.vehicle))add('err',`Vehicle on the e-way bill is ${w.vehicle}; invoice says ${inv.vehicle}.`);
-      if(w.hsn&&w.hsn.length&&(inv.items||[]).some(it=>it.hsn&&!w.hsn.includes(String(it.hsn).trim())))add('warn',`HSN on the e-way bill (${w.hsn.join(', ')}) differs from the invoice.`);
+      const nh=h=>String(h||'').trim().replace(/^0+/,'');if(w.hsn&&w.hsn.length&&(inv.items||[]).some(it=>it.hsn&&!w.hsn.map(nh).includes(nh(it.hsn))))add('warn',`HSN on the e-way bill (${w.hsn.join(', ')}) differs from the invoice.`);
       if(w.qty!=null&&w.qty!==''&&Math.abs(num(w.qty)-tq(inv))>0.001)add('err',`Quantity on the e-way bill (${qty(num(w.qty))}) differs from the invoice (${qty(tq(inv))}).`);
-      const sp=pinOf((inv.office==='branch'?(inv.sup||D.settings).br:[...((inv.sup||D.settings).br||[])])),fp=w.fromPin;
-      if(fp&&sp&&fp!==sp)add('warn',`Dispatch PIN on the e-way bill is ${fp}; your branch address says ${sp}.`);
+      const P0=inv.sup||D.settings,bp=pinOf(P0.br),hp=pinOf(P0.ho),fp=w.fromPin;
+      if(fp&&(bp||hp)&&fp!==bp&&fp!==hp)add('warn',`Dispatch PIN on the e-way bill is ${fp}; your addresses say ${[bp,hp].filter(Boolean).join(' / ')}.`);
       const tp=pinOf(inv.ship);if(w.toPin&&tp&&w.toPin!==tp)add('warn',`Ship-to PIN on the e-way bill is ${w.toPin}; invoice says ${tp}.`);
       if(w.validUpto&&pd(inv.date)){const v=/^(\d{2})\/(\d{2})\/(\d{4})/.exec(w.validUpto);if(v&&`${v[3]}-${v[2]}-${v[1]}`<today()&&inv.status!=='Paid')add('info',`E-way bill was valid up to ${w.validUpto}.`)}
     }
@@ -1689,7 +1782,7 @@ function fillRent(){
   $('rIss').innerHTML=D.issuers.map(i=>`<option value="${esc(i.id)}"${i.id===rcur.issuerId?' selected':''}>${esc(i.code)} — ${esc(i.name)}</option>`).join('')||'<option value="">Add a landlord first</option>';
   $('rCust').innerHTML=opts(D.customers,rcur.customerId,'Pick a saved tenant…',c=>c.l0+(c.l1?' — '+c.l1:''));
   document.querySelectorAll('#rForm [data-r]').forEach(el=>{if(el.id==='rIss')return;const v=getP(rcur,el.dataset.r);el.value=v??''});
-  rItemsUI();rState();
+  rcur.files=rcur.files||[];renderFilesR();rItemsUI();rState();
 }
 function rItemsUI(){
   $('rItems').innerHTML=rcur.items.map((it,i)=>`<div class="item"><div class="ihd"><span>Item ${i+1}</span>${rcur.items.length>1?`<button class="btn sm warn" type="button" data-rrm="${i}">Remove</button>`:''}</div>
@@ -1824,7 +1917,7 @@ function parseEinv(r){
   const hex=f.match(/\b[0-9a-f]{32,64}\b/gi)||[];let irn=hex.find(h=>h.length===64)||'';if(!irn&&hex.length>=2)irn=hex[0]+hex[1];
   const g=(re)=>{const m=re.exec(flat);return m?m[1].trim():''};
   const out={type:'einv',irn:irn.toLowerCase(),ackNo:g(/Ack\.?\s*No\.?\s*:?\s*(\d{10,})/i),ackDt:g(/Ack\.?\s*Date\s*:?\s*(\d{2}\/\d{2}\/\d{4}(?:\s+\d{1,2}:\d{2}(?::\d{2})?)?)/i),
-    docNo:g(/Document\s*No\.?\s*:?\s*([A-Z0-9\/\-]+)/i),docDt:g(/Document\s*Date\s*:?\s*(\d{2}\/\d{2}\/\d{4})/i),docType:g(/Document\s*Type\s*:?\s*([A-Za-z ]+?)\s{1,}Document/i)};
+    docNo:g(/Document\s*No\.?\s*:?\s*([A-Z0-9\/\-]+)/i),docDt:g(/Document\s*Date\s*:?\s*(\d{2}\/\d{2}\/\d{4})/i),ewbNo:g(/EWB\s*No\.?\s*:?\s*(\d{12})/i),docType:g(/Document\s*Type\s*:?\s*([A-Za-z ]+?)\s{1,}Document/i)};
   const cols=sectionCols(r,/Party\s*Details/i,/Details\s*of\s*Goods/i,r.W*.5);
   const sg=grabGstin(cols.L.join(' ')),bg=grabGstin(cols.R.join(' '));out.sellerGst=sg[0]||'';out.buyerGst=bg[0]||'';
   const ri=cols.R.findIndex(x=>/GSTIN/i.test(x));out.recName=ri>=0&&cols.R[ri+1]?cols.R[ri+1]:'';
@@ -1837,7 +1930,7 @@ function parseEinv(r){
 }
 function parseEwb(r){
   const flat=r.flat.replace(/\n/g,' ');const g=re=>{const m=re.exec(flat);return m?m[1].trim():''};
-  const out={type:'ewb',no:g(/e-?Way\s*Bill\s*No\.?\s*:?\s*([\d ]{12,17})/i).replace(/\s+/g,''),genDt:g(/Generated\s*Date\s*:?\s*(\d{2}\/\d{2}\/\d{4}\s+\d{1,2}:\d{2}\s*[AP]M)/i),validUpto:g(/Valid\s*Upto\s*:?\s*(\d{2}\/\d{2}\/\d{4})/i),
+  const out={type:'ewb',no:(g(/e-?Way\s*Bill\s*No\.?\s*:?\s*([\d ]{12,17})/i)||g(/Unique\s*No\.?\s*:?\s*([\d ]{12,17})/i)).replace(/\s+/g,''),genDt:g(/Generated\s*Date\s*:?\s*(\d{2}\/\d{2}\/\d{4}\s+\d{1,2}:\d{2}\s*[AP]M)/i),validUpto:g(/Valid\s*Upto\s*:?\s*(\d{2}\/\d{2}\/\d{4})/i),
     distance:g(/Approx\s*Distance\s*:?\s*(\d+)\s*km/i),mode:g(/Mode\s*:\s*([A-Za-z]+)/i)};
   {const di=flat.search(/Document\s*Details/i);if(di>=0){const tail=flat.slice(di,di+260);const m=/([A-Za-z0-9\/\-]*\d[A-Za-z0-9\/\-]*)\s*-\s*(\d{2}\/\d{2}\/\d{4})/.exec(tail);if(m){out.docNo=m[1];out.docDt=m[2]}const t=/Document\s*Details\s*:?\s*([A-Za-z ]+?)\s*-/.exec(tail);if(t)out.docType=t[1].trim()}}
   const cols=sectionCols(r,/Address\s*Details/i,/Goods\s*Details/i,r.W*.5);
@@ -1850,8 +1943,17 @@ function parseEwb(r){
   for(const l of gl){for(const it of l.items){const v=it.s.trim();if((hx==null||Math.abs(it.x-hx)<18)&&/^\d{4,8}$/.test(v)&&(qx==null||it.x<qx-5))out.hsn.push(v)}
     if(qx!=null)for(const it of l.items){const v=it.s.trim();if(Math.abs(it.x-qx)<18&&/^\d[\d,]*(\.\d+)?$/.test(v)&&(tx==null||it.x<tx-5))q+=parseFloat(v.replace(/,/g,''))}}
   if(!q){const qm=/\b(\d[\d,]*\.\d{2})\s*(?:Nos|NOS|PCS|KGS|Kgs|BOX|SET|UNT|MTR|LTR|TON|BAG|NUMBERS)\b/.exec(flat);if(qm)q=parseFloat(qm[1].replace(/,/g,''))}
-  out.qty=q||'';
+  out.qty=q||(/Part\s*-?\s*A\s*Slip/i.test(flat)?null:'');
   if(ti>=0){for(let i=ti+1;i<Math.min(r.lines.length,ti+4);i++){const n=nums(r.lines[i].t);if(n.length>=4){out.taxable=n[0];out.cgst=n[1];out.sgst=n[2];out.total=n[n.length-1];break}}}
+  if(!out.docNo){out.docNo=g(/Document\s*No\.?\s*:?\s*([A-Z0-9\/\-]+)/i);out.docDt=g(/Document\s*Date\s*:?\s*(\d{2}\/\d{2}\/\d{4})/i)}
+  if(out.total==null){const v=g(/Value\s*of\s*Goods\s*:?\s*([\d,]+(?:\.\d+)?)/i);if(v)out.total=parseFloat(v.replace(/,/g,''))}
+  if(!out.hsn.length){const h=flat.match(/HSN\s*Code\s*:?\s*(\d{4,8})/i);if(h)out.hsn=[h[1]]}
+  if(!out.fromPin){const m=/Place\s*of\s*Dispatch\s*:?\s*[^]*?(\d{6})/i.exec(flat);if(m)out.fromPin=m[1]}
+  if(!out.toPin){const m=/Place\s*of\s*Delivery\s*:?\s*[^]*?(\d{6})/i.exec(flat);if(m)out.toPin=m[1]}
+  if(!out.fromGst){const m=/GSTIN\s*of\s*Supplier\s*:?\s*((?:[0-9A-Z]\s?){15})/i.exec(flat);if(m)out.fromGst=normG(m[1])}
+  if(!out.toGst){const m=/GSTIN\s*of\s*Recipient\s*:?\s*(URP\b|(?:[0-9A-Z]\s?){15})/i.exec(flat);if(m)out.toGst=normG(m[1])}
+  {const t=/Transporter\s*:?\s*(\d{2}[A-Z0-9]{13})?\s*&?\s*([A-Z][A-Z &.]+?(?:LTD|LIMITED|PVT|LOGISTICS|TRANSPORT)[A-Z .]*)/i.exec(flat);if(t)out.transporter=t[2].trim()}
+  if(/Part\s*-?\s*A\s*Slip/i.test(flat)&&/Part\s*B\s*is\s*not\s*entered/i.test(flat))out.partA=true;
   const vi=r.lines.findIndex(l=>/Vehicle\s*Details/i.test(l.t));const vs=(vi>=0?r.lines.slice(vi).map(l=>l.t).join(' '):flat).match(/\b[A-Z]{2}\s?\d{1,2}\s?[A-Z]{0,3}\s?\d{4}\b/g);out.vehicle=vs?normG(vs[vs.length-1]):'';
   return out;
 }
@@ -1863,13 +1965,16 @@ async function readPdfs(files,forId){
   for(const f of files){
     const it={file:f.name,ok:false};
     try{const r=await pdfRead(f);
-      if(/e-?Invoice\s*Details|Ack\.?\s*No/i.test(r.flat)){it.d=parseEinv(r);try{it.d.qr=await cropQr(r.page,r.vp)}catch(e){it.d.qr=''}}
-      else if(/e-?Way\s*Bill/i.test(r.flat))it.d=parseEwb(r);
-      else it.err='This doesn’t look like an e-invoice or e-way bill from the portal.';
-      if(it.d){const no=it.d.docNo;let m=forId?(forId===rcur?.id?rcur:forId===cur?.id?cur:D.invoices.find(x=>x.id===forId)):null;
+      it.fileObj=f;
+      if(/^\s*Delivery\s*Challan/i.test(r.flat)){it.d=null;it.kind='dc';it.err='Delivery challan — nothing to read from it, but you can keep it with the invoice.';{const m=/\b(EA\d{7})\b/.exec(r.flat);const t=forId?invById(forId):m&&D.invoices.find(x=>x.invNo===m[1]);it.target=t?t.id:''}}
+      else if(/e-?Invoice\s*Details|Ack\.?\s*No/i.test(r.flat)){it.d=parseEinv(r);try{it.d.qr=await cropQr(r.page,r.vp)}catch(e){it.d.qr=''}}
+      else if(/e-?Way\s*Bill|Part\s*-?\s*A\s*Slip|Unique\s*No/i.test(r.flat))it.d=parseEwb(r);
+      else if(/Docket\s*No|\b(LR|GR|CN)\s*No|Consignment\s*Note|Bilty/i.test(r.flat)){it.d=parseDocket(r);const m=forId?invById(forId):matchDocket(it.d);it.target=m?m.id:'';it.ok=!!m;it.freight=!!(it.d.grand&&!(D.purchases||[]).some(p=>p.billNo===it.d.docket))}
+      else{it.err='Not an e-invoice, e-way bill or transport docket — you can still attach it to an invoice.';it.target=forId||''}
+      if(it.d&&it.d.type!=='docket'){const no=it.d.docNo;let m=forId?(forId===rcur?.id?rcur:forId===cur?.id?cur:D.invoices.find(x=>x.id===forId)):null;
         if(!m||(no&&m.invNo!==no&&!forId))m=D.invoices.find(x=>x.invNo===no)||m;
         it.target=m?m.id:'';it.ok=!!m}
-    }catch(e){it.err=e&&e.message==='load'?'Could not load the PDF reader — check your internet connection.':'Could not read this PDF.'}
+    }catch(e){it.fileObj=f;it.target=forId||'';it.err=e&&e.message==='load'?'Could not load the PDF reader — check your internet connection. You can still attach the file.':'Could not read this file — you can still attach it to an invoice.'}
     upItems.push(it);
   }
   renderUp();
@@ -1879,40 +1984,53 @@ const invById=id=>id===cur?.id&&view==='edit'?cur:id===rcur?.id&&view==='redit'?
 function compareRows(it){
   const inv=invById(it.target),d=it.d;if(!inv||!d)return [];
   const k=calc(inv),iss=issuerOf(inv),R=[];const row=(l,a,b,okf)=>R.push({l,a,b,ok:okf===undefined?String(a).trim()===String(b).trim():okf});
+  if(d.type==='docket'){const own=normG(D.settings.gst),oth=(d.gstins||[]).filter(x=>x!==own);
+    row('Docket / LR no.',d.docket||'—','will be saved',!!d.docket);row('Transporter',d.transporter||'—',inv.transporter||'(empty — will be filled)',!inv.transporter||!d.transporter||inv.transporter.toLowerCase().slice(0,6)===d.transporter.toLowerCase().slice(0,6));
+    row('Booking date',d.date?fShort(d.date):'—',fShort(inv.date),!d.date||Math.abs(daysBetween(inv.date,d.date))<=7);
+    row('Cargo value',d.cargo!=null?inr(d.cargo):'—',inr(k.total),d.cargo==null||Math.abs(d.cargo-k.total)<=1);
+    row('Receiver GSTIN',oth.join(', ')||'—',normG(inv.shipGst||inv.billGst)||'—',!oth.length||oth.includes(normG(inv.shipGst))||oth.includes(normG(inv.billGst)));
+    if(d.pkgs!=null||d.wt!=null)row('Packages / weight',[d.pkgs!=null?d.pkgs+' pkgs':'',d.wt!=null?d.wt+' kg':''].filter(Boolean).join(' · '),qty(tq(inv))+' '+((inv.items[0]||{}).unit||''),null);
+    if(d.grand)row('Freight',inr(d.grand)+(d.pre?` (${inr(d.pre)} + GST ${inr(d.grand-d.pre)})`:''),'',null);return R}
   if(d.type==='einv'){row('Invoice number',d.docNo,inv.invNo);row('Invoice date',d.docDt,dmy(inv.date));row('Seller GSTIN',d.sellerGst,normG(iss.gst));row('Buyer GSTIN',d.buyerGst,normG(inv.billGst));
     row('Total',d.total!=null?inr(d.total):'—',inr(k.total),d.total!=null&&Math.abs(d.total-k.total)<=0.01);
     if(d.taxable!=null)row('Taxable value',inr(d.taxable),inr(k.taxable),Math.abs(d.taxable-k.taxable)<=0.01);
-    row('Buyer name on portal',d.recName||'—',L(inv.bill,0),null);row('IRN',d.irn||'—','will be saved',/^[0-9a-f]{64}$/.test(d.irn));row('Ack no. / date',(d.ackNo||'—')+' · '+(d.ackDt||'—'),'will be saved',!!d.ackNo);row('QR code',d.qr?'found':'not found','will be printed',!!d.qr)}
-  else{row('Invoice number',d.docNo,inv.invNo);row('Document date',d.docDt,dmy(inv.date));row('From GSTIN',d.fromGst,normG(iss.gst));row('To GSTIN',d.toGst||'—',normG(inv.billGst)||'URP');
-    row('Invoice value',d.total!=null?inr(d.total):'—',inr(k.total),d.total!=null&&Math.abs(d.total-k.total)<=1);row('Quantity',d.qty!==''?qty(d.qty):'—',qty(tq(inv)),d.qty!==''&&Math.abs(d.qty-tq(inv))<0.001);
-    row('HSN',(d.hsn||[]).join(', ')||'—',(inv.items||[]).map(x=>x.hsn).join(', '),(inv.items||[]).every(x=>!x.hsn||(d.hsn||[]).includes(String(x.hsn).trim())));
+    row('Buyer name on portal',d.recName||'—',L(inv.bill,0),null);row('IRN',d.irn||'—','will be saved',/^[0-9a-f]{64}$/.test(d.irn));row('Ack no. / date',(d.ackNo||'—')+' · '+(d.ackDt||'—'),'will be saved',!!d.ackNo);row('QR code',d.qr?'found':'not found','will be printed',!!d.qr);if(d.ewbNo)row('E-way bill no.',fmtEwb(d.ewbNo),inv.eway?fmtEwb(inv.eway):'(empty — will be filled)',!inv.eway||String(inv.eway).replace(/\D/g,'')===d.ewbNo)}
+  else{row('Invoice number',d.docNo,inv.invNo);row('Document date',d.docDt,dmy(inv.date));row('From GSTIN',d.fromGst,normG(iss.gst));row('To GSTIN',d.toGst||'—',normG(inv.billGst)||'URP');if(d.partA)row('Part B (vehicle)','not entered yet','',null);
+    row('Invoice value',d.total!=null?inr(d.total):'—',inr(k.total),d.total!=null&&Math.abs(d.total-k.total)<=1);if(d.qty!==null)row('Quantity',d.qty!==''?qty(d.qty):'—',qty(tq(inv)),d.qty!==''&&Math.abs(d.qty-tq(inv))<0.001);
+    const nh=h=>String(h||'').trim().replace(/^0+/,'');row('HSN',(d.hsn||[]).join(', ')||'—',(inv.items||[]).map(x=>x.hsn).join(', '),(inv.items||[]).every(x=>!x.hsn||(d.hsn||[]).map(nh).includes(nh(x.hsn))));
     row('Vehicle',d.vehicle||'—',inv.vehicle||'(empty — will be filled)',!inv.vehicle||normG(d.vehicle)===normG(inv.vehicle));
-    const sp=pinOf((inv.sup||D.settings).br);row('Dispatch PIN',d.fromPin||'—',sp||'—',!d.fromPin||!sp||d.fromPin===sp);const tp=pinOf(inv.ship);row('Ship-to PIN',d.toPin||'—',tp||'(not on invoice)',!d.toPin||!tp||d.toPin===tp);
+    const P0=inv.sup||D.settings,bp=pinOf(P0.br),hp=pinOf(P0.ho);row('Dispatch PIN',d.fromPin||'—',[bp,hp].filter(Boolean).join(' / ')||'—',!d.fromPin||(!bp&&!hp)||d.fromPin===bp||d.fromPin===hp);const tp=pinOf(inv.ship);row('Ship-to PIN',d.toPin||'—',tp||'(not on invoice)',!d.toPin||!tp||d.toPin===tp);
     row('E-way bill no.',fmtEwb(d.no),'will be saved',/^\d{12}$/.test(d.no));row('Valid up to',d.validUpto||'—','',null)}
   return R;
 }
 function renderUp(){
   const choices=allInv().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   $('upBody').innerHTML=upItems.map((it,i)=>{
-    if(it.err)return `<div class="uprow"><h3><span>${esc(it.file)}</span><span class="badge err">Not read</span></h3><p class="hint">${esc(it.err)}</p></div>`;
+    const sel=`<select data-upt="${i}">${'<option value="">— choose —</option>'+choices.map(x=>`<option value="${esc(x.id)}"${x.id===it.target?' selected':''}>${esc(x.invNo||'(new)')} · ${esc(L(x.bill,0))} · ${esc(fShort(x.date))}</option>`).join('')}</select>`;
+    if(it.err)return `<div class="uprow"><h3><span>${esc(it.file)}</span><span class="badge ${it.kind?'ok':'warn'}">${it.kind?KIND[it.kind]:'Not read'}</span></h3><p class="hint">${esc(it.err)}</p>${it.fileObj?`<div class="row"><label class="fl" style="flex:1"><span>Attach to invoice</span>${sel}</label><label style="display:flex;gap:8px;align-items:center;font-size:14px;margin-top:18px"><input type="checkbox" data-upk="${i}"${it.kind&&it.target?' checked':''} style="width:20px;height:20px"> Attach</label></div>`:''}</div>`;
     const d=it.d,R=compareRows(it),bad=R.filter(r=>r.ok===false).length;
-    return `<div class="uprow"><h3><span>${d.type==='einv'?'E-invoice':'E-way bill'} · ${esc(d.docNo||'?')} <small class="mu">${esc(it.file)}</small></span>${!it.target?'<span class="badge err">No matching invoice</span>':bad?`<span class="badge warn">${bad} difference${bad>1?'s':''}</span>`:'<span class="badge ok">✓ Matches</span>'}</h3>
+    return `<div class="uprow"><h3><span>${d.type==='einv'?'E-invoice':d.type==='docket'?'Transport docket':'E-way bill'} · ${esc(d.docNo||d.docket||'?')} <small class="mu">${esc(it.file)}</small></span>${!it.target?'<span class="badge err">No matching invoice</span>':bad?`<span class="badge warn">${bad} difference${bad>1?'s':''}</span>`:'<span class="badge ok">✓ Matches</span>'}</h3>
       <div class="row"><label class="fl" style="flex:1"><span>Apply to invoice</span><select data-upt="${i}">${'<option value="">— choose —</option>'+choices.map(x=>`<option value="${esc(x.id)}"${x.id===it.target?' selected':''}>${esc(x.invNo||'(new)')} · ${esc(L(x.bill,0))} · ${esc(fShort(x.date))}</option>`).join('')}</select></label>
       <label style="display:flex;gap:8px;align-items:center;font-size:14px;margin-top:18px"><input type="checkbox" data-upk="${i}"${it.target&&!bad?' checked':''} style="width:20px;height:20px"> Apply</label></div>
       ${R.length?`<table class="cmp"><tr><th>Field</th><th>On the portal PDF</th><th>On your invoice</th><th></th></tr>${R.map(r=>`<tr><td>${esc(r.l)}</td><td>${esc(r.a)}</td><td>${esc(r.b)}</td><td class="${r.ok===false?'bad':r.ok?'good':''}">${r.ok===false?'differs':r.ok?'✓':''}</td></tr>`).join('')}</table>`:''}
+      ${d.type==='docket'&&d.grand?`<label style="display:flex;gap:8px;align-items:center;font-size:14px;margin-top:10px"><input type="checkbox" data-upf="${i}"${it.freight?' checked':''} style="width:20px;height:20px"> Add the freight ${inr(d.grand)} to Purchases (bill from ${esc(d.transporter||'the transporter')})</label>`:''}
       ${d.qr?`<p class="hint">QR code read from the PDF: <img src="${esc(d.qr)}" alt="" style="width:64px;height:64px;vertical-align:middle;border:1px solid var(--line);background:#fff"></p>`:''}</div>`}).join('');
-  const n=upItems.filter(x=>x.target&&!x.err).length;$('upApply').disabled=!n;$('upFoot').textContent=n?'Differences are shown so you can check them; applying saves the portal details on the invoice.':'';
+  const n=upItems.filter(x=>x.target).length;$('upApply').disabled=!n;$('upFoot').textContent=n?'Applying saves the details on the invoice and keeps the PDF with it. '+storeNote():'';
 }
-$('upBody').addEventListener('change',e=>{const t=e.target;if(t.dataset.upt!=null){upItems[+t.dataset.upt].target=t.value;renderUp()}});
+$('upBody').addEventListener('change',e=>{const t=e.target;if(t.dataset.upt!=null){upItems[+t.dataset.upt].target=t.value;renderUp()}if(t.dataset.upf!=null)upItems[+t.dataset.upf].freight=t.checked});
 const closeUp=()=>{$('upModal').hidden=true;document.body.style.overflow=''};
 $('upClose').onclick=closeUp;
 $('upApply').onclick=async()=>{
   const b=$('upApply');b.disabled=true;let n=0;
-  try{for(const [i,it] of upItems.entries()){const tick=document.querySelector(`[data-upk="${i}"]`);if(!tick||!tick.checked||!it.target||!it.d)continue;
-      const live=invById(it.target),inv=live===cur||live===rcur?live:clone(live);if(!inv)continue;const d=it.d;
-      if(d.type==='einv'){inv.einv={irn:d.irn,ackNo:d.ackNo,ackDt:d.ackDt,qr:d.qr||((inv.einv||{}).qr)||'',docNo:d.docNo,docDt:d.docDt,total:d.total,sellerGst:d.sellerGst,buyerGst:d.buyerGst,recName:d.recName,other:d.other,file:it.file}}
-      else{inv.ewb={no:d.no,genDt:d.genDt,validUpto:d.validUpto,distance:d.distance,vehicle:d.vehicle,docNo:d.docNo,docDt:d.docDt,total:d.total,qty:d.qty,hsn:d.hsn,fromPin:d.fromPin,toPin:d.toPin,fromGst:d.fromGst,toGst:d.toGst,file:it.file};
-        inv.eway=fmtEwb(d.no);if(d.vehicle&&!inv.vehicle)inv.vehicle=d.vehicle}
+  try{for(const [i,it] of upItems.entries()){const tick=document.querySelector(`[data-upk="${i}"]`);if(!tick||!tick.checked||!it.target)continue;
+      const live=invById(it.target),inv=live===cur||live===rcur?live:clone(live);if(!inv)continue;const d=it.d||{type:'none'};
+      if(it.fileObj&&!(inv.files||[]).some(f=>f.name===it.file&&f.size===it.fileObj.size)){try{const rec=await storeFile(it.fileObj,inv,d.type==='einv'?'einv':d.type==='ewb'?'ewb':d.type==='docket'?'docket':it.kind||undefined);(inv.files=inv.files||[]).push(rec)}catch(er){toast((er&&er.message)||'Could not keep the PDF')}}
+      if(d.type==='docket'){if(d.docket)inv.docket=d.docket;if(d.transporter&&!inv.transporter)inv.transporter=d.transporter;
+        if(it.freight&&d.grand){const own=normG(D.settings.gst),tg=(d.gstins||[]).find(x=>x!==own&&x!==normG(inv.shipGst)&&x!==normG(inv.billGst))||'';const pre=d.pre||r2(d.grand/1.18),gstp=Math.round((d.grand-pre)/pre*100);
+          await Store.put('purchases',{id:uid('p-'),entity:'EAMA',supplier:d.transporter||'Transporter',supGst:tg||'URP',billNo:d.docket,billDate:d.date||inv.date,items:[{pid:'',desc:`Freight — docket ${d.docket} for ${inv.invNo}`,hsn:'9965',qty:1,unit:'',rate:pre,gst:gstp}],rcm:false,itc:true,roundOff:'',status:'Paid',paid:String(d.grand),paidOn:d.date||inv.date,notes:'From transport docket',created:new Date().toISOString(),updated:new Date().toISOString()})}}
+      else if(d.type==='einv'){inv.einv={irn:d.irn,ackNo:d.ackNo,ackDt:d.ackDt,qr:d.qr||((inv.einv||{}).qr)||'',docNo:d.docNo,docDt:d.docDt,total:d.total,sellerGst:d.sellerGst,buyerGst:d.buyerGst,recName:d.recName,other:d.other,file:it.file};if(d.ewbNo&&!String(inv.eway||'').trim())inv.eway=fmtEwb(d.ewbNo)}
+      else if(d.type==='ewb'){inv.ewb={no:d.no,transporter:d.transporter,partA:!!d.partA,genDt:d.genDt,validUpto:d.validUpto,distance:d.distance,vehicle:d.vehicle,docNo:d.docNo,docDt:d.docDt,total:d.total,qty:d.qty,hsn:d.hsn,fromPin:d.fromPin,toPin:d.toPin,fromGst:d.fromGst,toGst:d.toGst,file:it.file};
+        inv.eway=fmtEwb(d.no);if(d.vehicle&&!inv.vehicle)inv.vehicle=d.vehicle;if(d.transporter&&!inv.transporter)inv.transporter=d.transporter}
       if(inv===cur){fillEditor();touch()}else if(inv===rcur){fillRent();rTouch()}else{inv.updated=new Date().toISOString();await Store.put('invoices',inv)}
       n++}
     closeUp();toast(n?`Applied to ${n} invoice${n>1?'s':''}`+((view==='edit'&&dirty)||(view==='redit'&&rdirty)?' — click Save invoice to keep it':''):'Nothing applied');
@@ -1933,6 +2051,7 @@ function calcP(p){const rows=(p.items||[]).map(it=>{const q=num(it.qty||0),r=num
 function pPaid(p){const t=calcP(p).total;return p.status==='Paid'?t:Math.min(t,num(p.paid))}
 async function syncPurchase(inv){
   if(inv.kind!=='rent')return;const eama=normG(D.settings.gst);if(!eama||normG(inv.billGst)!==eama)return;
+  if(inv.status==='Cancelled'){const ex=(D.purchases||[]).find(x=>x.srcInv===inv.id);if(ex)await Store.del('purchases',ex.id);return}
   const ex=(D.purchases||[]).find(x=>x.srcInv===inv.id),p=fromRent(inv,ex);
   if(ex&&JSON.stringify(stripP(ex))===JSON.stringify(stripP(p)))return;
   await Store.put('purchases',p);
@@ -1944,7 +2063,7 @@ function fromRent(inv,ex){const iss=issuerOf(inv),k=calcRent(inv);
     items:(inv.items||[]).map(it=>({pid:'',desc:it.name+(inv.month?' — '+fillMonth('{month}',inv.month):''),hsn:it.sac,qty:it.qty===''?1:num(it.qty||1),unit:'',rate:num(it.rate),gst:issReg(iss)?num(it.gst):18})),
     rcm:!issReg(iss),itc:true,roundOff:issReg(iss)?String(k.ro):'',updated:new Date().toISOString()});
 }
-function pendingRent(){const eama=normG(D.settings.gst);return D.invoices.filter(x=>x.kind==='rent'&&eama&&normG(x.billGst)===eama&&!(D.purchases||[]).some(p=>p.srcInv===x.id))}
+function pendingRent(){const eama=normG(D.settings.gst);return D.invoices.filter(x=>x.kind==='rent'&&x.status!=='Cancelled'&&eama&&normG(x.billGst)===eama&&!(D.purchases||[]).some(p=>p.srcInv===x.id))}
 function pFiltered(){const q=$('pq').value.trim().toLowerCase(),y=$('pFy').value;
   return (D.purchases||[]).filter(p=>(!y||fy(p.billDate)===y)&&(!q||[p.supplier,p.billNo,p.supGst,...(p.items||[]).map(i=>i.desc)].join(' ').toLowerCase().includes(q))).sort((a,b)=>(b.billDate||'').localeCompare(a.billDate||''))}
 function renderPurch(){
@@ -1953,7 +2072,7 @@ function renderPurch(){
   const pend=pendingRent();$('pBanner').hidden=!pend.length;$('pBannerTxt').textContent=pend.length?`${pend.length} rent invoice${pend.length>1?'s':''} billed to EAMA (${pend.map(x=>x.invNo).join(', ')}) ${pend.length>1?'are':'is'} not in purchases yet.`:'';
   const list=pFiltered();let tx=0,gst=0,rcm=0,tot=0,due=0;for(const p of list){const k=calcP(p);tx+=k.taxable;gst+=k.itc;rcm+=k.rcmTax;tot+=k.total;due+=Math.max(0,k.total-pPaid(p))}
   $('pStats').innerHTML=[['Bills',list.length],['Before GST',inr(tx)],['Input GST (ITC)',inr(gst)],['RCM payable',inr(rcm),rcm?'out':''],['To pay',inr(due),'out']].map(s=>`<div class="stat ${s[2]||''}"><span>${s[0]}</span><b>${s[1]}</b></div>`).join('');
-  $('pStats').style.gridTemplateColumns='repeat(auto-fit,minmax(170px,1fr))';
+  $('pStats').style.gridTemplateColumns='repeat(auto-fit,minmax(170px,1fr))';fitNums();
   $('pTbl').innerHTML=!list.length?`<tbody><tr><td class="empty">${(D.purchases||[]).length?'Nothing matches.':'No purchase bills yet. Add one, or add the rent bills billed to EAMA from the banner above.'}</td></tr></tbody>`:
     '<thead><tr><th>Bill date</th><th>Supplier</th><th>Bill no.</th><th>Booked in</th><th class="n">Before GST</th><th class="n">GST</th><th>Type</th><th class="n">Total</th><th>Status</th></tr></thead><tbody>'+
     list.map(p=>{const k=calcP(p);return `<tr data-pid="${esc(p.id)}" tabindex="0"><td data-l="Bill date">${esc(fShort(p.billDate))}</td><td data-l="Supplier"><b>${esc(p.supplier)}</b><br><small class="mu">${esc(p.supGst)}</small></td><td data-l="Bill no.">${esc(p.billNo)}</td><td data-l="Booked in">${esc(p.entity)}</td><td class="n" data-l="Before GST">${inr(k.taxable)}</td><td class="n" data-l="GST">${inr(k.gst)}</td><td data-l="Type">${p.rcm?'<span class="badge warn">RCM</span>':p.itc?'<span class="badge ok">ITC</span>':'—'}${p.srcInv?' <small class="mu">auto</small>':''}</td><td class="n" data-l="Total">${inr(k.total)}</td><td data-l="Status"><span class="pill ${p.status==='Part paid'?'Part':esc(p.status||'Unpaid')}">${esc(p.status||'Unpaid')}</span></td></tr>`}).join('')+'</tbody>';
@@ -1994,6 +2113,124 @@ $('pCsv').onclick=()=>{const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;const 
 
 $('mkMonth').addEventListener('change',renderLeaseExtra);$('mkGo').onclick=makeMonth;
 
+/* ================= standard EAMA tax invoice (rate before GST) ================= */
+const amt=n=>r2(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const qrSrc=q=>q&&(/^data:image\/(png|jpeg);base64,/.test(q)||/^\/_blob\/[0-9a-f]{32}$/.test(q))?q:'';
+function sellerBlock(S){
+  const P=S.sup||D.settings,ho=(P.ho||[]).filter(x=>String(x||'').trim()),br=(P.br||[]).filter(x=>String(x||'').trim());
+  return S.office==='branch'?`<b>${esc(P.firm)}</b>${br.map(esc).join('<br>')}<br>GSTIN - ${esc(P.gst)}`:
+    `<b>${esc(P.firm)}</b><span class="si-k">Head Office</span>${ho.map(esc).join('<br>')}<br>GSTIN - ${esc(P.gst)}${br.length?`<span class="si-k">Branch Office</span>${esc(br.join(', '))}`:''}`;
+}
+const partyBlock=(lines,gst,label)=>{const l=(lines||[]).filter(x=>String(x||'').trim());return `<p class="si-l">${label}</p><b>${esc(l[0]||'')}</b>${l.slice(1).map(x=>'<br>'+esc(x)).join('')}${gst?`<br>GST - ${esc(normG(gst)||gst)}`:''}`};
+function stdInvoice(S){
+  const k=calcRent(S),P=S.sup||D.settings,e=S.einv||{},qr=qrSrc(e.qr);
+  const unit=(S.items||[]).map(x=>x.unit).find(Boolean)||'Qty';
+  const rows=k.rows.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.it.name)}</td><td>${esc(x.it.hsn)}</td><td>${esc(x.it.desc)}</td><td>${esc(x.it.pack)}</td><td class="n">${esc(qty(x.q))}</td><td class="n">${amt(x.r)}</td><td class="n">${amt(x.amt)}</td><td class="n">${esc(x.g)}</td><td class="n">${amt(k.inter?x.full:2*x.half)}</td><td class="n">${amt(x.amt+(k.inter?x.full:2*x.half))}</td></tr>`).join('');
+  const tax=k.inter?`<tr><td>IGST</td><td>₹ ${amt(k.ig)}</td></tr>`:`<tr><td>CGST</td><td>₹ ${amt(k.cg)}</td></tr><tr><td>SGST</td><td>₹ ${amt(k.cg)}</td></tr>`;
+  return `<div class="page si">
+  <div class="si-top"><h1>Tax Invoice</h1><div class="si-tr">${qr?`<img class="si-qr" src="${esc(qr)}" alt="e-invoice QR">`:''}<img class="si-logo" src="${esc(D.settings.logo||LOGO)}" alt=""></div></div>
+  <div class="si-head"><div class="si-c1">${partyBlock(S.bill,S.billGst,'Bill to')}<hr>${partyBlock(S.ship,S.shipGst,'Ship to')}</div>
+    <div class="si-c2"><p class="si-l">Invoice date</p>${esc(dmy(S.date))}<p class="si-l">Invoice number</p>${esc(S.invNo)}${e.irn?`<p class="si-l">E-invoice Number</p><small>${esc(e.irn.slice(0,32))}<br>${esc(e.irn.slice(32))}${e.ackNo?`<br>Ack ${esc(e.ackNo)}${e.ackDt?' · '+esc(String(e.ackDt).slice(0,10)):''}`:''}</small>`:''}${S.dcNo?`<p class="si-l">Delivery Challan No</p>${esc(S.dcNo)}`:''}</div>
+    <div class="si-c3">${sellerBlock(S)}</div></div>
+  <table class="si-it"><colgroup><col style="width:3.5%"><col style="width:12%"><col style="width:9.5%"><col style="width:11%"><col style="width:11%"><col style="width:7.5%"><col style="width:7.5%"><col style="width:10.5%"><col style="width:6%"><col style="width:9.5%"><col style="width:12%"></colgroup>
+    <tr><th>#</th><th>Item</th><th>HSN</th><th>Description</th><th>Packing size</th><th class="n">${esc(unit)}</th><th class="n">Unit price</th><th class="n">Amount</th><th class="n">${k.inter?'IGST':'GST'} %</th><th class="n">Tax Amount</th><th class="n">Total</th></tr>${rows}</table>
+  <div class="si-tot"><p class="si-words">Rupees ${esc(words(k.total))} Only</p><table class="si-sum"><tr><td>Sub-total</td><td>₹ ${amt(k.taxable)}</td></tr>${tax}${k.ro?`<tr><td>Round off</td><td>${k.ro>0?'+':'−'} ${amt(Math.abs(k.ro))}</td></tr>`:''}<tr class="t"><td>Total</td><td>₹ ${amt(k.total)}</td></tr></table></div>
+  <div class="si-foot"><div><p class="si-l">Eway Bill Details</p>${esc(String(S.eway||'').replace(/\s+/g,'')||'—')}<p class="si-l">Vehicle No</p>${esc(S.vehicle||'To be entered by Transporter')}${S.transporter?`<p class="si-l">Transporter</p>${esc(S.transporter)}${S.docket?' · Docket '+esc(S.docket):''}`:''}${(S.note??D.settings.note)?`<p class="si-l">Note</p>${esc(S.note??D.settings.note)}`:''}</div>
+    <div class="r">${P.bkAc||D.settings.bkAc?`<p class="si-l">Our Bank Details</p>Name : ${esc(D.settings.bkName||P.firm)}<br>Bank : ${esc(D.settings.bkBank||'')}<br>AC No : ${esc(D.settings.bkAc||'')}<br>IFSC : ${esc(D.settings.bkIfsc||'')}`:''}</div></div>
+  <div class="si-sign"><b>For ${esc(P.firm)}</b><div class="sp"></div><b>Authorized Signatory</b></div>
+</div>`;
+}
+function stdChallan(S){
+  const k=calcRent(S),unit=(S.items||[]).map(x=>x.unit).find(Boolean)||'Qty';
+  const rows=k.rows.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.it.name)}</td><td>${esc(x.it.hsn)}</td><td>${esc(x.it.desc)}</td><td>${esc(x.it.pack)}</td><td class="n">${esc(qty(x.q))}</td></tr>`).join('');
+  return `<div class="page si">
+  <div class="si-top"><h1>Delivery Challan</h1><div class="si-tr"><img class="si-logo" src="${esc(D.settings.logo||LOGO)}" alt=""></div></div>
+  <div class="si-head"><div class="si-c1">${partyBlock(S.ship,S.shipGst,'Ship to')}<hr>${partyBlock(S.bill,S.billGst,'Billed to')}</div>
+    <div class="si-c2"><p class="si-l">Delivery date</p>${esc(dmy(S.date))}<p class="si-l">Challan Number</p>${esc(S.dcNo)}<p class="si-l">Invoice number</p>${esc(S.invNo)} — ${esc(dmy(S.date))}${S.contact?`<p class="si-l">Contact Person at Delivery Site</p>${esc(S.contact)}`:''}</div>
+    <div class="si-c3">${sellerBlock(S)}</div></div>
+  <table class="si-it"><colgroup><col style="width:4%"><col style="width:27%"><col style="width:14%"><col style="width:20%"><col style="width:23%"><col style="width:12%"></colgroup>
+    <tr><th>#</th><th>Item</th><th>HSN</th><th>Description</th><th>Packing size</th><th class="n">${esc(unit)}</th></tr>${rows}</table>
+  <div class="si-foot dc"><div>${S.transporter?`<p class="si-l">Transporter</p>${esc(S.transporter)}`:''}${S.docket?`<p class="si-l">Docket / LR No</p>${esc(S.docket)}`:''}<p class="si-l">Eway Bill Details</p>${esc(String(S.eway||'').replace(/\s+/g,'')||'—')}<p class="si-l">Vehicle No</p>${esc(S.vehicle||'To be entered by Transporter')}</div>
+    <div class="si-rcv"><b>RECEIVED THE ABOVE MATERIALS IN GOOD CONDITION</b><span>SIGNATURE AND SEAL OF THE RECEIVER</span></div></div>
+  <div class="si-sign l"><b>For ${esc((S.sup||D.settings).firm)}</b><div class="sp"></div><b>Authorized Signatory</b></div>
+</div>`;
+}
+
+/* ================= documents saved with invoices ================= */
+let assetsNS=null;if(inClaude)window.claude.use('assets').then(a=>{assetsNS=a}).catch(()=>{});
+const IDB={p:null,open(){return this.p||(this.p=new Promise((res,rej)=>{try{const r=indexedDB.open('eama-invoice-files',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))},
+  async tx(mode,fn){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction('f',mode),st=t.objectStore('f'),q=fn(st);t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)})},
+  put(k,b){return this.tx('readwrite',s=>s.put(b,k))},get(k){return this.tx('readonly',s=>s.get(k))},del(k){return this.tx('readwrite',s=>s.delete(k))}};
+const mimeOf=n=>/\.pdf$/i.test(n)?'application/pdf':/\.png$/i.test(n)?'image/png':/\.jpe?g$/i.test(n)?'image/jpeg':/\.webp$/i.test(n)?'image/webp':'application/pdf';
+const KIND={einv:'E-invoice',ewb:'E-way bill',docket:'Transport docket',inv:'Invoice copy',dc:'Challan copy',other:'Document'};
+const guessKind=n=>/e-?inv/i.test(n)?'einv':/e-?way|ewb/i.test(n)?'ewb':/docket|lr\b|bilty|consign/i.test(n)?'docket':/^DN|challan/i.test(n)?'dc':/^(EA|AKJ|AKH|ANK|SDJ)\d|invoice/i.test(n)?'inv':'other';
+const safeName=s=>String(s||'file').replace(/[^\w.\- ]+/g,'-').replace(/\s+/g,' ').trim().slice(0,80)||'file';
+const kb=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+async function storeFile(file,inv,kind){
+  const name=file.name||'document.pdf',type=(file.type&&/^(application\/pdf|image\/(png|jpeg|webp|gif))$/.test(file.type))?file.type:mimeOf(name);
+  if(file.size>20*1048576)throw new Error('That file is over 20 MB.');
+  const rec={fid:uid('f-'),name,kind:kind||guessKind(name),size:file.size,at:new Date().toISOString()};
+  if(Store.mode==='cloud'){if(!assetsNS)throw new Error('Only the page’s owner or editors can save files here.');const r=await assetsNS.upload(file,{type});rec.store='asset';rec.ref=r.id;rec.size=r.sizeBytes}
+  else if(GH.on()){const path=`files/${safeName(inv.invNo||inv.id)}/${Date.now().toString(36)}-${safeName(name)}`;await GH.putFile(path,file);rec.store='gh';rec.ref=path}
+  else{await IDB.put(rec.fid,file);rec.store='idb';rec.ref=rec.fid}
+  return rec;
+}
+async function fileBlob(f){
+  if(f.store==='asset'){const r=await fetch('/_blob/'+f.ref);if(!r.ok)throw new Error('gone');return r.blob()}
+  if(f.store==='gh'){if(!GH.on())throw new Error('Connect GitHub sync in Settings to open files kept in your repository.');return GH.getFile(f.ref)}
+  const b=await IDB.get(f.ref);if(!b)throw new Error('This file was saved in another browser.');return b;
+}
+async function openFile(f){
+  try{const b=await fileBlob(f);
+    if(inClaude){await saveFile(f.name,b);return}
+    const u=URL.createObjectURL(b.type?b:new Blob([b],{type:mimeOf(f.name)})),a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},120000);
+  }catch(e){toast(e&&e.message&&e.message.length>8?e.message:'Couldn’t open that file.')}
+}
+async function dropFile(f){try{if(f.store==='asset'&&assetsNS)await assetsNS.delete(f.ref);else if(f.store==='idb')await IDB.del(f.ref);else if(f.store==='gh')await GH.delFile(f.ref)}catch(e){}}
+function filesHtml(list,edit){
+  if(!list||!list.length)return '<p class="hint" style="margin:0 0 10px">No documents yet. Attach the e-invoice, e-way bill, transport docket or signed copies.</p>';
+  return '<div class="files">'+list.map((f,i)=>`<div class="file-row"><span class="fk">${esc(KIND[f.kind]||'Document')}</span><span class="fn" title="${esc(f.name)}">${esc(f.name)}</span><span class="mu fs">${kb(f.size||0)}</span><button class="btn sm" type="button" data-fopen="${i}">${inClaude?'Download':'Open'}</button>${edit?`<button class="btn sm warn" type="button" data-fdel="${i}">Remove</button>`:''}</div>`).join('')+'</div>';
+}
+const storeNote=()=>Store.mode==='cloud'?'Files are kept with this page.':GH.on()?'Files are kept in your GitHub data repository.':'Files are kept in this browser only — connect GitHub sync in Settings to keep them safe and on every device.';
+function renderFilesE(){$('eFiles').innerHTML=filesHtml(cur.files,true)+`<p class="hint">${esc(storeNote())}</p>`}
+function renderFilesR(){$('rFiles').innerHTML=filesHtml(rcur.files,true)+`<p class="hint">${esc(storeNote())}</p>`}
+async function attachTo(inv,files,after){
+  inv.files=inv.files||[];let n=0;
+  for(const f of files){try{toast(`Saving ${f.name}…`);const rec=await storeFile(f,inv);inv.files.push(rec);n++}catch(e){toast(e.message||'Could not save the file');}}
+  if(n)after();return n;
+}
+$('eFileIn').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(await attachTo(cur,fs,()=>{renderFilesE();touch()}))toast('Attached — click Save invoice to keep it')};
+$('rFileIn').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(await attachTo(rcur,fs,()=>{renderFilesR();rTouch()}))toast('Attached — click Save invoice to keep it')};
+function fileClicks(box,get,onDel){box.addEventListener('click',e=>{const o=e.target.closest('[data-fopen]'),d=e.target.closest('[data-fdel]');const inv=get();if(!inv)return;
+  if(o)openFile(inv.files[+o.dataset.fopen]);
+  if(d){const i=+d.dataset.fdel,f=inv.files[i];twoStep(d,'fdel'+f.fid,'Confirm remove',()=>{inv.files.splice(i,1);dropFile(f);onDel()})}})}
+fileClicks($('eFiles'),()=>cur,()=>{renderFilesE();touch()});
+fileClicks($('rFiles'),()=>rcur,()=>{renderFilesR();rTouch()});
+fileClicks($('pvFiles'),()=>pv,()=>{});
+$('pvFileIn').onchange=async e=>{const fs=[...e.target.files];e.target.value='';const i=clone(pv);
+  if(await attachTo(i,fs,()=>{})){i.updated=new Date().toISOString();try{await Store.put('invoices',i);pv=i;if(cur&&cur.id===i.id&&!dirty)cur=clone(i);if(rcur&&rcur.id===i.id&&!rdirty)rcur=clone(i);renderPv();toast('Saved with the invoice')}catch(er){toast(failMsg(er))}}};
+
+/* ================= transport docket / LR ================= */
+function parseDocket(r){
+  const flat=r.flat.replace(/\n/g,' '),g=re=>{const m=re.exec(flat);return m?m[1].trim():''};
+  const out={type:'docket',docket:g(/Docket\s*No\.?\s*:?\s*([A-Z0-9\-\/]{5,})/i)||g(/\b(?:LR|L\.R\.|GR|G\.R\.|CN|Bilty|Consignment\s*Note)\s*(?:No\.?|Number)\s*:?\s*([A-Z0-9\-\/]{4,})/i)};
+  const tl=r.lines.map(l=>l.t).find(t=>/\b(Logistics|Transport(?:ers)?|Roadways|Carriers|Express|Cargo|Movers|Couriers?)\b.*\b(Ltd\.?|Limited|Pvt)\b/i.test(t)&&!/www\.|track|\.com/i.test(t));
+  out.transporter=tl?tl.replace(/\s+/g,' ').trim():'';{const m=/([A-Z][A-Za-z&. ]*?\b(?:Logistics|Transport|Roadways|Carriers|Cargo|Express|Movers)\b[A-Za-z. ]*?(?:Limited|Ltd\.?|Pvt\.? Ltd\.?|Private Limited)?)\s*$/.exec(out.transporter);if(m)out.transporter=m[1].trim();else out.transporter=out.transporter.replace(/^.*\*\s*\d*\s*/,'')}
+  out.gstins=[...new Set((flat.match(/\b\d{2}[A-Z]{5}\d{4}[A-Z][0-9A-Z]Z[0-9A-Z]\b/g)||[]))];
+  const bd=/Booking\s*Date\s*:?\s*(\d{1,2})[-\/ ]([A-Za-z]{3}|\d{1,2})[-\/ ](\d{4})/i.exec(flat);
+  if(bd){const mi=isNaN(+bd[2])?MS.findIndex(x=>x.toLowerCase()===bd[2].toLowerCase()):+bd[2]-1;if(mi>=0)out.date=`${bd[3]}-${String(mi+1).padStart(2,'0')}-${String(+bd[1]).padStart(2,'0')}`}
+  const n=re=>{const v=g(re);return v?parseFloat(v.replace(/,/g,'')):null};
+  out.cargo=n(/Cargo\s*Value\s*:?\s*([\d,]+(?:\.\d+)?)/i);out.grand=n(/Grand\s*Total\s*:?\s*([\d,]+(?:\.\d+)?)/i);
+  out.pre=n(/(?:^|\s)Total\s+([\d,]+(?:\.\d+)?)(?=\s|$)/);out.pkgs=n(/No\.?\s*of\s*Pkgs\s*:?\s*(\d+)/i);out.wt=n(/ACT\s*Wt\.?\s*\(Kgs\)\s*:?\s*([\d.]+)/i);out.ref=g(/Ref\s*No\s*:?\s*(\S+)/i);
+  if(out.grand&&!out.pre){const t=n(/CGST\s*\(\s*9%\s*\)\s*&\s*SGST\s*\(\s*9%\s*\)\s*([\d,]+)/i);if(t)out.pre=out.grand-t}
+  return out;
+}
+function matchDocket(d){
+  const own=normG(D.settings.gst);const other=(d.gstins||[]).filter(x=>x!==own);
+  const c=D.invoices.filter(i=>i.kind!=='rent'&&i.status!=='Cancelled');
+  return c.find(i=>d.cargo&&Math.abs(calc(i).total-d.cargo)<=1&&(!d.date||Math.abs(daysBetween(i.date,d.date))<=7))||c.find(i=>other.includes(normG(i.shipGst))||other.includes(normG(i.billGst)))||null;
+}
+
 /* ---------- GitHub sync (copy hosted on GitHub only; token stays in this browser) ---------- */
 const GKEY='eama-invoice-manager-github';
 const b64enc=t=>{const b=new TextEncoder().encode(t);let o='';for(let i=0;i<b.length;i+=0x8000)o+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(o)};
@@ -2027,6 +2264,10 @@ const GH={cfg:null,sha:null,timer:null,last:'',busy:false,
     this.sha=(await r.json()).content.sha;this.store();
     this.last=new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});chrome();ghStatus('Saved to GitHub at '+this.last);
   },
+  async putFile(path,blob){const buf=new Uint8Array(await blob.arrayBuffer());let o='';for(let i=0;i<buf.length;i+=0x8000)o+=String.fromCharCode.apply(null,buf.subarray(i,i+0x8000));
+    const r=await fetch(this.base()+'/contents/'+path.split('/').map(encodeURIComponent).join('/'),{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},this.hdr()),body:JSON.stringify({message:'Add '+path,content:btoa(o),branch:this.cfg.branch||'main'})});if(!r.ok)throw this.err(r)},
+  async getFile(path){const r=await fetch(this.base()+'/contents/'+path.split('/').map(encodeURIComponent).join('/')+'?ref='+encodeURIComponent(this.cfg.branch||'main'),{headers:Object.assign({},this.hdr(),{Accept:'application/vnd.github.raw'}),cache:'no-store'});if(!r.ok)throw this.err(r);return r.blob()},
+  async delFile(path){const u=this.base()+'/contents/'+path.split('/').map(encodeURIComponent).join('/');const g=await fetch(u+'?ref='+encodeURIComponent(this.cfg.branch||'main'),{headers:this.hdr(),cache:'no-store'});if(!g.ok)return;const sha=(await g.json()).sha;await fetch(u,{method:'DELETE',headers:Object.assign({'Content-Type':'application/json'},this.hdr()),body:JSON.stringify({message:'Remove '+path,sha,branch:this.cfg.branch||'main'})})},
   schedule(){if(!this.on()||!this.cfg.auto)return;clearTimeout(this.timer);this.timer=setTimeout(()=>this.autoPush(),1500)},
   async autoPush(){
     if(this.busy){this.schedule();return}this.busy=true;
