@@ -740,6 +740,8 @@ body.has-bar{padding-bottom:84px}
 .pkrow label{display:flex;gap:9px;align-items:center;flex:1 1 280px;font-size:14.5px;cursor:pointer}.pkrow label input{width:19px;height:19px;accent-color:var(--g)}
 .pkc{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center}.fvbody{flex:1;overflow:auto;background:#5d6661;padding:16px;display:flex;flex-direction:column;align-items:center;gap:14px}.fvbody canvas{background:#fff;box-shadow:0 6px 24px #0005;max-width:100%;height:auto!important}
 #nav button .nb{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:700;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#ffffff1f;color:inherit;display:inline-flex;align-items:center;justify-content:center}
+.chips{display:inline-flex;flex-wrap:nowrap;gap:4px}.chip{all:unset;cursor:pointer;font-size:11.5px;font-weight:600;line-height:1;padding:4px 7px;border-radius:6px;background:var(--g2);color:var(--g);border:1px solid transparent;white-space:nowrap}.chip:hover,.chip:focus-visible{border-color:var(--g)}
+.chip.k-ewb{background:light-dark(#e6eefb,#1e2a3d);color:light-dark(#1d4e9e,#9cc0ff)}.chip.k-einv{background:light-dark(#efe8fb,#2b2340);color:light-dark(#5b35a6,#c7b2ff)}.chip.k-order{background:light-dark(#fff1d6,#3a2f17);color:light-dark(#7a5200,#ffd37a)}.chip.k-docket{background:light-dark(#e3f4f4,#163232);color:light-dark(#0f5e5e,#8fe0df)}
 .pkc b{min-width:18px;text-align:center;color:var(--ink);font-size:15px}.pkrow.off{opacity:.55}.kseg label{padding:0 12px}
 .orow{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;width:100%;padding:9px 6px;border-bottom:1px solid var(--line);cursor:pointer}.orow:hover{background:var(--g2)}.orow small{display:block;color:var(--mute);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.orow .n{text-align:right}
 .btn.file.busy,.btn.busy{opacity:.6;pointer-events:none}.pkm{display:flex;gap:4px}
@@ -902,7 +904,7 @@ body.has-bar{padding-bottom:84px}
     <p class="hint">Numbers come from each landlord’s “Next invoice number”. Already-made months show “made”. E-invoices still need generating on the portal for AKJ’s bills to registered tenants — then upload the portal PDFs on the Invoices tab.</p></div>
   <div class="crud">
     <div class="card">
-      <div class="filters"><input class="sel" id="cq" type="search" placeholder="Search…"><button class="btn pri" id="cNew">+ Add</button></div>
+      <div class="filters"><div class="seg kseg" id="kindC" role="radiogroup" aria-label="Show"></div><input class="sel" id="cq" type="search" placeholder="Search…"><button class="btn pri" id="cNew">+ Add</button></div>
       <div class="scroll"><table class="tbl stack" id="cTbl"></table></div>
     </div>
     <div class="card" id="cFormCard" hidden>
@@ -1407,7 +1409,7 @@ function renderList(){
   const allSel=list.length&&list.every(i=>selIds.has(i.id));
   const head='<thead><tr><th class="sel"><input type="checkbox" id="selAll" aria-label="Tick all shown"'+(allSel?' checked':'')+'></th>'+cols.map(c=>`<th class="${c.n?'n':''}" aria-sort="${sortK===c.k?(sortDir>0?'ascending':'descending'):'none'}"><button class="sh" data-sort="${c.k}" type="button">${c.l}<span>${sortK===c.k?(sortDir>0?' ▲':' ▼'):''}</span></button></th>`).join('')+'</tr></thead>';
   const body='<tbody>'+list.map(i=>`<tr data-id="${esc(i.id)}" tabindex="0"><td class="sel"><input type="checkbox" data-sel="${esc(i.id)}" aria-label="Tick ${esc(i.invNo)}"${selIds.has(i.id)?' checked':''}></td>`+cols.map(c=>{const v=c.v(i);
-      const inner=c.chk?`<span class="badge ${v==='✓'?'ok':/problem/.test(v)?'err':'warn'}">${esc(v)}</span>`:c.pill?`<span class="pill ${v==='Part paid'?'Part':esc(v)}">${esc(v)}</span>`:c.b?`<b>${esc(v)}</b>`:esc(v)+(c.sub&&c.sub(i)?`<br><small class="mu">${esc(c.sub(i))}</small>`:'');
+      const inner=c.html?c.html(i):c.chk?`<span class="badge ${v==='✓'?'ok':/problem/.test(v)?'err':'warn'}">${esc(v)}</span>`:c.pill?`<span class="pill ${v==='Part paid'?'Part':esc(v)}">${esc(v)}</span>`:c.b?`<b>${esc(v)}</b>`:esc(v)+(c.sub&&c.sub(i)?`<br><small class="mu">${esc(c.sub(i))}</small>`:'');
       return `<td class="${c.n?'n':''}" data-l="${esc(c.l)}">${inner}</td>`}).join('')+'</tr>').join('')+'</tbody>';
   const sums=cols.some(c=>c.sum)?'<tfoot><tr><td class="sel"></td>'+cols.map((c,j)=>`<td class="${c.n?'n':''}" data-l="${esc(c.l)}">${c.sum?c.fmt(list.reduce((a,i)=>a+c.sum(i),0)):j===0?`Total · ${list.length}`:''}</td>`).join('')+'</tr></tfoot>':'';
   $('invTbl').innerHTML=head+body+sums;
@@ -1675,8 +1677,8 @@ function crudShow(b){crudOpen=b;if(!b)crudSel=null;renderCrud();if(b&&innerWidth
 function renderCrud(){
   const S=SCH[crudCol],q=$('cq').value.trim().toLowerCase();
   $('cTitle').textContent=S.t;$('cSub').textContent=S.sub||'';$('cNew').textContent='+ Add '+S.one;
-  const list=D[crudCol].filter(x=>!q||Object.values(x).join(' ').toLowerCase().includes(q));
-  $('cTbl').innerHTML=!D[crudCol].length?`<tbody><tr><td class="empty">${S.empty}</td></tr></tbody>`:!list.length?'<tbody><tr><td class="empty">Nothing matches.</td></tr></tbody>':
+  $('kindC').hidden=!S.kind;const list=D[crudCol].filter(x=>(!q||Object.values(x).join(' ').toLowerCase().includes(q))&&crudKindOk(x));
+  $('cTbl').innerHTML=!D[crudCol].length?`<tbody><tr><td class="empty">${S.empty}</td></tr></tbody>`:!list.length?`<tbody><tr><td class="empty">${kindF&&S.kind&&!D[crudCol].some(x=>(S.kind(x)||{})[kindF])?(kindF==='rent'?'Nothing here is used for rent — switch to Trade or All.':'Nothing here is used for trade — switch to Rent or All.'):'Nothing matches.'}</td></tr></tbody>`:
     '<thead><tr>'+S.head.map((h,j)=>`<th class="${S.n.includes(j)?'n':''}">${h}</th>`).join('')+'</tr></thead><tbody>'+
     list.map(x=>`<tr data-id="${esc(x.id)}" class="${x.id===crudSel?'on':''}">`+S.row(x).map((v,j)=>{const o=v&&typeof v==='object';return `<td class="${S.n.includes(j)?'n':''} ${o&&v.neg?'neg':''}">${esc(String(o?v.v:v??'').replace(/,(\s*,)+/g,','))}</td>`}).join('')+'</tr>').join('')+'</tbody>';
   const x=D[crudCol].find(r=>r.id===crudSel)||{};
@@ -2272,8 +2274,8 @@ function renderPurch(){
   $('pStats').innerHTML=[['Bills',list.length],['Before GST',inr(tx)],['Input GST (ITC)',inr(gst)],['RCM payable',inr(rcm),rcm?'out':''],['To pay',inr(due),'out']].map(s=>`<div class="stat ${s[2]||''}"><span>${s[0]}</span><b>${s[1]}</b></div>`).join('');
   $('pStats').style.gridTemplateColumns='repeat(auto-fit,minmax(170px,1fr))';fitNums();
   $('pTbl').innerHTML=!list.length?`<tbody><tr><td class="empty">${(D.purchases||[]).length?'Nothing matches.':'No purchase bills yet. Add one, or add the rent bills billed to EAMA from the banner above.'}</td></tr></tbody>`:
-    '<thead><tr><th>Bill date</th><th>Supplier</th><th>Bill no.</th><th>Booked in</th><th class="n">Before GST</th><th class="n">GST</th><th>Type</th><th class="n">Total</th><th>Status</th></tr></thead><tbody>'+
-    list.map(p=>{const k=calcP(p);return `<tr data-pid="${esc(p.id)}" tabindex="0"><td data-l="Bill date">${esc(fShort(p.billDate))}</td><td data-l="Supplier"><b>${esc(p.supplier)}</b><br><small class="mu">${esc(p.supGst)}</small></td><td data-l="Bill no.">${esc(p.billNo)}${(p.files||[]).length?' 📎':''}${p.forInv?`<br><small class="mu">for ${esc((D.invoices.find(i=>i.id===p.forInv)||{}).invNo||'')}</small>`:''}</td><td data-l="Booked in">${esc(p.entity)}</td><td class="n" data-l="Before GST">${inr(k.taxable)}</td><td class="n" data-l="GST">${inr(k.gst)}</td><td data-l="Type">${p.rcm?'<span class="badge warn">RCM</span>':p.itc?'<span class="badge ok">ITC</span>':'—'}${p.srcInv?' <small class="mu">auto</small>':''}</td><td class="n" data-l="Total">${inr(k.total)}</td><td data-l="Status"><span class="pill ${p.status==='Part paid'?'Part':esc(p.status||'Unpaid')}">${esc(p.status||'Unpaid')}</span></td></tr>`}).join('')+'</tbody>';
+    '<thead><tr><th>Bill date</th><th>Supplier</th><th>Bill no.</th><th>Booked in</th><th class="n">Before GST</th><th class="n">GST</th><th>Type</th><th class="n">Total</th><th>Status</th><th>Documents</th></tr></thead><tbody>'+
+    list.map(p=>{const k=calcP(p);return `<tr data-pid="${esc(p.id)}" tabindex="0"><td data-l="Bill date">${esc(fShort(p.billDate))}</td><td data-l="Supplier"><b>${esc(p.supplier)}</b><br><small class="mu">${esc(p.supGst)}</small></td><td data-l="Bill no.">${esc(p.billNo)}${p.forInv?`<br><small class="mu">for ${esc((D.invoices.find(i=>i.id===p.forInv)||{}).invNo||'')}</small>`:''}</td><td data-l="Booked in">${esc(p.entity)}</td><td class="n" data-l="Before GST">${inr(k.taxable)}</td><td class="n" data-l="GST">${inr(k.gst)}</td><td data-l="Type">${p.rcm?'<span class="badge warn">RCM</span>':p.itc?'<span class="badge ok">ITC</span>':'—'}${p.srcInv?' <small class="mu">auto</small>':''}</td><td class="n" data-l="Total">${inr(k.total)}</td><td data-l="Status"><span class="pill ${p.status==='Part paid'?'Part':esc(p.status||'Unpaid')}">${esc(p.status||'Unpaid')}</span></td><td data-l="Documents">${chips((p.files||[]).map(f=>({f})))}</td></tr>`}).join('')+'</tbody>';
 }
 $('pq').addEventListener('input',renderPurch);$('pFy').addEventListener('change',renderPurch);
 let pcur=null;
@@ -2489,10 +2491,10 @@ function renderOrders(){
   $('oStats').innerHTML=[['Orders',os.length],['Still open',open,open?'out':''],['Order value',inr(v)],['Invoiced',inr(dv)],['Yet to supply',inr(Math.max(0,v-dv)),v-dv>0.5?'out':'']].map(s=>`<div class="stat ${s[2]||''}"><span>${s[0]}</span><b>${s[1]}</b></div>`).join('');fitNums();
   const un=unsavedOrders();$('oBanner').hidden=!un.length;$('oBannerTxt').textContent=un.length?`${un.length} order${un.length>1?'s are':' is'} mentioned on invoices but not saved here yet: ${un.map(x=>x.no).slice(0,3).join(', ')}${un.length>3?'…':''}`:'';
   $('oTbl').innerHTML=!os.length?`<tbody><tr><td class="empty">${(D.orders||[]).length?'Nothing matches.':'No orders yet. Upload an order PDF, or add one by hand.'}</td></tr></tbody>`:
-    '<thead><tr><th>Order date</th><th>Order no.</th><th class="n">Ordered</th><th class="n">Invoiced</th><th class="n">Balance</th><th class="n">Value</th><th>Supply by</th><th>Invoices</th><th>Status</th></tr></thead><tbody>'+
+    '<thead><tr><th>Order date</th><th>Order no.</th><th class="n">Ordered</th><th class="n">Invoiced</th><th class="n">Balance</th><th class="n">Value</th><th>Supply by</th><th>Invoices</th><th>Status</th><th>Documents</th></tr></thead><tbody>'+
     st.map(([o,s])=>{const u=unitOf((o.items||[]).map(i=>i.unit));return `<tr data-oid="${esc(o.id)}" tabindex="0"><td data-l="Order date">${esc(fShort(o.date))||'—'}</td><td data-l="Order no."><b>${esc(o.orderNo||'(no number)')}</b><br><small class="mu">${esc([(o.split||[]).map(x=>x.place).join(', '),L(o.from,0)].filter(Boolean).join(' · '))}</small></td>
       <td class="n" data-l="Ordered">${s.q?qty(s.q)+' '+esc(u):'—'}</td><td class="n" data-l="Invoiced">${qty(s.dq)}</td><td class="n" data-l="Balance">${s.q?`<b class="${s.bal>0?'out':''}">${qty(s.bal)}</b>`:'—'}</td><td class="n" data-l="Value">${s.v?inr(s.v):'—'}</td><td data-l="Supply by">${o.deliverBy?esc(fShort(o.deliverBy))+(s.done?'':(()=>{const d=daysTo(o.deliverBy);return `<br><small class="${d<0?'out':'mu'}">${d<0?-d+' days late':d+' days left'}</small>`})()):'—'}</td>
-      <td data-l="Invoices"><small>${s.inv.map(i=>esc(i.invNo)).join('<br>')||'—'}</small></td><td data-l="Status"><span class="pill ${s.done?'Paid':'Part'}">${s.done?'Supplied':'Open'}</span>${(o.files||[]).length?' 📎':''}</td></tr>`}).join('')+'</tbody>';
+      <td data-l="Invoices"><small>${s.inv.map(i=>esc(i.invNo)).join('<br>')||'—'}</small></td><td data-l="Status"><span class="pill ${s.done?'Paid':'Part'}">${s.done?'Supplied':'Open'}</span></td><td data-l="Documents">${chips((o.files||[]).map(f=>({f})))}</td></tr>`}).join('')+'</tbody>';
   const cs=(D.consols||[]).slice().sort((a,b)=>String(b.no).localeCompare(String(a.no)));
   $('kTbl').innerHTML=!cs.length?'<tbody><tr><td class="empty">None yet. Tick invoices in Invoices and choose “Consolidated invoice”, or use the button above.</td></tr></tbody>':
     '<thead><tr><th>No.</th><th>Date</th><th>To</th><th>Invoices included</th><th class="n">Quantity</th><th class="n">Amount</th></tr></thead><tbody>'+
@@ -2875,9 +2877,9 @@ function margin(inv){const ps=(D.purchases||[]).filter(p=>p.forInv===inv.id);if(
 let kindF='';try{kindF=localStorage.getItem('eama-kind')||''}catch(e){}
 const kindOk=i=>!kindF||(kindF==='rent'?i.kind==='rent':i.kind!=='rent');
 function kindSeg(name){return ['','trade','rent'].map(v=>`<label><input type="radio" name="${name}" value="${v}"${kindF===v?' checked':''}>${v===''?'All':v==='trade'?'Trade':'Rent'}</label>`).join('')}
-function setKind(v){kindF=v;try{localStorage.setItem('eama-kind',v)}catch(e){}document.querySelectorAll('input[name=kindL],input[name=kindD]').forEach(r=>r.checked=r.value===v);
+function setKind(v){kindF=v;try{localStorage.setItem('eama-kind',v)}catch(e){}document.querySelectorAll('input[name=kindL],input[name=kindD],input[name=kindC]').forEach(r=>r.checked=r.value===v);
   for(const id of ['fIss','dIss']){const s=$(id);if(s.value&&s.value!=='EAMA'&&v==='trade')s.value='';if(s.value==='EAMA'&&v==='rent')s.value=''}
-  if(view==='list')renderList();if(view==='dash')renderDash()}
+  if(view==='list')renderList();if(view==='dash')renderDash();if(SCH[view])renderCrud()}
 $('kindL').innerHTML=kindSeg('kindL');$('kindD').innerHTML=kindSeg('kindD');
 $('kindL').addEventListener('change',e=>{if(e.target.name==='kindL')setKind(e.target.value)});$('kindD').addEventListener('change',e=>{if(e.target.name==='kindD')setKind(e.target.value)});
 
@@ -2934,6 +2936,31 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape'||e.defaultPrevented)
 function navBadges(){const set=(v,n,t)=>{const b=document.querySelector(`#nav [data-v=${v}]`);if(!b)return;let s=b.querySelector('.nb');if(!n){if(s)s.remove();return}if(!s){s=document.createElement('i');s.className='nb';b.appendChild(s)}s.textContent=n;s.title=t};
   const unpaid=D.invoices.filter(i=>i.status!=='Paid'&&i.status!=='Cancelled').length,open=(D.orders||[]).filter(o=>!orderStat(o).done).length,topay=(D.purchases||[]).filter(p=>p.status!=='Paid').length;
   set('orders',open,open+' orders still to supply');set('purch',topay,topay+' bills to pay')}
+
+/* ================= document chips on tables ================= */
+const CHIP={einv:'E-invoice',ewb:'E-way bill',docket:'Docket',order:'Order',inv:'Bill',dc:'Challan',other:'Doc'};
+function allFiles(){const out=[];for(const c of ['invoices','orders','purchases'])for(const r of D[c]||[])for(const f of r.files||[])out.push(f);return out}
+function findFileById(fid){return allFiles().find(f=>f.fid===fid)}
+function chips(list){list=(list||[]).filter(x=>x&&x.f);if(!list.length)return '<span class="mu">—</span>';
+  return '<span class="chips">'+list.map(({f,lab})=>`<button type="button" class="chip k-${esc(f.kind||'other')}" data-vf="${esc(f.fid)}" title="${esc((lab||CHIP[f.kind]||'Document')+' — '+f.name)}">${esc(lab||CHIP[f.kind]||'Doc')}</button>`).join('')+'</span>'}
+function invDocs(i){const o=orderOfInv(i),out=(i.files||[]).map(f=>({f}));
+  if(o)for(const f of o.files||[])out.push({f,lab:'Order'});
+  for(const p of (D.purchases||[]).filter(p=>p.forInv===i.id))for(const f of p.files||[])out.push({f,lab:'Purchase'});return out}
+const docCount=i=>invDocs(i).length;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-vf]');if(!b)return;e.stopPropagation();e.preventDefault();const f=findFileById(b.dataset.vf);if(f)viewFile(f);else toast('File not found')},true);
+COLDEF.splice(COLDEF.findIndex(c=>c.k==='docs'),1);COLDEF.splice(COLDEF.findIndex(c=>c.k==='date')+1,0,{k:'docs',l:'Documents',v:i=>String(docCount(i)||''),html:i=>chips(invDocs(i)),s:docCount,on:1});
+try{if(!localStorage.getItem('eama-docs-col')){colsOn.add('docs');localStorage.setItem('eama-docs-col','1');saveCols()}}catch(e){}
+
+/* ================= trade / rent on record lists ================= */
+const usedTR=(trade,rent)=>({trade:trade||!(trade||rent),rent:rent||!(trade||rent)});
+SCH.customers.kind=c=>{const nm=String(c.l0||'').toLowerCase(),me=i=>i.customerId===c.id||(!i.customerId&&nm&&String(L(i.bill,0)).toLowerCase()===nm);
+  return usedTR(D.invoices.some(i=>i.kind!=='rent'&&me(i))||(D.orders||[]).some(o=>o.customerId===c.id),D.invoices.some(i=>i.kind==='rent'&&me(i))||(D.leases||[]).some(l=>l.customerId===c.id))};
+SCH.places.kind=p=>({trade:true,rent:false});
+SCH.suppliers.kind=s=>{const ps=purchOfSup(s);return usedTR(ps.some(p=>(p.entity||'EAMA')==='EAMA'),ps.some(p=>p.entity&&p.entity!=='EAMA'))};
+SCH.products.kind=p=>({trade:true,rent:false});
+const crudKindOk=x=>{const S=SCH[crudCol];if(!kindF||!S.kind)return true;return !!S.kind(x)[kindF==='rent'?'rent':'trade']};
+$('kindC').innerHTML=kindSeg('kindC');
+$('kindC').addEventListener('change',e=>{if(e.target.name==='kindC')setKind(e.target.value)});
 
 /* ---------- GitHub sync (copy hosted on GitHub only; token stays in this browser) ---------- */
 const GKEY='eama-invoice-manager-github';
