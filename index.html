@@ -322,9 +322,7 @@ button,input,select,textarea{font:inherit;color:inherit}
     <button data-v="edit" class="draft" hidden id="navDraft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg><span>Unsaved draft</span></button>
     <button data-v="leases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15l2.5 2.5L16 13"/></svg><span>Monthly rent</span></button>
     <button data-v="orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 6H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-2"/><path d="M9 12h6M9 16h4"/></svg><span>Orders &amp; consolidated</span></button>
-    <p class="grp">Tenders</p>
-    <button data-v="tenders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z"/><path d="M14 3v4h4"/><path d="M9 13l2 2 4-4"/></svg><span>Tenders</span></button>
-    <button data-v="deposits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3.2"/><path d="M12 9.3v-1M12 16.7v-1M6.5 20v1.5M17.5 20v1.5"/></svg><span>Deposits &amp; EMD</span></button>
+    <button data-v="tenders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z"/><path d="M14 3v4h4"/><path d="M9 13l2 2 4-4"/></svg><span>Tenders &amp; EMD</span></button>
     <p class="grp">Buying</p>
     <button data-v="purch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.2a1 1 0 0 0 1-.8L20 8H7"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span>Purchases</span></button>
     <button data-v="customers" id="navRec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a1 1 0 0 1 1-1h4l2 2h8a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8 12h8M8 15.5h5"/></svg><span>Records</span></button>
@@ -758,7 +756,18 @@ details.more>summary::before{content:'▸';color:var(--mute);transition:transfor
 .ptools .sel{width:auto;flex:0 1 230px;min-width:150px}
 .pinfo{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13.5px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}.pinfo dt{color:var(--mute)}.pinfo dd{margin:0}
 .stkhead{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:10px}details.stkg{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--panel)}details.stkg summary{cursor:pointer;display:flex;justify-content:space-between;gap:12px;padding:11px 14px;font-size:14.5px}details.stkg summary span{color:var(--mute);font-size:13.5px}details.stkg table{margin:0 10px 10px;width:calc(100% - 20px)}details.stkg td{vertical-align:top;font-size:13.5px}
-small.fl-err{color:var(--red)}.boqt{width:100%;border-collapse:collapse;font-size:12.5px}.boqt th{text-align:left;color:var(--mute);font-weight:600;padding:4px 6px;border-bottom:1px solid var(--line)}.boqt td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top}.boqt .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.boqt tr.off td{color:var(--mute)}.boqt tfoot td{font-weight:700;border-bottom:0}.boqsum{font-size:13px;padding:6px 8px;background:var(--g2);border-radius:8px}.dlog{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.dlog h3{margin:0 0 8px;font-size:14px}.dlog p{margin:0 0 6px;font-size:13.5px}.dlog .row input{flex:1 1 200px;min-height:38px;padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:var(--field)}.dsum{margin:0 0 6px;font-size:14px}.dsum .out{color:var(--red);font-weight:600}.stat small{display:block;font-size:12.5px}small.fl-warn{color:light-dark(#8a5a00,#f0b64a)}small.fl-info{color:var(--mute)}
+small.fl-err{color:var(--red)}
+.fbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px}.fchips{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.fchip{all:unset;cursor:pointer;font-size:13.5px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:var(--field);white-space:nowrap}.fchip i{font-style:normal;color:var(--mute);margin-left:3px}.fchip.on{background:var(--g);border-color:var(--g);color:#fff}.fchip.on i{color:#cfe8d9}.fchip:focus-visible{outline:2px solid #2f9e62}
+.callout{margin:-2px 0 12px;padding:9px 12px;border-radius:10px;background:light-dark(#fff4e5,#3a2a12);font-size:14px}.linkb{all:unset;cursor:pointer;color:var(--g);font-weight:600;text-decoration:underline;text-underline-offset:2px}.linkb:focus-visible{outline:2px solid #2f9e62}
+.dtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}.dtile{all:unset;cursor:pointer;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--panel);display:flex;flex-direction:column;gap:1px}
+.dtile span{font-size:12.5px;color:var(--mute)}.dtile b{font-size:18px;font-variant-numeric:tabular-nums}.dtile small{font-size:12.5px;color:var(--mute)}.dtile.warn b{color:var(--red)}.dtile.on{border-color:var(--g);box-shadow:inset 0 0 0 1px var(--g);background:var(--g2)}.dtile:focus-visible{outline:2px solid #2f9e62}
+.glab{display:flex;gap:6px;align-items:center;font-size:13.5px;color:var(--mute)}.glab .sel{width:auto;min-height:36px;font-size:14px}
+#rpBody{grid-template-columns:300px minmax(0,1fr)}#rpBody dd{text-align:left}.rpcol{display:grid;gap:12px;align-content:start}.rpsec{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.rpsec h3{margin:0 0 8px;font-size:14px}.rpsec p{margin:0 0 6px;font-size:14px}
+.rpcol>.chk{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 12px}.rpnote{border-color:var(--g);background:var(--g2)}.emdbox b{font-size:20px}
+.tl{list-style:none;margin:10px 0 0;padding:0;font-size:13.5px}.tl li{padding:5px 0;border-top:1px dashed var(--line)}.tl b{font-weight:600;margin-right:6px}
+#rpTools .seg label{min-height:36px;font-size:13.5px}.fmore{margin-top:4px}.fmore summary{cursor:pointer;color:var(--mute);font-size:13.5px;padding:6px 0}.fmore .fg{margin-top:6px}
+@media(max-width:860px){#rpBody{grid-template-columns:minmax(0,1fr)}}.boqt{width:100%;border-collapse:collapse;font-size:12.5px}.boqt th{text-align:left;color:var(--mute);font-weight:600;padding:4px 6px;border-bottom:1px solid var(--line)}.boqt td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top}.boqt .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.boqt tr.off td{color:var(--mute)}.boqt tfoot td{font-weight:700;border-bottom:0}.boqsum{font-size:13px;padding:6px 8px;background:var(--g2);border-radius:8px}.dlog{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.dlog h3{margin:0 0 8px;font-size:14px}.dlog p{margin:0 0 6px;font-size:13.5px}.dlog .row input{flex:1 1 200px;min-height:38px;padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:var(--field)}.dsum{margin:0 0 6px;font-size:14px}.dsum .out{color:var(--red);font-weight:600}.stat small{display:block;font-size:12.5px}small.fl-warn{color:light-dark(#8a5a00,#f0b64a)}small.fl-info{color:var(--mute)}
 .pkc b{min-width:18px;text-align:center;color:var(--ink);font-size:15px}.pkrow.off{opacity:.55}.kseg label{padding:0 12px}
 .orow{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;width:100%;padding:9px 6px;border-bottom:1px solid var(--line);cursor:pointer}.orow:hover{background:var(--g2)}.orow small{display:block;color:var(--mute);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.orow .n{text-align:right}
 .btn.file.busy,.btn.busy{opacity:.6;pointer-events:none}.pkm{display:flex;gap:4px}
@@ -1280,7 +1289,7 @@ let view='dash';
 const REC=['customers','places','products','suppliers','issuers'];
 function show(v){
   view=v;if(v==='edit'||v==='redit')lastEd=v;
-  if(REC.includes(v))$('navRec').dataset.v=v;const nv=v==='redit'||v==='edit'?'list':v==='cons'?'orders':v;document.body.classList.remove('navopen');$('menuBtn').setAttribute('aria-expanded','false');
+  if(REC.includes(v))$('navRec').dataset.v=v;const nv=v==='redit'||v==='edit'?'list':v==='cons'?'orders':v==='deposits'?'tenders':v;document.body.classList.remove('navopen');$('menuBtn').setAttribute('aria-expanded','false');
   document.querySelectorAll('#nav button').forEach(b=>{if(b.dataset.v===nv)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   const ed=v==='edit'||v==='redit';
   $('v-dash').hidden=v!=='dash';$('saveBar').hidden=!ed;document.body.classList.toggle('has-bar',ed);
@@ -1295,6 +1304,7 @@ function show(v){
   if(ed)sbUpdate();
   navDraft();
   if(SCH[v]){crudCol=v;crudSel=null;crudOpen=false;renderCrud()}
+  {const tt=$('tenTabs');if(tt){tt.hidden=!['tenders','deposits'].includes(v);tt.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tt===v)))}}
   $('recTabs').hidden=!REC.includes(v);document.querySelectorAll('#recTabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.rt===v)));
   if(v==='settings')fillSettings();
   window.scrollTo(0,0);
@@ -1725,7 +1735,7 @@ function renderCrud(){
     list.map(x=>`<tr data-id="${esc(x.id)}" class="${x.id===crudSel?'on':''}">`+S.row(x).map((v,j)=>{const o=v&&typeof v==='object';return `<td class="${S.n.includes(j)?'n':''} ${o&&v.neg?'neg':''}">${esc(String(o?v.v:v??'').replace(/,(\s*,)+/g,','))}</td>`}).join('')+'</tr>').join('')+'</tbody>';
   const x=D[crudCol].find(r=>r.id===crudSel)||{};
   $('cFormTitle').textContent=crudSel?'Edit '+S.one:'New '+S.one;
-  $('cForm').innerHTML=S.f.map(([k,l,w,t])=>{const v=x[k];let inp=depInput(k,t,v);
+  const fld=([k,l,w,t])=>{const v=x[k];let inp=depInput(k,t,v);
     if(inp!=null);else if(t==='yes')inp=`<select data-f="${k}"><option${v===true||v==='Yes'?' selected':''}>Yes</option><option${v===false||v==='No'||(v==null&&k==='einv')?' selected':''}>No</option></select>`;
     else if(t==='issuer')inp=`<select data-f="${k}">${opts(D.issuers,v,'Choose…',i=>i.code+' — '+i.name)}</select>`;
     else if(t==='customer')inp=`<select data-f="${k}">${opts(D.customers,v,'Choose…',c=>c.l0+(c.l1?' — '+c.l1:''))}</select>`;
@@ -1733,14 +1743,15 @@ function renderCrud(){
     else if(k==='group'&&crudCol==='products')inp=`<input data-f="${k}" value="${esc(v)}" list="pGrpList"><datalist id="pGrpList">${[...new Set([...STK_GROUPS,...D.products.map(p=>p.group).filter(Boolean)])].map(g=>`<option value="${esc(g)}">`).join('')}</datalist>`;
     else if(t==='area')inp=`<textarea class="desc" data-f="${k}">${esc(v)}</textarea>`;
     else inp=`<input data-f="${k}" value="${esc(v)}"${['rate','rateEx','costRate','gst','stock','amount','day','dueDays','totalRent','sharePct','value','ourBid','emd','refundAmt'].includes(k)?' inputmode="decimal"':''}>`;
-    return `<label class="fl ${w?'w':''}"><span>${l}</span>${inp}</label>`}).join('');
+    return `<label class="fl ${w?'w':''}"><span>${l}</span>${inp}</label>`};
+  $('cForm').innerHTML=S.f.filter(f=>!f[4]).map(fld).join('')+(S.f.some(f=>f[4])?`<details class="fmore w"><summary>More details</summary><div class="fg">${S.f.filter(f=>f[4]).map(fld).join('')}</div></details>`:'');
   $('cChk').innerHTML=S.chk&&crudSel?chkHtml(S.chk(x)):'';$('cInfo').innerHTML=S.info&&crudSel?S.info(x):'';renderLeaseExtra();
   $('cDel').hidden=!crudSel;$('cFormCard').hidden=!crudOpen;document.querySelector('#v-crud .crud').classList.toggle('open',crudOpen);
   const u=crudSel?S.used(x):0;
-  $('cHint').textContent=crudSel&&u&&!['tenders','deposits'].includes(crudCol)?`Used on saved invoices — editing here won’t change those invoices.`:crudCol==='products'?'Fill either sale rate — the other is worked out from the GST %. In stock = opening stock + bought after that date − sold after that date.':crudCol==='leases'?'Tick and make invoices above. Changing a tenancy doesn’t change invoices already made.':crudCol==='deposits'?'Log each letter or call below — the next follow-up date is set a month ahead automatically. Mark refunded when the money comes back.':crudCol==='tenders'?'When the result is out, set the status — a lost or cancelled tender flags its EMD for refund.':'';
+  $('cHint').textContent=crudSel&&u&&!['tenders','deposits'].includes(crudCol)?`Used on saved invoices — editing here won’t change those invoices.`:crudCol==='products'?'Fill either sale rate — the other is worked out from the GST %. In stock = opening stock + bought after that date − sold after that date.':crudCol==='leases'?'Tick and make invoices above. Changing a tenancy doesn’t change invoices already made.':'';
 }
 $('cq').addEventListener('input',renderCrud);
-$('cTbl').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(!tr)return;if(crudOpen&&crudSel===tr.dataset.id){crudShow(false);return}crudSel=tr.dataset.id;crudShow(true)});
+$('cTbl').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(!tr)return;if(SCH[crudCol].preview&&!e.target.closest('a,input,label')){openRec(crudCol,tr.dataset.id);return}if(crudOpen&&crudSel===tr.dataset.id){crudShow(false);return}crudSel=tr.dataset.id;crudShow(true)});
 $('cNew').onclick=()=>{crudSel=null;crudShow(true);const i=$('cForm').querySelector('input,select');if(i)i.focus()};
 $('cClose').onclick=()=>crudShow(false);
 $('cSave').onclick=async()=>{
@@ -1753,7 +1764,7 @@ $('cSave').onclick=async()=>{
   if(crudCol==='tenders'){for(const k of ['value','ourBid','emd'])o[k]=o[k]===''?'':num(o[k]);o.updated=new Date().toISOString()}
   if(S.chk){const e=S.chk(o).filter(c=>c.lv==='err');if(e.length){toast(e[0].t);return}}
   if(!String(o[S.f[0][0]]||'').trim()){toast('Fill in the first field');return}
-  try{await Store.put(crudCol,o);crudShow(false);toast('Saved')}catch(er){toast(failMsg(er))}
+  try{await Store.put(crudCol,o);crudShow(false);toast('Saved');if(S.preview)openRec(crudCol,o.id)}catch(er){toast(failMsg(er))}
 };
 $('cDel').onclick=()=>twoStep($('cDel'),'cdel'+crudSel,'Confirm delete',async()=>{try{await Store.del(crudCol,crudSel);crudShow(false);toast('Deleted')}catch(er){toast(failMsg(er))}});
 
@@ -3273,7 +3284,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-tlin
   try{await Store.put('deposits',d);toast('Linked');renderCrud()}catch(er){toast(failMsg(er))}});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-tenemd]');if(!b)return;const t=D.tenders.find(x=>x.id===b.dataset.tenemd);if(!t)return;
   const d={id:uid('d-'),type:'EMD',status:'Held',dept:t.dept||'',mode:'',no:'',bank:'',date:today(),amount:num(t.emd),tenderId:t.id,purpose:t.title||t.refNo||'',log:[{d:today(),t:'EMD recorded for tender '+(t.refNo||t.title||'')}],files:[],created:new Date().toISOString()};
-  try{await Store.put('deposits',d);show('deposits');crudSel=d.id;crudShow(true);toast('EMD added — fill in the DD / ref. no.')}catch(er){toast(failMsg(er))}});
+  try{await Store.put('deposits',d);if(rpv){rpv={col:'deposits',id:d.id,ids:[d.id]};renderCrud()}else{show('deposits');openRec('deposits',d.id)}toast('EMD added — use Edit to fill in the DD / ref. no.')}catch(er){toast(failMsg(er))}});
 // generic select types in the record form
 function depInput(k,t,v){if(String(t||'').startsWith('sel:'))return `<select data-f="${k}">${t.slice(4).split('|').map(o=>`<option value="${esc(o)}"${String(v??'')===o||(!v&&o===t.slice(4).split('|')[0])?' selected':''}>${esc(o||'—')}</option>`).join('')}</select>`;
   if(t==='tender')return `<select data-f="${k}"><option value="">— none —</option>${(D.tenders||[]).map(x=>`<option value="${esc(x.id)}"${x.id===v?' selected':''}>${esc((x.title||x.refNo||'Tender')+(x.dept?' · '+x.dept:''))}</option>`).join('')}</select>`;
@@ -3310,12 +3321,12 @@ const _stkApply=$('stkApply').onclick;$('stkApply').onclick=e=>{if(dimp)return r
 const _stkClose=$('stkClose').onclick;$('stkClose').onclick=()=>{if(dimp){dimp=null;$('stkApply').textContent='Import into Products & stock';$('stkTitle').textContent='Import stock from Tally';$('stkHint').textContent='Your own edits (names, groups, HSN, sale rates) are kept when you import again.'}_stkClose()};
 // dashboard card
 function renderDashDeps(){const open=(D.deposits||[]).filter(d=>depOpen(d)&&num(d.amount)>0);const card=$('dDepCard');card.hidden=!open.length&&!(D.tenders||[]).length||kindF==='rent';if(card.hidden)return;
-  const sum=l=>r2(l.reduce((a,d)=>a+num(d.amount),0)),chase=open.filter(d=>depAll(d).some(f=>f.lv!=='info')).sort((a,b)=>num(b.amount)-num(a.amount));
+  const sum=l=>r2(l.reduce((a,d)=>a+num(d.amount),0)),chase=open.filter(d=>dFilt.chase(d)).sort((a,b)=>num(b.amount)-num(a.amount));
   const due=(D.tenders||[]).filter(t=>(t.status||'Preparing')==='Preparing'&&daysTo(t.bidDue)!=null&&daysTo(t.bidDue)>=0&&daysTo(t.bidDue)<=7);
   $('dDep').innerHTML=`<p class="dsum"><b>${inr(sum(open))}</b> lying in ${open.length} deposits · <span class="out">${inr(sum(chase))}</span> needs chasing</p>`+
     due.map(t=>`<button class="orow" type="button" data-goten="${esc(t.id)}"><span><b>${esc(t.title||t.refNo)}</b><small>${esc(t.dept||'')}</small></span><span></span><span class="pill Part">bid due ${daysTo(t.bidDue)===0?'today':'in '+daysTo(t.bidDue)+' d'}</span></button>`).join('')+
     chase.slice(0,5).map(d=>`<button class="orow" type="button" data-godep="${esc(d.id)}"><span><b>${esc(d.dept||d.tallyName)}</b><small>${esc(d.type)}${d.date?' · '+esc(fShort(d.date)):''}</small></span><span class="n"><b>${inr(num(d.amount))}</b></span><span class="pill ${depAll(d).some(f=>f.lv==='err')?'Unpaid':'Part'}">${esc(ageBand(d))}</span></button>`).join('')}
-document.addEventListener('click',e=>{const a=e.target.closest('[data-godep],[data-goten]');if(!a)return;if(a.dataset.godep){show('deposits');crudSel=a.dataset.godep;crudShow(true)}else{show('tenders');crudSel=a.dataset.goten;crudShow(true)}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-godep],[data-goten]');if(!a)return;if(a.dataset.godep){show('deposits');openRec('deposits',a.dataset.godep)}else{show('tenders');openRec('tenders',a.dataset.goten)}});
 
 /* ---------- e-tender bid receipts (Assam eProcurement “Bid Information” pages) ---------- */
 /* ---------- BoQ (price schedule) reader ---------- */
@@ -3435,6 +3446,137 @@ async function applyBidImport(){const now=new Date().toISOString();let nt=0,nl=0
 {const a=$('stkApply').onclick;$('stkApply').onclick=e=>{if(bimp)return run(e.currentTarget,async()=>{const m=await applyBidImport();bimp=null;$('stkClose').onclick();toast(m);if(SCH[view])renderCrud()});return a(e)};
  const c=$('stkClose').onclick;$('stkClose').onclick=()=>{if(bimp){bimp=null;$('stkModal').hidden=true;document.body.style.overflow=''}$('stkApply').textContent='Import into Products & stock';$('stkTitle').textContent='Import stock from Tally';$('stkHint').textContent='Your own edits (names, groups, HSN, sale rates) are kept when you import again.';c()}}
 document.addEventListener('change',e=>{if(e.target.id==='bidIn'){const fs=[...e.target.files];e.target.value='';if(fs.length)openBidImport(fs)}});
+
+/* ================= Tenders & EMD — list + preview (replaces the click-to-edit screens) ================= */
+const T_AWAIT=['Bid submitted','Opened','Result not recorded'];
+const tStat=t=>{const s=t.status||'Preparing';return T_AWAIT.includes(s)?'Awaiting result':s};
+const tPill=s=>s==='Won'?'Paid':s==='Lost'?'Unpaid':s==='Cancelled'?'Cancelled':'Part';
+const dPill=s=>s==='Refunded'?'Paid':['Forfeited','Written off'].includes(s)?'Cancelled':s==='Held'?'':'Part';
+const tDep=t=>(D.deposits||[]).find(d=>d.tenderId===t.id);
+const tDate=t=>t.bidDue||t.submitted||'';
+const ageTxt=d=>{const a=depAge(d);if(a==null)return '';if(a<1){const m=Math.max(0,Math.round(a*12));return m+' month'+(m===1?'':'s')}const y=Math.floor(a);return y+' year'+(y===1?'':'s')};
+const tEmdTxt=t=>{const d=tDep(t);if(d)return d.status==='Held'?[d.mode,'lying'].filter(Boolean).join(' · '):d.status.toLowerCase();if(t.emdExempt)return 'exemption claimed';return num(t.emd)?'not recorded':''};
+const tWarn=t=>(SCH.tenders.chk(t)||[]).filter(c=>c.lv==='err');
+const dWarn=d=>depAll(d).filter(f=>f.lv==='err'||f.code==='fu');
+const rs=v=>inr(num(v)).replace(/\.00$/,'');
+let tF='all',dF='held',dG='dept';
+
+/* ---------- Tenders list ---------- */
+Object.assign(SCH.tenders,{t:'Tenders & EMD',sub:'Bids, their results and the EMD lying against each.',
+  filter:t=>tF==='all'||(tF==='await'?tStat(t)==='Awaiting result':tF==='won'?t.status==='Won':tF==='lost'?['Lost','Cancelled'].includes(t.status):tF==='prep'?tStat(t)==='Preparing':true),
+  tools:()=>{const all=D.tenders||[],c=k=>all.filter(t=>{const o=tF;tF=k;const r=SCH.tenders.filter(t);tF=o;return r}).length;
+    const lostEmd=all.filter(t=>['Lost','Cancelled'].includes(t.status)).map(tDep).filter(d=>d&&depOpen(d)),le=r2(lostEmd.reduce((a,d)=>a+num(d.amount),0));
+    return `<div class="fbar"><div class="fchips">${[['all','All'],['await','Awaiting result'],['won','Won'],['lost','Lost / cancelled'],['prep','Preparing']].filter(([k])=>k==='all'||c(k)).map(([k,l])=>`<button type="button" class="fchip${tF===k?' on':''}" data-tf="${k}">${l} <i>${c(k)}</i></button>`).join('')}</div>
+      <label class="btn sm file" title="Drop the portal’s Bid details, Acknowledgement and BOQ PDFs — several at once is fine">Import from e-tender portal<input type="file" id="bidIn" multiple accept="application/pdf,.pdf"></label></div>
+      ${lostEmd.length?`<p class="callout">${rs(le)} of EMD on lost or cancelled tenders is still lying with the department. <button type="button" class="linkb" data-df-go="chase">Claim it back →</button></p>`:''}`},
+  render:list=>{const rows=list.slice().sort((a,b)=>String(tDate(b)||b.tid||'').localeCompare(String(tDate(a)||a.tid||'')));
+    return `<thead class="tenT"><tr><th>Tender</th><th>Bid closed</th><th class="n">Our bid</th><th class="n">EMD</th><th>Result</th></tr></thead><tbody>${rows.map(t=>{const w=tWarn(t),s=tStat(t);
+      return `<tr data-id="${esc(t.id)}"><td>${w.length?`<span class="fdot ${w.some(x=>x.lv==='err')?'err':'warn'}" title="${esc(w.map(x=>x.t).join('\n'))}">!</span>`:''}<b>${esc(t.title||t.refNo||'Tender')}</b><br><small class="mu">${esc([t.dept,t.refNo].filter(Boolean).join(' · '))}</small></td>
+        <td>${tDate(t)?esc(fShort(tDate(t))):esc(tenFy(t)||'—')}</td><td class="n">${num(t.ourBid)?rs(t.ourBid):'—'}</td>
+        <td class="n">${num(t.emd)?rs(t.emd):'—'}${tEmdTxt(t)?`<br><small class="mu">${esc(tEmdTxt(t))}</small>`:''}</td><td><span class="pill ${tPill(s)}">${esc(s)}</span></td></tr>`}).join('')}</tbody>`},
+  info:null,preview:t=>tenderPv(t)});
+SCH.tenders.f=[['title','Tender (short name)',1],['dept','Department',1],['refNo','Tender / NIT no.',1],['status','Status',0,'sel:'+TEN_STATUS.join('|')],['bidDue','Bid closing date',0,'date'],['ourBid','Our bid (₹)'],['emd','EMD (₹)'],['orderId','Order received (if won)',0,'order'],['notes','Notes',1,'area'],
+  ['portal','Portal',0,'sel:|GeM|Assam e-Tender|CPPP|Offline|Other',1],['tid','Portal tender ID',0,0,1],['bidId','Bid ID',0,0,1],['bidStart','Bid start date',0,'date',1],['submitted','Submitted on',0,'date',1],['openDate','Opening date',0,'date',1],['value','Estimated value (₹)',0,0,1],['fee','Tender fee (₹)',0,0,1],['eref','e-Procurement payment ref.',0,0,1],['utr','Bank / UTR no.',0,0,1],['result','Result / L1 details',1,0,1],['fullTitle','Full tender title',1,'area',1]];
+
+/* ---------- Deposits list ---------- */
+const dFilt={held:d=>depOpen(d),chase:d=>depOpen(d)&&(dWarn(d).length>0||depAll(d).some(f=>f.code==='age3')),notally:d=>depOpen(d)&&!d.tallyName,refunded:d=>!depOpen(d),all:()=>true};
+Object.assign(SCH.deposits,{t:'Tenders & EMD',sub:'EMD, security deposits and FDs lying with departments — and what to chase.',
+  filter:d=>dFilt[dF](d),
+  tools:()=>{const all=D.deposits||[],sum=l=>r2(l.reduce((a,d)=>a+num(d.amount),0)),pos=l=>l.filter(d=>num(d.amount)>0);
+    const T=[['held','Lying with departments',pos(all.filter(dFilt.held))],['chase','Needs chasing',pos(all.filter(dFilt.chase))],['notally','Not in Tally',all.filter(dFilt.notally)],['refunded','Refunded / closed',all.filter(dFilt.refunded)]];
+    const asOf=[...new Set(all.map(d=>d.asOf).filter(Boolean))].sort().pop();
+    return `<div class="dtiles">${T.filter(([k,,l])=>l.length||k==='held').map(([k,lab,l])=>`<button type="button" class="dtile${dF===k?' on':''}${k==='chase'||k==='notally'?' warn':''}" data-df="${k}"><span>${lab}</span><b>${rs(sum(l))}</b><small>${l.length} ${l.length===1?'entry':'entries'}</small></button>`).join('')}</div>
+      <div class="fbar"><label class="glab">Group by <select class="sel" id="dGrp">${[['dept','Department'],['age','Age'],['none','Nothing']].map(([v,l])=>`<option value="${v}"${dG===v?' selected':''}>${l}</option>`).join('')}</select></label>
+        ${dF!=='all'?`<button type="button" class="linkb" data-df="all">Show all ${all.length}</button>`:''}<span class="sp1"></span>${asOf?`<small class="mu">Tally balances as on ${esc(fShort(asOf))}</small>`:''}<label class="btn sm file">Import Tally deposits<input type="file" id="depIn" accept="application/pdf,.pdf"></label></div>`},
+  render:list=>{const key=d=>dG==='age'?ageBand(d):dG==='dept'?depGroup(d):'';const keys=dG==='age'?AGES:dG==='dept'?[...new Set(list.map(key))].sort((a,b)=>{const s=k=>list.filter(d=>key(d)===k).reduce((x,d)=>x+num(d.amount),0);return s(b)-s(a)}):[''];let tot=0;
+    const row=d=>{const w=dWarn(d),t=(D.tenders||[]).find(x=>x.id===d.tenderId);
+      return `<tr data-id="${esc(d.id)}"><td>${w.length?`<span class="fdot ${w.some(f=>f.lv==='err')?'err':'warn'}" title="${esc(w.map(f=>f.t).join('\n'))}">!</span>`:''}<b>${esc(d.dept||d.tallyName||'—')}</b><br><small class="mu">${esc(t?t.title:d.purpose&&!/—/.test(d.purpose)?d.purpose:d.type)}</small></td>
+        <td>${d.date?esc(fShort(d.date)):'<span class="mu">date not known</span>'}${ageTxt(d)?`<br><small class="mu">${esc(ageTxt(d))} ago</small>`:''}</td>
+        <td>${esc([d.mode,d.no].filter(Boolean).join(' ')||d.type)}${d.count>1?` <small class="mu">(${d.count} DDs)</small>`:''}${d.bank?`<br><small class="mu">${esc(d.bank)}</small>`:''}</td>
+        <td><span class="pill ${dPill(d.status||'Held')}">${esc(d.status||'Held')}</span></td><td class="n ${num(d.amount)<0?'neg':''}">${rs(d.amount)}</td></tr>`};
+    const body=keys.map(k=>{const l=list.filter(d=>key(d)===k).sort((a,b)=>String(a.date||'9').localeCompare(String(b.date||'9')));if(!l.length)return '';const s=r2(l.reduce((a,d)=>a+num(d.amount),0));tot+=s;
+      return (k?`<tr class="grow"><td colspan="4"><b>${esc(k)}</b> <small>${l.length}</small></td><td class="n"><b>${rs(s)}</b></td></tr>`:'')+l.map(row).join('')}).join('');
+    const nt=list.filter(d=>!d.tallyName),ns=r2(nt.reduce((a,d)=>a+num(d.amount),0));
+    return `<thead class="depT"><tr><th>Paid to · for</th><th>Paid on</th><th>DD / FD / ref.</th><th>Status</th><th class="n">Amount</th></tr></thead><tbody>${body}
+      <tr class="grow tot"><td colspan="4"><b>Total</b>${nt.length&&nt.length<list.length?` <small>${rs(r2(tot-ns))} in Tally’s Deposits group + ${rs(ns)} not in Tally</small>`:''}</td><td class="n"><b>${rs(r2(tot))}</b></td></tr></tbody>`},
+  info:null,preview:d=>depositPv(d)});
+SCH.deposits.f=[['dept','Paid to (department / company)',1],['amount','Amount (₹)'],['type','Type',0,'sel:'+DEP_TYPES.join('|')],['mode','Mode',0,'sel:|DD|FD|Online|BG|Cash|Cheque'],['no','DD / FD / ref. no.'],['date','Date paid',0,'date'],['status','Status',0,'sel:'+DEP_STATUS.join('|')],['tenderId','For tender',0,'tender'],['notes','Notes',1,'area'],
+  ['bank','Bank',0,0,1],['place','Place / state',0,0,1],['orderId','For order',0,'order',1],['purpose','Purpose / details',1,0,1],['followUp','Next follow-up on',0,'date',1],['refundOn','Refund received on',0,'date',1],['refundAmt','Refund received (₹)',0,0,1]];
+
+/* ---------- the preview window ---------- */
+document.body.insertAdjacentHTML('beforeend',`<div class="modal" id="rpModal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="rpTitle" style="max-width:1080px">
+  <div class="mhead"><div><h2 id="rpTitle"></h2><p id="rpMeta"></p></div><div class="row"><span class="mu" id="rpPos" style="font-size:13px"></span><button class="btn sm" id="rpPrev" type="button" aria-label="Previous">‹</button><button class="btn sm" id="rpNext" type="button" aria-label="Next">›</button><button class="btn sm" id="rpClose" type="button">Close</button></div></div>
+  <div class="mtools" id="rpTools"></div><div class="mbody" id="rpBody"></div></div></div>`);
+let rpv=null;
+function openRec(col,id){const ids=[...document.querySelectorAll('#cTbl tr[data-id]')].map(tr=>tr.dataset.id);rpv={col,id,ids:ids.includes(id)?ids:[id],refund:false};$('rpModal').hidden=false;document.body.style.overflow='hidden';renderRp();$('rpClose').focus()}
+function closeRp(){rpv=null;$('rpModal').hidden=true;document.body.style.overflow=''}
+function renderRp(){if(!rpv)return;const x=(D[rpv.col]||[]).find(r=>r.id===rpv.id);if(!x){closeRp();return}const p=SCH[rpv.col].preview(x),i=rpv.ids.indexOf(rpv.id);
+  $('rpTitle').textContent=p.title;$('rpMeta').textContent=p.meta;$('rpTools').innerHTML=p.tools;$('rpBody').innerHTML=p.body;
+  $('rpPos').textContent=rpv.ids.length>1?`${i+1} of ${rpv.ids.length}`:'';$('rpPrev').disabled=i<=0;$('rpNext').disabled=i<0||i>=rpv.ids.length-1}
+const _renderCrud=renderCrud;renderCrud=function(){_renderCrud();if(rpv)renderRp()};
+$('rpClose').onclick=closeRp;$('rpModal').addEventListener('click',e=>{if(e.target.id==='rpModal')closeRp()});
+const rpStep=n=>{const i=rpv.ids.indexOf(rpv.id)+n;if(i>=0&&i<rpv.ids.length){rpv.id=rpv.ids[i];rpv.refund=false;renderRp()}};
+$('rpPrev').onclick=()=>rpStep(-1);$('rpNext').onclick=()=>rpStep(1);
+document.addEventListener('keydown',e=>{if(!rpv||$('rpModal').hidden||/INPUT|TEXTAREA|SELECT/.test(document.activeElement&&document.activeElement.tagName))return;if(e.key==='ArrowLeft')rpStep(-1);if(e.key==='ArrowRight')rpStep(1)});
+const dlist=rows=>`<dl>${rows.filter(r=>r&&r[1]!==''&&r[1]!=null).map(([k,v,raw])=>`<dt>${esc(k)}</dt><dd>${raw?v:esc(v)}</dd>`).join('')}</dl>`;
+const sec=(h,html,extra)=>html?`<section class="rpsec"${extra||''}><h3>${h}</h3>${html}</section>`:'';
+const docsSec=x=>sec('Documents',`${(x.files||[]).length?chips(x.files.map(f=>({f,lab:/ack/i.test(f.name)?'Acknowledgement':/bid.?det|confirm/i.test(f.name)?'Bid details':/boq/i.test(f.name)?'BOQ':null}))):'<p class="mu">None yet.</p>'}`);
+const moreMenu=`<span class="more-wrap"><button class="btn" id="rpMore" type="button" aria-expanded="false">More ▾</button><span class="sb-menu pmenu" id="rpMenu" hidden><button class="btn warn" id="rpDel" type="button">Delete</button></span></span>`;
+const attachBtn=`<label class="btn file">Add documents<input type="file" id="rpFile" multiple accept="application/pdf,image/*"></label>`;
+
+function tenderPv(t){const s=tStat(t),d=tDep(t),ch=SCH.tenders.chk(t)||[],o=t.orderId&&(D.orders||[]).find(x=>x.id===t.orderId);
+  const opts=[...(s==='Preparing'?[['Preparing','Preparing']]:[]),['Bid submitted','Awaiting result'],['Won','Won'],['Lost','Lost'],['Cancelled','Cancelled']];
+  const cur=T_AWAIT.includes(t.status)?'Bid submitted':(t.status||'Preparing');
+  const emd=d?`<div class="emdbox"><b>${rs(d.amount)}</b> <span class="pill ${dPill(d.status)}">${esc(d.status)}</span><br><small>${esc([d.type,[d.mode,d.no].filter(Boolean).join(' '),d.bank,d.date&&'paid '+fShort(d.date)].filter(Boolean).join(' · '))}</small><div class="row" style="margin-top:8px"><button class="btn sm" type="button" data-opdep="${esc(d.id)}">Open deposit</button></div></div>`
+    :t.emdExempt?`<p>EMD of <b>${rs(t.emdExempt.amount)}</b> was not paid online — exemption claimed on the portal. If you gave an FD / DD / BG, link it:</p><div class="row"><select class="sel" id="tLinkDep"><option value="">Choose…</option>${(D.deposits||[]).filter(x=>!x.tenderId&&depOpen(x)&&num(x.amount)>0&&x.type!=='Dealer security').sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).map(x=>`<option value="${esc(x.id)}">${esc([x.mode,x.no,x.dept,x.date&&fShort(x.date)].filter(Boolean).join(' · '))} · ${rs(x.amount)}</option>`).join('')}</select><button class="btn sm" type="button" data-tlink="${esc(t.id)}">Link</button></div>`
+    :num(t.emd)?`<p>EMD of <b>${rs(t.emd)}</b> isn’t recorded under deposits yet.</p><button class="btn sm pri" type="button" data-tenemd="${esc(t.id)}">Record it</button>`:'<p class="mu">No EMD.</p>';
+  const items=(t.items||[]).length?`<div class="scroll"><table class="boqt"><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">Rate</th><th class="n">Amount</th></tr></thead><tbody>${t.items.map(i=>`<tr class="${i.quoted?'':'off'}"><td><b>${esc(i.desc)}</b>${i.spec?` <small class="mu">${esc(i.spec)}</small>`:''}${(i.issues||[]).map(x=>`<br><small class="fl-warn">⚠ ${esc(x)}</small>`).join('')}</td><td class="n">${i.quoted?esc(String(i.qty))+' '+esc(i.unit):''}</td><td class="n">${i.quoted?rs(i.rate):'not quoted'}</td><td class="n">${i.quoted?rs(i.amount):''}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="3">Total without taxes${t.boq?` · ${t.boq.quoted} of ${t.items.length} items quoted`:''}</td><td class="n">${rs(t.ourBid)}</td></tr></tfoot></table></div>`:'';
+  return {title:t.title||t.refNo||'Tender',meta:[t.dept,t.refNo].filter(Boolean).join(' · '),
+    tools:`<span class="mu" style="font-size:13px">Result</span><div class="seg" id="rpRes">${opts.map(([v,l])=>`<label><input type="radio" name="rpres" value="${esc(v)}"${cur===v?' checked':''}>${l}</label>`).join('')}</div><span class="sp1"></span><button class="btn pri" id="rpEdit" type="button">Edit</button>${attachBtn}${moreMenu}`,
+    body:`<div>${dlist([['Bid closed',t.bidDue?fShort(t.bidDue)+(daysTo(t.bidDue)>0?` (in ${daysTo(t.bidDue)} days)`:''):tenFy(t)],['Bid start',t.bidStart&&fShort(t.bidStart)],['Submitted',t.submitted&&fShort(t.submitted)],['Our bid',num(t.ourBid)?rs(t.ourBid):''],['Estimated value',num(t.value)?rs(t.value):''],['EMD',num(t.emd)?rs(t.emd):''],['Tender fee',num(t.fee)?rs(t.fee):''],['Portal',t.portal],['Portal tender ID',t.tid],['Bid ID',t.bidId],['Payment ref.',t.eref],['UTR',t.utr],['Order',o?o.orderNo:'']])}</div>
+      <div class="rpcol">${ch.length?`<div class="chk">${chkHtml(ch)}</div>`:''}${sec('EMD',emd)}${sec('Items quoted',items)}${t.result||t.notes||t.fullTitle?sec('Notes',[t.fullTitle&&t.fullTitle!==t.title?`<p>${esc(t.fullTitle)}</p>`:'',t.result?`<p><b>Result:</b> ${esc(t.result)}</p>`:'',t.notes?`<p style="white-space:pre-wrap">${esc(t.notes)}</p>`:''].join('')):''}${docsSec(t)}</div>`}}
+
+function depositPv(d){const t=(D.tenders||[]).find(x=>x.id===d.tenderId),fl=depAll(d),cur=d.status||'Held';
+  const opts=['Held','Refund applied','Refunded','Forfeited'];if(!opts.includes(cur))opts.push(cur);
+  const refund=rpv&&rpv.refund?`<section class="rpsec rpnote"><h3>Refund received</h3><div class="row"><label class="fl"><span>Amount (₹)</span><input id="rfAmt" inputmode="decimal" value="${esc(String(num(d.amount)))}"></label><label class="fl"><span>Received on</span><input type="date" id="rfDate" value="${today()}"></label></div><div class="row" style="margin-top:8px"><button class="btn sm pri" type="button" id="rfSave">Save</button><button class="btn sm" type="button" id="rfCancel">Cancel</button></div></section>`:'';
+  const log=(d.log||[]).slice().reverse();
+  return {title:`${rs(d.amount)} · ${d.dept||d.tallyName||'Deposit'}`,meta:[d.type,[d.mode,d.no].filter(Boolean).join(' '),d.date?'paid '+fShort(d.date)+(ageTxt(d)?' ('+ageTxt(d)+' ago)':''):'date not known'].filter(Boolean).join(' · '),
+    tools:`<span class="mu" style="font-size:13px">Status</span><div class="seg" id="rpSt">${opts.map(v=>`<label><input type="radio" name="rpst" value="${esc(v)}"${cur===v?' checked':''}>${esc(v)}</label>`).join('')}</div><span class="sp1"></span><button class="btn pri" id="rpEdit" type="button">Edit</button>${attachBtn}${moreMenu}`,
+    body:`<div>${dlist([['Type',d.type],['Paid to',d.dept],['Place',d.place],['Mode',d.mode],['Number',(d.no||'')+(d.count>1?` (${d.count} DDs)`:'')],['Bank',d.bank],['Paid on',d.date?fShort(d.date):'not known'],['Tender',t?`<button type="button" class="linkb" data-optender="${esc(t.id)}">${esc(t.title)}</button>`:'',1],['Purpose',!t?d.purpose:''],['Refund',d.refundOn?rs(d.refundAmt||d.amount)+' on '+fShort(d.refundOn):''],['Tally ledger',d.tallyName],['Tally balance',d.tallyName?rs(d.tallyBal??d.amount)+(d.asOf?' on '+fShort(d.asOf):''):'Not in Tally']])}</div>
+      <div class="rpcol">${refund}${fl.length?`<div class="chk">${fl.map(f=>`<div class="ci ${f.lv==='err'?'err':f.lv==='warn'?'warn':'info'}"><i>${f.lv==='info'?'i':'!'}</i><span>${esc(f.t)}</span><button class="btn sm" type="button" data-rpok="${esc(f.code)}">Done</button></div>`).join('')}</div>`:''}
+        ${depOpen(d)?sec('Follow-up',`<div class="row"><input class="sel" id="rpLogIn" placeholder="What did you do? e.g. Letter sent to EE DOA BTC" style="flex:1 1 240px"><button class="btn sm" type="button" id="rpLogAdd">Add</button></div>
+          <div class="row" style="margin-top:8px"><small class="mu">Next follow-up</small><input type="date" class="sel" id="rpFu" value="${esc(d.followUp||'')}" style="width:auto;min-height:36px;font-size:14px"></div>
+          ${log.length?`<ul class="tl">${log.map(x=>`<li><b>${esc(fShort(x.d))}</b> ${esc(x.t)}</li>`).join('')}</ul>`:''}`):log.length?sec('History',`<ul class="tl">${log.map(x=>`<li><b>${esc(fShort(x.d))}</b> ${esc(x.t)}</li>`).join('')}</ul>`):''}
+        ${d.notes?sec('Notes',`<p style="white-space:pre-wrap">${esc(d.notes)}</p>`):''}${docsSec(d)}</div>`}}
+
+/* ---------- actions ---------- */
+const rpCur=()=>rpv&&clone((D[rpv.col]||[]).find(r=>r.id===rpv.id));
+const rpSave=async(o,msg)=>{o.updated=new Date().toISOString();try{await Store.put(rpv.col,o);if(msg)toast(msg);renderCrud()}catch(er){toast(failMsg(er))}};
+$('rpModal').addEventListener('change',async e=>{const t=e.target;if(!rpv)return;
+  if(t.name==='rpres'){const o=rpCur();o.status=t.value;const d=tDep(o);await rpSave(o,t.value==='Won'?'Marked won — link the order with Edit when it comes':['Lost','Cancelled'].includes(t.value)&&d&&depOpen(d)?`Marked ${t.value.toLowerCase()} — the EMD of ${rs(d.amount)} is now flagged to claim back`:'Saved')}
+  else if(t.name==='rpst'){if(t.value==='Refunded'){rpv.refund=true;renderRp();return}const o=rpCur();o.status=t.value;(o.log=o.log||[]).push({d:today(),t:'Status: '+t.value});if(t.value==='Refund applied'&&!o.followUp)o.followUp=new Date(Date.now()+30*864e5).toISOString().slice(0,10);await rpSave(o,'Saved')}
+  else if(t.id==='rpFu'){const o=rpCur();o.followUp=t.value;await rpSave(o,t.value?'Follow-up set for '+fShort(t.value):'Follow-up cleared')}
+  else if(t.id==='rpFile'){const fs=[...t.files];t.value='';if(!fs.length)return;const o=rpCur();o.files=o.files||[];
+    if(rpv.col==='tenders'){const imp=[];for(const f of fs){try{if(/pdf/i.test(f.type)||/\.pdf$/i.test(f.name)){const r=await pdfAll(f,8);if(parseBoq(r,f.name)||parseBidReceipt(r)){imp.push(f);continue}}}catch(er){}}
+      if(imp.length){closeRp();openBidImport(imp);return}}
+    try{for(const f of fs)o.files.push(await storeFile(f,{invNo:rpv.col+'-'+(o.tid||o.no||o.id)},'other'));await rpSave(o,'Attached')}catch(er){toast(failMsg(er))}}});
+$('rpModal').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!rpv)return;
+  if(b.id==='rpEdit'){const {col,id}=rpv;closeRp();crudSel=id;crudShow(true);return}
+  if(b.id==='rpMore'){const m=$('rpMenu');m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden));return}
+  if(b.id==='rpDel'){const {col,id}=rpv;twoStep(b,'rpdel'+id,'Click again to delete',async()=>{try{await Store.del(col,id);closeRp();toast('Deleted');renderCrud()}catch(er){toast(failMsg(er))}});return}
+  if(b.id==='rpLogAdd'){const v=$('rpLogIn').value.trim();if(!v){$('rpLogIn').focus();return}const o=rpCur();(o.log=o.log||[]).push({d:today(),t:v});if(!o.followUp||o.followUp<=today())o.followUp=new Date(Date.now()+30*864e5).toISOString().slice(0,10);await rpSave(o,'Logged — next follow-up '+fShort(o.followUp));return}
+  if(b.id==='rfCancel'){rpv.refund=false;renderRp();return}
+  if(b.id==='rfSave'){const o=rpCur(),a=num($('rfAmt').value),dt=$('rfDate').value||today();Object.assign(o,{status:'Refunded',refundAmt:a,refundOn:dt});(o.log=o.log||[]).push({d:dt,t:'Refund of '+rs(a)+' received'});if(a<num(o.amount)-0.5)o.notes=((o.notes||'')+'\nShort refund: '+rs(num(o.amount)-a)+' less than deposited.').trim();rpv.refund=false;await rpSave(o,'Marked refunded');return}
+  if(b.dataset.rpok){const o=rpCur();o.flagOk=[...new Set([...(o.flagOk||[]),b.dataset.rpok])];await rpSave(o);return}
+  if(b.dataset.opdep){rpv={col:'deposits',id:b.dataset.opdep,ids:[b.dataset.opdep]};renderRp();return}
+  if(b.dataset.optender){rpv={col:'tenders',id:b.dataset.optender,ids:[b.dataset.optender]};renderRp();return}});
+$('rpModal').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='rpLogIn'){e.preventDefault();$('rpLogAdd').click()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tf],[data-df],[data-df-go]');if(!b||!SCH[view])return;
+  if(b.dataset.tf){tF=b.dataset.tf;renderCrud()}else if(b.dataset.df){dF=b.dataset.df;renderCrud()}else{dF=b.dataset.dfGo;show('deposits')}});
+document.addEventListener('change',e=>{if(e.target.id==='dGrp'){dG=e.target.value;renderCrud()}});
+/* tabs */
+$('recTabs').insertAdjacentHTML('afterend',`<div class="tabs" id="tenTabs" role="tablist" aria-label="Tenders and EMD" hidden><button data-tt="tenders" role="tab">Tenders</button><button data-tt="deposits" role="tab">EMD &amp; deposits</button></div>`);
+$('tenTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tt]');if(b)show(b.dataset.tt)});
 
 /* ---------- GitHub sync (copy hosted on GitHub only; token stays in this browser) ---------- */
 const GKEY='eama-invoice-manager-github';
