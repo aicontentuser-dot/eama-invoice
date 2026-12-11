@@ -761,6 +761,77 @@ details.more>summary::before{content:'▸';color:var(--mute);transition:transfor
 .pinfo{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13.5px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}.pinfo dt{color:var(--mute)}.pinfo dd{margin:0}
 .stkhead{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:10px}details.stkg{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--panel)}details.stkg summary{cursor:pointer;display:flex;justify-content:space-between;gap:12px;padding:11px 14px;font-size:14.5px}details.stkg summary span{color:var(--mute);font-size:13.5px}details.stkg table{margin:0 10px 10px;width:calc(100% - 20px)}details.stkg td{vertical-align:top;font-size:13.5px}
 small.fl-err{color:var(--red)}
+
+.psum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:2px 0 14px}.psum>div{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--field);display:flex;flex-direction:column;gap:1px}.psum b{font-size:18px;font-variant-numeric:tabular-nums}.psum span{font-size:12.5px;color:var(--mute)}.psum .warnv b{color:#b07405}.psum .errv b{color:var(--red)}
+@media(max-width:760px){.psum{grid-template-columns:repeat(2,minmax(0,1fr))}.psum>div:first-child{grid-column:1/-1}}
+.tbl tr.pg td{padding:0;background:color-mix(in srgb,var(--g2) 70%,var(--panel))}.tbl tr.pg td.n{padding:0 10px}.pgh{display:flex;align-items:center;gap:8px;padding-right:8px}
+.pgt{all:unset;box-sizing:border-box;cursor:pointer;flex:1;display:flex;align-items:center;gap:8px;padding:11px 10px;font-size:14.5px;min-width:0}.pgt small{font-size:12.5px;color:var(--mute)}.pgt:focus-visible{outline:2px solid #2f9e62;outline-offset:-2px;border-radius:8px}
+.pgt .chev{display:inline-block;width:14px;color:var(--mute);transition:transform .15s}.pg.open .pgt .chev{transform:rotate(90deg)}.tbl tr.pg:hover td{background:var(--g2)}
+.pgadd{opacity:.0;min-height:30px}.tbl tr.pg:hover .pgadd,.pgadd:focus-visible{opacity:1}@media(hover:none){.pgadd{opacity:1}}
+.fl:has(>#itBox)>span:first-child{display:none}
+
+.tbvhead{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:14px}.tbvt{min-width:0;flex:1 1 360px}.tbvt h2{margin:0;font-size:24px;letter-spacing:-.01em}
+.tbvnote{margin:4px 0 0;font-size:14.5px;max-width:90ch;white-space:pre-wrap}.tbvmeta{margin:3px 0 0;font-size:13px}
+.tbvcard{padding:0;overflow:hidden}.tbvwrap{overflow:auto;max-height:calc(100vh - 210px)}
+.tbx.tbv{width:100%;user-select:text}.tbx.tbv thead th{padding:9px 12px;white-space:normal;font-size:.86em;font-weight:700;color:color-mix(in srgb,var(--tc) 80%,var(--ink));min-width:0;vertical-align:bottom}.tbx.tbv thead th.n{text-align:right}
+.tbx.tbv td{padding:8px 12px;height:auto;cursor:default;white-space:normal;overflow-wrap:break-word;word-break:normal;max-width:46ch}.tbx.tbv td.n{white-space:nowrap}.tbx.tbv td.nw{white-space:nowrap}
+.tbx.tbv tbody tr:hover td{background-image:linear-gradient(rgba(47,158,98,.06),rgba(47,158,98,.06))}
+.tbx.tbv tfoot td{padding:9px 12px}.tbv .clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.tbv tr.xp .clamp{display:block;-webkit-line-clamp:unset}.tbv tbody tr:has(.clamp){cursor:pointer}.tbx.tbv td{max-width:none}
+@media print{.tbvwrap{max-height:none;overflow:visible}}
+
+.mscroll{padding:16px 18px;overflow:auto;flex:1;min-height:0}.mscroll>.fsecs{gap:12px}
+.mfoot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 18px;border-top:1px solid var(--line);background:var(--panel)}.mfoot .mfchk{flex:1 1 260px;margin:0;font-size:13.5px}.mfoot .mfchk:empty{display:none}
+.mfoot .mfchk{order:-1}@media(max-width:700px){.mfoot{padding:10px 14px}.mfoot .mfchk{flex-basis:100%}.mfoot .btn{min-height:40px}#omCons,#omInv{flex:1 1 45%}}
+.fpair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:820px){.fpair{grid-template-columns:minmax(0,1fr)}}
+.ftext{width:100%;min-height:72px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--field);font:inherit;font-size:15px;resize:vertical;box-sizing:border-box}
+.ckrow{display:flex;gap:10px 22px;flex-wrap:wrap}.ckrow .ck{display:flex;gap:8px;align-items:center;font-size:14.5px;cursor:pointer}.ckrow input{width:19px;height:19px;accent-color:var(--g)}
+.lfoot{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-top:10px}.lfoot .sum{margin:0;min-width:260px}
+/* line items: cards on narrow screens, one row per item when there is room */
+.lines{display:flex;flex-direction:column;gap:8px}.lhd{display:none}
+.lrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 30px;gap:8px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--field);align-items:end}
+.lc{display:block;min-width:0}.lc>span{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-bottom:3px}.lc input,.lc select{width:100%;box-sizing:border-box;min-height:38px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font:inherit;font-size:14.5px;min-width:0}
+.l-q input,.l-r input,.l-g input{text-align:right}.l-p,.l-d,.l-n{grid-column:1/5}.lx{all:unset;cursor:pointer;grid-column:5;grid-row:1;justify-self:center;align-self:center;width:28px;height:28px;text-align:center;font-size:20px;color:var(--mute);border-radius:6px}.lx:hover{color:var(--red);background:var(--g2)}.lx:focus-visible{outline:2px solid #2f9e62}
+.lamt{align-self:center;text-align:right;font-weight:700;font-variant-numeric:tabular-nums;font-size:14.5px;grid-column:3/5}
+@container (min-width:900px){
+  .lines{gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .lhd,.lrow{grid-template-columns:minmax(0,1.6fr) minmax(0,2fr) 92px 70px 64px 96px 62px 110px 30px}
+  .ol .lhd,.ol .lrow{grid-template-columns:minmax(0,1.5fr) minmax(0,1.3fr) minmax(0,1.5fr) 84px 70px 64px 92px 58px 108px 30px}
+  .lhd{display:grid;gap:8px;padding:8px 10px;background:var(--g2);font-size:11.5px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}.lhd .n{text-align:right}
+  .lrow{padding:6px 10px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;align-items:center}.lrow>.lc>span{display:none}
+  .l-p,.l-d,.l-n{grid-column:auto}.lx{grid-column:auto;grid-row:auto}.lamt{grid-column:auto}
+}
+/* ---- full-width record editor ---- */
+.editor{min-width:0}
+.edtop{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;padding:12px 0 14px;margin:-4px 0 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+.edttl{min-width:0}.edttl h2{margin:0;font-size:24px;letter-spacing:-.01em}.edttl p{margin:3px 0 0;color:var(--mute);font-size:14px;max-width:70ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.edact .btn{min-width:84px}
+.edgrid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;align-items:start}.edgrid.noside{grid-template-columns:minmax(0,1fr)}.edgrid.noside .edside{display:none}
+.edside{position:sticky;top:96px;display:flex;flex-direction:column;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px}
+.edside:empty{display:none}.edside .hint{margin:0}.edside #cInfoTop:empty,.edside #cInfo:empty,.edside #cChk:empty,.edside #cHint:empty{display:none}.edside .pflags{margin:0}.edside .pinfo{margin:0;padding:0;border:0}
+@media(max-width:1100px){.edgrid{grid-template-columns:minmax(0,1fr)}.edside{position:static}}
+.fsecs{display:flex;flex-direction:column;gap:14px;min-width:0}
+.fsec{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px 18px;container-type:inline-size;min-width:0}
+.fsec>h3{margin:0 0 14px;font-size:15.5px;font-weight:700;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.fsec>h3 small,.fsec>summary small{font-weight:400;color:var(--mute);font-size:13px}
+details.fsec>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:15.5px;font-weight:700;margin:-2px 0}
+details.fsec>summary::-webkit-details-marker{display:none}details.fsec>summary::before{content:'▸';color:var(--mute);font-size:13px;transition:transform .15s}details.fsec[open]>summary::before{transform:rotate(90deg)}details.fsec[open]>summary{margin-bottom:14px}
+details.fsec>summary:focus-visible{outline:2px solid #2f9e62;outline-offset:4px;border-radius:6px}
+.fgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px 16px}
+.fgrid>.fc{grid-column:span var(--sp,4);min-width:0}
+.fgrid .fl span:first-child{font-size:12.5px;font-weight:600;color:var(--mute);letter-spacing:.01em;margin-bottom:5px}
+.fgrid .fl input,.fgrid .fl select,.fgrid .fl textarea{font-size:15px;min-height:42px}
+.fgrid .fl textarea{min-height:76px}
+@container (max-width:700px){.fgrid>.fc{grid-column:span 12}.fgrid>.fc[data-sp="2"],.fgrid>.fc[data-sp="3"],.fgrid>.fc[data-sp="4"]{grid-column:span 6}}
+@container (max-width:380px){.fgrid>.fc[data-sp]{grid-column:span 12}}
+/* items quoted: one line per item when there is room */
+.ithd{display:none}
+@container (min-width:580px){
+  .fsec #itRows{gap:0;border:1px solid var(--line);border-radius:0 0 10px 10px;overflow:hidden}.fsec .ithd{border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0}
+  .ithd{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr) 70px 62px 92px 108px 28px;gap:6px;padding:8px 10px;background:var(--g2);font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}.ithd .n{text-align:right}
+  .fsec .itr{grid-template-columns:minmax(0,3fr) minmax(0,2fr) 70px 62px 92px 108px 28px;grid-template-areas:"d s q u r a x";padding:5px 10px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;align-items:center}
+  .fsec .itr:first-child{border-top:0}.fsec .itr [data-i=spec]{font-size:14px}
+}
+
 .sectabs{margin:0 0 14px}
 .tbcard2{padding:12px 14px}.tbbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}.tbbar .btn.sm{min-height:34px}.tbbar .ico{min-width:34px;padding:0 8px;font-weight:600}.tbsep{width:1px;height:24px;background:var(--line);margin:0 4px}.tblab{font-size:12.5px;color:var(--mute);margin-left:6px}
 .tbfmt{padding:6px 0;border-top:1px solid var(--line)}.tbfmt .sel.tbsel{width:auto;flex:0 0 auto;min-height:34px;padding-top:4px;padding-bottom:4px;font-size:13.5px}.tbdots{display:inline-flex;gap:4px}
@@ -878,34 +949,28 @@ small.fl-err{color:var(--red)}
   </div>
 </section>
 
-<div class="modal" id="oModal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="omTitle" style="max-width:960px">
+<div class="modal" id="oModal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="omTitle" style="max-width:1180px">
   <div class="mhead"><div><h2 id="omTitle">Order</h2><p>Invoices are linked to an order by its order number.</p></div><div class="row"><button class="btn sm" id="omClose" type="button">Close</button></div></div>
-  <div style="padding:16px 18px;overflow:auto">
+  <div class="mscroll">
     <p class="omnote" id="omNote" hidden></p>
-    <div class="fg">
-      <label class="fl w"><span>Order number</span><input data-o="orderNo"></label>
-      <label class="fl"><span>Order date</span><input type="date" data-o="date"></label>
-      <label class="fl"><span>Status</span><select data-o="status"><option>Open</option><option>Closed</option></select></label>
-      <label class="fl w"><span>Customer</span><select id="omCust"></select></label>
-      <label class="fl w"><span>From — line 1 (bold)</span><input data-o="from.0"></label>
-      <label class="fl"><span>Line 2</span><input data-o="from.1"></label><label class="fl"><span>Line 3</span><input data-o="from.2"></label>
-      <label class="fl"><span>GSTIN (or URP)</span><input data-o="gst"></label>
-      <label class="fl"><span>Order value (₹, blank = qty × rate)</span><input data-o="value" inputmode="decimal"></label>
-      <label class="fl w"><span>Scheme</span><input data-o="scheme"></label>
-      <label class="fl w"><span>Name of work / subject</span><input data-o="work"></label>
-      <label class="fl"><span>Supply by (deadline)</span><input type="date" data-o="deliverBy"></label>
-      <label class="fl"><span>Memo no. (copy to)</span><input data-o="memoNo"></label>
-      <label class="fl w"><span>References (letters, LoA)</span><textarea data-o="refs" rows="2"></textarea></label>
+    <div class="fsecs">
+    <section class="fsec"><h3>Order</h3><div class="fgrid">
+      <div class="fc" data-sp="4" style="--sp:4"><label class="fl"><span>Order number</span><input data-o="orderNo"></label></div><div class="fc" data-sp="3" style="--sp:3"><label class="fl"><span>Order date</span><input type="date" data-o="date"></label></div><div class="fc" data-sp="2" style="--sp:2"><label class="fl"><span>Status</span><select data-o="status"><option>Open</option><option>Closed</option></select></label></div><div class="fc" data-sp="3" style="--sp:3"><label class="fl"><span>Order value (₹)</span><input data-o="value" inputmode="decimal" placeholder="blank = qty × rate"></label></div>
+    </div></section>
+    <section class="fsec"><h3>Ordered by <small>printed as “From” on order documents</small></h3><div class="fgrid">
+      <div class="fc" data-sp="12" style="--sp:12"><label class="fl"><span>Saved customer</span><select id="omCust"></select></label></div><div class="fc" data-sp="8" style="--sp:8"><label class="fl"><span>Line 1 (bold)</span><input data-o="from.0"></label></div><div class="fc" data-sp="4" style="--sp:4"><label class="fl"><span>GSTIN (or URP)</span><input data-o="gst"></label></div><div class="fc" data-sp="6" style="--sp:6"><label class="fl"><span>Line 2</span><input data-o="from.1"></label></div><div class="fc" data-sp="6" style="--sp:6"><label class="fl"><span>Line 3</span><input data-o="from.2"></label></div>
+    </div></section>
+    <section class="fsec"><h3>Work &amp; delivery</h3><div class="fgrid">
+      <div class="fc" data-sp="12" style="--sp:12"><label class="fl"><span>Name of work / subject</span><input data-o="work"></label></div><div class="fc" data-sp="6" style="--sp:6"><label class="fl"><span>Scheme</span><input data-o="scheme"></label></div><div class="fc" data-sp="3" style="--sp:3"><label class="fl"><span>Supply by (deadline)</span><input type="date" data-o="deliverBy"></label></div><div class="fc" data-sp="3" style="--sp:3"><label class="fl"><span>Memo no. (copy to)</span><input data-o="memoNo"></label></div><div class="fc" data-sp="12" style="--sp:12"><label class="fl"><span>References (letters, LoA)</span><textarea data-o="refs" rows="2"></textarea></label></div>
+    </div></section>
+    <section class="fsec"><h3>Items ordered</h3><div id="omItems"></div><div class="lfoot"><button class="btn sm" id="omAddI" type="button">+ Add item</button><div class="sum" id="omSum"></div></div></section>
+    <section class="fsec"><h3>Delivery places <small>optional — when the order splits the quantity between places</small></h3><div id="omSplit"></div><datalist id="omPlaces"></datalist><button class="btn sm" id="omAddS" type="button" style="margin-top:8px">+ Add place</button></section>
+    <div class="fpair"><section class="fsec"><h3>Order copy &amp; documents</h3><div id="omFiles"></div><label class="btn sm file">Attach files<input type="file" id="omFileIn" multiple accept="application/pdf,image/*"></label></section>
+    <section class="fsec"><h3>Invoices against this order</h3><div id="omLinked"></div></section></div>
+    <section class="fsec"><h3>Notes <small>not printed</small></h3><textarea class="ftext" data-o="notes" aria-label="Notes"></textarea><details class="omtext" id="omText" hidden><summary>Text read from the PDF</summary><pre id="omTextPre"></pre></details></section>
     </div>
-    <h3 style="font-size:15px;margin:16px 0 8px">Items ordered</h3><div id="omItems"></div><button class="btn sm" id="omAddI" type="button">+ Add item</button>
-    <div class="sum" id="omSum" style="margin-top:10px"></div>
-    <h3 style="font-size:15px;margin:16px 0 8px">Delivery places</h3><div id="omSplit"></div><datalist id="omPlaces"></datalist><button class="btn sm" id="omAddS" type="button">+ Add place</button>
-    <h3 style="font-size:15px;margin:16px 0 8px">Order copy &amp; documents</h3><div id="omFiles"></div><label class="btn sm file">Attach files<input type="file" id="omFileIn" multiple accept="application/pdf,image/*"></label>
-    <h3 style="font-size:15px;margin:16px 0 8px">Invoices against this order</h3><div id="omLinked"></div>
-    <label class="fl w" style="margin-top:12px"><span>Notes (not printed)</span><textarea data-o="notes"></textarea></label>
-    <details class="omtext" id="omText" hidden><summary>Text read from the PDF</summary><pre id="omTextPre"></pre></details>
-    <div class="row" style="margin-top:14px"><button class="btn pri" id="omSave">Save order</button><button class="btn" id="omInv">New invoice from this order</button><button class="btn" id="omCons">Consolidated invoice</button><button class="btn warn" id="omDel">Delete</button></div>
   </div>
+  <div class="mfoot"><button class="btn warn" id="omDel" type="button">Delete</button><span class="sp1"></span><button class="btn" id="omCons" type="button">Consolidated invoice</button><button class="btn" id="omInv" type="button">New invoice from this order</button><button class="btn pri" id="omSave" type="button">Save order</button></div>
 </div></div>
 
 <div class="modal" id="fvModal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="fvTitle" style="max-width:1080px;height:calc(100vh - 32px)">
@@ -922,38 +987,25 @@ small.fl-err{color:var(--red)}
   <div style="padding:16px 18px;overflow:auto"><div id="pkList"></div><p class="hint" id="pkHint"></p>
     <div class="row" style="margin-top:12px"><button class="btn pri" id="pkGo">Download pack PDF</button><button class="btn" id="pkOpen" hidden>Open to print</button><span class="hint" id="pkTot"></span></div></div>
 </div></div>
-<div class="modal" id="pModal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="pmTitle" style="max-width:900px">
+<div class="modal" id="pModal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="pmTitle" style="max-width:1180px">
   <div class="mhead"><div><h2 id="pmTitle">Purchase bill</h2><p id="pmMeta"></p></div><div class="row"><button class="btn sm" id="pmClose" type="button">Close</button></div></div>
-  <div style="padding:16px 18px;overflow:auto" id="pmBody">
-    <div class="fg">
-      <label class="fl"><span>Booked in (buyer)</span><select data-p="entity" id="pmEnt"></select></label>
-      <label class="fl w"><span>Saved supplier</span><select id="pmSupPick"></select></label>
-      <label class="fl"><span>Supplier</span><input data-p="supplier" list="supList"><datalist id="supList"></datalist></label>
-      <label class="fl"><span>Supplier GSTIN (or URP)</span><input data-p="supGst" autocapitalize="characters"></label>
-      <label class="fl"><span>Bill no.</span><input data-p="billNo"></label>
-      <label class="fl"><span>Bill date</span><input type="date" data-p="billDate"></label>
-      <label class="fl"><span>Round off</span><input data-p="roundOff" inputmode="decimal" placeholder="automatic"></label>
-      <label class="w" style="display:flex;gap:18px;flex-wrap:wrap;font-size:14px"><span style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-p="rcm" style="width:20px;height:20px"> Reverse charge (we pay the GST)</span><span style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-p="itc" style="width:20px;height:20px"> Input tax credit can be claimed</span></label>
-    </div>
-    <h3 style="font-size:15px;margin:16px 0 8px">Items <small style="color:var(--mute);font-weight:400">rates before GST</small></h3>
-    <div id="pmItems"></div>
-    <button class="btn sm" id="pmAdd" type="button">+ Add item</button>
-    <div class="fg" style="margin-top:14px">
-      <label class="fl"><span>Status</span><select data-p="status"><option>Unpaid</option><option>Part paid</option><option>Paid</option></select></label>
-      <label class="fl"><span>Amount paid (₹)</span><input data-p="paid" inputmode="decimal"></label>
-      <label class="fl"><span>Paid on</span><input type="date" data-p="paidOn"></label>
-      <label class="fl"><span>Notes</span><input data-p="notes"></label>
-    </div>
-    <div class="fg" style="margin-top:14px">
-      <label class="fl"><span>E-way bill no.</span><input data-p="eway"></label>
-      <label class="fl"><span>Vehicle no.</span><input data-p="vehicle" autocapitalize="characters"></label>
-      <label class="fl w"><span>For our sales invoice <small>(to see the margin)</small></span><select data-p="forInv" id="pmFor"></select></label>
-    </div>
-    <h3 style="font-size:15px;margin:16px 0 8px">Bill copy &amp; documents</h3><div id="pmFiles"></div><label class="btn sm file">Attach files<input type="file" id="pmFileIn" multiple accept="application/pdf,image/*"></label>
-    <div class="sum" id="pmSum"></div>
-    <div class="chk" id="pmChk" style="margin-top:10px"></div>
-    <div class="row" style="margin-top:14px"><button class="btn pri" id="pmSave">Save purchase</button><button class="btn warn" id="pmDel">Delete</button></div>
-  </div>
+  <div class="mscroll" id="pmBody"><div class="fsecs">
+    <section class="fsec"><h3>Bill</h3><div class="fgrid">
+      <div class="fc" data-sp="4" style="--sp:4"><label class="fl"><span>Booked in (buyer)</span><select data-p="entity" id="pmEnt"></select></label></div><div class="fc" data-sp="8" style="--sp:8"><label class="fl"><span>Saved supplier</span><select id="pmSupPick"></select></label></div>
+      <div class="fc" data-sp="8" style="--sp:8"><label class="fl"><span>Supplier</span><input data-p="supplier" list="supList"><datalist id="supList"></datalist></label></div><div class="fc" data-sp="4" style="--sp:4"><label class="fl"><span>Supplier GSTIN (or URP)</span><input data-p="supGst" autocapitalize="characters"></label></div>
+      <div class="fc" data-sp="4" style="--sp:4"><label class="fl"><span>Bill no.</span><input data-p="billNo"></label></div><div class="fc" data-sp="4" style="--sp:4"><label class="fl"><span>Bill date</span><input type="date" data-p="billDate"></label></div><div class="fc" data-sp="4" style="--sp:4"><label class="fl"><span>Round off</span><input data-p="roundOff" inputmode="decimal" placeholder="automatic"></label></div>
+      <div class="fc" data-sp="12" style="--sp:12"><div class="ckrow"><label class="ck"><input type="checkbox" data-p="rcm"> Reverse charge (we pay the GST)</label><label class="ck"><input type="checkbox" data-p="itc"> Input tax credit can be claimed</label></div></div>
+    </div></section>
+    <section class="fsec"><h3>Items <small>rates before GST</small></h3><div id="pmItems"></div><div class="lfoot"><button class="btn sm" id="pmAdd" type="button">+ Add item</button><div class="sum" id="pmSum"></div></div></section>
+    <div class="fpair"><section class="fsec"><h3>Payment</h3><div class="fgrid">
+      <div class="fc" data-sp="4" style="--sp:4"><label class="fl"><span>Status</span><select data-p="status"><option>Unpaid</option><option>Part paid</option><option>Paid</option></select></label></div><div class="fc" data-sp="4" style="--sp:4"><label class="fl"><span>Amount paid (₹)</span><input data-p="paid" inputmode="decimal"></label></div><div class="fc" data-sp="4" style="--sp:4"><label class="fl"><span>Paid on</span><input type="date" data-p="paidOn"></label></div><div class="fc" data-sp="12" style="--sp:12"><label class="fl"><span>Notes</span><input data-p="notes"></label></div>
+    </div></section>
+    <section class="fsec"><h3>Transport &amp; link</h3><div class="fgrid">
+      <div class="fc" data-sp="6" style="--sp:6"><label class="fl"><span>E-way bill no.</span><input data-p="eway"></label></div><div class="fc" data-sp="6" style="--sp:6"><label class="fl"><span>Vehicle no.</span><input data-p="vehicle" autocapitalize="characters"></label></div><div class="fc" data-sp="12" style="--sp:12"><label class="fl"><span>For our sales invoice <small>(to see the margin)</small></span><select data-p="forInv" id="pmFor"></select></label></div>
+    </div></section></div>
+    <section class="fsec"><h3>Bill copy &amp; documents</h3><div id="pmFiles"></div><label class="btn sm file">Attach files<input type="file" id="pmFileIn" multiple accept="application/pdf,image/*"></label></section>
+  </div></div>
+  <div class="mfoot"><button class="btn warn" id="pmDel" type="button">Delete</button><div class="chk mfchk" id="pmChk"></div><span class="sp1"></span><button class="btn pri" id="pmSave" type="button">Save purchase</button></div>
 </div></div>
 
 <!-- ================= PDF UPLOAD REVIEW ================= -->
@@ -973,7 +1025,7 @@ small.fl-err{color:var(--red)}
 
 <!-- ================= CUSTOMERS / PLACES / PRODUCTS ================= -->
 <style>
-.crud.open{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}.crud{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+.crud{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}.crud.open>.card{display:none}#v-crud.editing>.phead,#v-crud.editing>#cExtra{display:none}
 @media(max-width:1000px){.crud{grid-template-columns:minmax(0,1fr)}}
 .crud .filters input{flex:1 1 200px}
 </style>
@@ -990,14 +1042,11 @@ small.fl-err{color:var(--red)}
       <div id="cTools"></div>
       <div class="scroll"><table class="tbl stack" id="cTbl"></table></div>
     </div>
-    <div class="card" id="cFormCard" hidden>
-      <h2><span id="cFormTitle"></span><button class="btn sm" id="cClose" type="button" aria-label="Close the form">Close</button></h2>
-      <div id="cInfoTop"></div>
-      <div class="fg" id="cForm"></div>
-      <div id="cInfo"></div>
-      <div class="row" style="margin-top:12px"><button class="btn pri" id="cSave">Save</button><button class="btn warn" id="cDel">Delete</button></div>
-      <div class="chk" id="cChk" style="margin-top:10px"></div>
-      <p class="hint" id="cHint"></p>
+    <div class="editor" id="cFormCard" hidden>
+      <div class="edtop"><div class="edttl"><button class="back" id="cClose" type="button">← <span id="cBackTo">Back</span></button><h2 id="cFormTitle"></h2><p id="cFormSub"></p></div>
+        <div class="row edact"><button class="btn warn" id="cDel" type="button">Delete</button><button class="btn" id="cCancel" type="button">Cancel</button><button class="btn pri" id="cSave" type="button">Save</button></div></div>
+      <div class="edgrid" id="cEdGrid"><div class="fsecs" id="cForm"></div>
+        <aside class="edside" id="cSide"><div id="cInfoTop"></div><div class="chk" id="cChk"></div><div id="cInfo"></div><p class="hint" id="cHint"></p></aside></div>
     </div>
   </div>
 </section>
@@ -1796,7 +1845,24 @@ const SCH={
     used:l=>D.invoices.filter(x=>x.leaseId===l.id).length}
 };
 let crudCol='customers',crudSel=null,crudOpen=false;
-function crudShow(b){crudOpen=b;if(!b)crudSel=null;renderCrud();if(b&&innerWidth<1000)$('cFormCard').scrollIntoView({behavior:'smooth',block:'start'})}
+let crudPre=null;
+function crudShow(b){const was=crudOpen;crudOpen=b;if(!b){crudSel=null;crudPre=null}renderCrud();if(b!==was)scrollTo({top:0})}
+/* sections of each record form: [title, ['key span', ...], hint, collapsed] — span is out of 12 columns */
+const SEC={
+  customers:[['Name & address',['l0 12','l1 6','l2 6','l3 6','l4 6'],'Printed on invoices line by line, exactly as typed.'],['Tax & contact',['gst 3','pan 3','phone 3','email 3']]],
+  places:[['Address',['l0 12','l1 6','l2 6','l3 6','l4 6'],'Printed as the “Ship to” address.'],['Delivery',['delivery 6','contact 3','gst 3']]],
+  products:[['Item',['name 6','group 4','unit 2','desc 12','hsn 4','gst 4','pack 4']],['Rates',['rateEx 4','rate 4','costRate 4'],'Fill either sale rate — the other is worked out from the GST %.'],['Stock',['godowns 8','stockAsOf 4'],'In stock = opening stock + bought after that date − sold after that date.']],
+  issuers:[['Landlord',['code 3','name 9','l1 6','l2 6','l3 6','l4 6']],['Tax & invoicing',['gst 4','pan 4','contact 4','einv 4','nextNo 4','note 12']],['Bank details',['bkName 6','bkAc 6','bkBank 4','bkBranch 4','bkIfsc 4'],'Printed on the invoice for payment.']],
+  leases:[['Landlord & tenant',['issuerId 6','customerId 6']],['What is billed',['item 12','desc 12','sac 3','amount 3','gst 3','roundOff 3']],['Schedule',['day 3','dueDays 3','active 3','seq 3']],['Share of the property',['totalRent 6','sharePct 6'],'Optional — only when the rent is shared between landlords.',1]],
+  suppliers:[['Supplier',['name 12','l1 6','l2 6','l3 12']],['Tax & contact',['gst 3','pan 3','phone 3','email 3']],['Bank details',['bkName 6','bkAc 6','bkBank 6','bkIfsc 6'],'',1]],
+  tenders:[['Tender',['title 6','dept 6','refNo 6','portal 3','status 3','fullTitle 12']],['Dates & money',['bidStart 3','bidDue 3','openDate 3','submitted 3','value 3','emd 3','fee 3','ourBid 3']],['Items quoted',['items 12']],['Result',['orderId 4','result 8','notes 12']],['Portal & payment references',['tid 3','bidId 3','eref 3','utr 3'],'',1]],
+  deposits:[['Deposit',['dept 6','place 3','amount 3','type 3','mode 3','no 3','date 3','bank 6']],['What it is for',['tenderId 6','orderId 6','purpose 12']],['Status & refund',['status 3','followUp 3','refundOn 3','refundAmt 3','notes 12']]]};
+function secHtml(col,fld){const S=SCH[col],fm=Object.fromEntries(S.f.map(f=>[f[0],f])),used=new Set();
+  const cell=(f,sp)=>{used.add(f[0]);sp=+sp||(f[2]?12:4);return `<div class="fc" data-sp="${sp}" style="--sp:${sp}">${fld(f)}</div>`};
+  const box=(t,inner,hint,col)=>col?`<details class="fsec"><summary><span>${esc(t)}</span>${hint?`<small>${esc(hint)}</small>`:''}</summary><div class="fgrid">${inner}</div></details>`:`<section class="fsec"><h3>${esc(t)}${hint?` <small>${esc(hint)}</small>`:''}</h3><div class="fgrid">${inner}</div></section>`;
+  const defs=SEC[col];if(!defs)return box(S.one[0].toUpperCase()+S.one.slice(1),S.f.filter(f=>!f[4]).map(f=>cell(f)).join(''))+(S.f.some(f=>f[4])?box('More details',S.f.filter(f=>f[4]).map(f=>cell(f)).join(''),'',1):'');
+  let h=defs.map(([t,keys,hint,c])=>{const inner=keys.map(k=>{const [kk,sp]=k.split(' ');return fm[kk]?cell(fm[kk],sp):''}).join('');return inner?box(t,inner,hint,c&&!keys.some(k=>{const v=(D[col].find(r=>r.id===crudSel)||{})[k.split(' ')[0]];return v!=null&&v!==''})):''}).join('');
+  const rest=S.f.filter(f=>!used.has(f[0]));if(rest.length)h+=box('Other details',rest.map(f=>cell(f)).join(''),'',1);return h}
 function renderCrud(){
   const S=SCH[crudCol],q=$('cq').value.trim().toLowerCase();
   $('cTitle').textContent=S.t;$('cSub').textContent=S.sub||'';$('cNew').textContent='+ Add '+S.one;
@@ -1804,8 +1870,8 @@ function renderCrud(){
   $('cTbl').innerHTML=!D[crudCol].length?`<tbody><tr><td class="empty">${S.empty}</td></tr></tbody>`:!list.length?`<tbody><tr><td class="empty">${kindF&&S.kind&&!D[crudCol].some(x=>(S.kind(x)||{})[kindF])?(kindF==='rent'?'Nothing here is used for rent — switch to Trade or All.':'Nothing here is used for trade — switch to Rent or All.'):'Nothing matches.'}</td></tr></tbody>`:
     S.render?S.render(list):'<thead><tr>'+S.head.map((h,j)=>`<th class="${S.n.includes(j)?'n':''}">${h}</th>`).join('')+'</tr></thead><tbody>'+
     list.map(x=>`<tr data-id="${esc(x.id)}" class="${x.id===crudSel?'on':''}">`+S.row(x).map((v,j)=>{const o=v&&typeof v==='object';return `<td class="${S.n.includes(j)?'n':''} ${o&&v.neg?'neg':''}">${esc(String(o?v.v:v??'').replace(/,(\s*,)+/g,','))}</td>`}).join('')+'</tr>').join('')+'</tbody>';
-  const x=D[crudCol].find(r=>r.id===crudSel)||{};
-  $('cFormTitle').textContent=crudSel?'Edit '+S.one:'New '+S.one;
+  const x=D[crudCol].find(r=>r.id===crudSel)||crudPre||{};
+  $('cFormTitle').textContent=crudSel?'Edit '+S.one:'New '+S.one;$('cBackTo').textContent=S.t;$('cFormSub').textContent=crudSel?String(x.name||x.title||x.l0||x.dept||x.code||''):'';
   const fld=([k,l,w,t])=>{if(t==='godowns')return gdField(x,l);if(t==='items')return itField(x,l);const v=x[k];let inp=depInput(k,t,v);
     if(inp!=null);else if(t==='yes')inp=`<select data-f="${k}"><option${v===true||v==='Yes'?' selected':''}>Yes</option><option${v===false||v==='No'||(v==null&&k==='einv')?' selected':''}>No</option></select>`;
     else if(t==='issuer')inp=`<select data-f="${k}">${opts(D.issuers,v,'Choose…',i=>i.code+' — '+i.name)}</select>`;
@@ -1815,16 +1881,17 @@ function renderCrud(){
     else if(t==='area')inp=`<textarea class="desc" data-f="${k}">${esc(v)}</textarea>`;
     else inp=`<input data-f="${k}" value="${esc(v)}"${['rate','rateEx','costRate','gst','stock','amount','day','dueDays','totalRent','sharePct','value','ourBid','emd','refundAmt'].includes(k)?' inputmode="decimal"':''}>`;
     return `<label class="fl ${w?'w':''}"><span>${l}</span>${inp}</label>`};
-  $('cForm').innerHTML=S.f.filter(f=>!f[4]).map(fld).join('')+(S.f.some(f=>f[4])?`<details class="fmore w"><summary>More details</summary><div class="fg">${S.f.filter(f=>f[4]).map(fld).join('')}</div></details>`:'');
+  if(crudOpen)$('cForm').innerHTML=secHtml(crudCol,fld);else $('cForm').innerHTML='';
   $('cChk').innerHTML=S.chk&&crudSel?chkHtml(S.chk(x)):'';$('cInfo').innerHTML=S.info&&crudSel?S.info(x):'';renderLeaseExtra();
-  $('cDel').hidden=!crudSel;$('cFormCard').hidden=!crudOpen;document.querySelector('#v-crud .crud').classList.toggle('open',crudOpen);
+  $('cDel').hidden=!crudSel;$('cFormCard').hidden=!crudOpen;document.querySelector('#v-crud .crud').classList.toggle('open',crudOpen);$('v-crud').classList.toggle('editing',crudOpen);
   const u=crudSel?S.used(x):0;
   $('cHint').textContent=crudSel&&u&&!['tenders','deposits'].includes(crudCol)?`Used on saved invoices — editing here won’t change those invoices.`:crudCol==='products'?'Fill either sale rate — the other is worked out from the GST %. In stock = opening stock + bought after that date − sold after that date.':crudCol==='leases'?'Tick and make invoices above. Changing a tenancy doesn’t change invoices already made.':'';
 }
 $('cq').addEventListener('input',renderCrud);
 $('cTbl').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(!tr)return;if(SCH[crudCol].preview&&!e.target.closest('a,input,label')){openRec(crudCol,tr.dataset.id);return}if(crudOpen&&crudSel===tr.dataset.id){crudShow(false);return}crudSel=tr.dataset.id;crudShow(true)});
 $('cNew').onclick=()=>{crudSel=null;crudShow(true);const i=$('cForm').querySelector('input,select');if(i)i.focus()};
-$('cClose').onclick=()=>crudShow(false);
+$('cClose').onclick=()=>crudShow(false);$('cCancel').onclick=()=>crudShow(false);
+document.addEventListener('keydown',e=>{if(view==='tables'||!crudOpen||$('v-crud').hidden||document.querySelector('.modal:not([hidden])'))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();$('cSave').click()}else if(e.key==='Escape'&&!e.target.closest('.tbmenu')){crudShow(false)}});
 $('cSave').onclick=async()=>{
   const S=SCH[crudCol],o=crudSel?clone(D[crudCol].find(r=>r.id===crudSel)):{id:uid(crudCol[0]+'-')};
   $('cForm').querySelectorAll('[data-f]').forEach(el=>{o[el.dataset.f]=el.tagName==='TEXTAREA'?el.value:el.value.trim()});
@@ -1837,7 +1904,7 @@ $('cSave').onclick=async()=>{
   if(crudCol==='deposits'){o.amount=num(o.amount);if(o.refundAmt!==''&&o.refundAmt!=null)o.refundAmt=num(o.refundAmt);if(!o.amount){toast('Enter the amount');return}if(!o.dept&&!o.tallyName){toast('Enter who it was paid to');return}o.updated=new Date().toISOString();if(o.status==='Refunded'&&!o.refundOn)o.refundOn=today()}
   if(crudCol==='tenders'){for(const k of ['value','ourBid','emd'])o[k]=o[k]===''?'':num(o[k]);o.updated=new Date().toISOString();
     if($('itBox')){const it=itRead();o.items=it.items;if(it.items.length){o.ourBid=it.total;o.boq={...(o.boq||{}),withTax:it.withTax,total:it.total,quoted:it.quoted,notQuoted:it.items.length-it.quoted,issues:it.items.filter(i=>(i.issues||[]).length).length}}else delete o.items}}
-  if(S.chk){const e=S.chk(o).filter(c=>c.lv==='err');if(e.length){toast(e[0].t);return}}
+  if(S.chk&&!['tenders','deposits'].includes(crudCol)){const e=S.chk(o).filter(c=>c.lv==='err');if(e.length){toast(e[0].t);return}}
   if(!String(o[S.f[0][0]]||'').trim()){toast('Fill in the first field');return}
   try{await Store.put(crudCol,o);crudShow(false);toast('Saved');if(S.preview)openRec(crudCol,o.id)}catch(er){toast(failMsg(er))}
 };
@@ -2418,12 +2485,17 @@ function openP(p,draft){pPend=[];pcur=p?clone(p):Object.assign({id:uid('p-'),ent
   document.querySelectorAll('#pmBody [data-p]').forEach(el=>{const v=pcur[el.dataset.p];if(el.type==='checkbox')el.checked=!!v;else el.value=v??''});
   $('pmDel').hidden=!p;pItemsUI();pSum();pFilesUI();$('pModal').hidden=false;document.body.style.overflow='hidden';
 }
-function pItemsUI(){$('pmItems').innerHTML=pcur.items.map((it,i)=>`<div class="item"><div class="ihd"><span>Item ${i+1}</span>${pcur.items.length>1?`<button class="btn sm warn" type="button" data-prm="${i}">Remove</button>`:''}</div><div class="fg">
-  <label class="fl w"><span>Product (adds to stock)</span><select data-pi="${i}.pid">${opts(D.products,it.pid,'Not a stock item',p=>p.name)}</select></label>
-  <label class="fl w"><span>Description</span><input data-pi="${i}.desc" value="${esc(it.desc)}"></label>
-  <label class="fl"><span>HSN / SAC</span><input data-pi="${i}.hsn" value="${esc(it.hsn)}"></label><label class="fl"><span>Unit</span><input data-pi="${i}.unit" value="${esc(it.unit)}"></label>
-  <label class="fl"><span>Quantity</span><input data-pi="${i}.qty" inputmode="decimal" value="${esc(it.qty)}"></label><label class="fl"><span>Rate before GST (₹)</span><input data-pi="${i}.rate" inputmode="decimal" value="${esc(it.rate)}"></label>
-  <label class="fl"><span>GST %</span><input data-pi="${i}.gst" inputmode="decimal" value="${esc(it.gst)}"></label></div></div>`).join('')}
+const lAmt=it=>{const a=r2(num(it.qty)*num(it.rate));return a?inr(a):''};
+function pItemsUI(){$('pmItems').innerHTML=`<div class="lines pl"><div class="lhd" aria-hidden="true"><span>Product</span><span>Description</span><span>HSN / SAC</span><span class="n">Qty</span><span>Unit</span><span class="n">Rate</span><span class="n">GST %</span><span class="n">Amount</span><span></span></div>`+pcur.items.map((it,i)=>`<div class="lrow" data-li="${i}">
+  <label class="lc l-p"><span>Product (adds to stock)</span><select data-pi="${i}.pid">${opts(D.products,it.pid,'Not a stock item',p=>p.name)}</select></label>
+  <label class="lc l-d"><span>Description</span><input data-pi="${i}.desc" value="${esc(it.desc)}"></label>
+  <label class="lc l-h"><span>HSN / SAC</span><input data-pi="${i}.hsn" value="${esc(it.hsn)}"></label>
+  <label class="lc l-q"><span>Qty</span><input data-pi="${i}.qty" inputmode="decimal" value="${esc(it.qty)}"></label>
+  <label class="lc l-u"><span>Unit</span><input data-pi="${i}.unit" value="${esc(it.unit)}"></label>
+  <label class="lc l-r"><span>Rate (₹)</span><input data-pi="${i}.rate" inputmode="decimal" value="${esc(it.rate)}"></label>
+  <label class="lc l-g"><span>GST %</span><input data-pi="${i}.gst" inputmode="decimal" value="${esc(it.gst)}"></label>
+  <span class="lc l-a lamt">${lAmt(it)}</span>
+  ${pcur.items.length>1?`<button class="lx" type="button" data-prm="${i}" aria-label="Remove item ${i+1}">×</button>`:'<span></span>'}</div>`).join('')+'</div>'}
 function pChecks(p){const o=[],a=(lv,t)=>o.push({lv,t});if(!p.supplier)a('err','No supplier.');if(!p.billNo)a('warn','No bill number.');if(!pd(p.billDate))a('err','No bill date.');
   if(isReg(p.supGst)&&!gstOk(p.supGst))a('err','Supplier GSTIN is not valid.');if(!isReg(p.supGst)&&!p.rcm&&calcP(p).gst>0)a('warn','Supplier is unregistered but GST is entered without reverse charge.');
   const d=(D.purchases||[]).find(x=>x.id!==p.id&&x.billNo&&x.billNo===p.billNo&&normG(x.supGst)===normG(p.supGst)&&x.supplier===p.supplier);if(d)a('err','This supplier’s bill number is already entered.');
@@ -2663,12 +2735,17 @@ function openOrder(o,isNew){ocur=o?clone(o):blankOrder();if(!isNew&&o)oPend=[];i
   $('oModal').hidden=false;document.body.style.overflow='hidden'}
 function closeOrder(){$('oModal').hidden=true;document.body.style.overflow='';ocur=null;oPend=[]}
 $('omClose').onclick=closeOrder;
-function oItemsUI(){$('omItems').innerHTML=ocur.items.map((it,i)=>`<div class="item"><div class="ihd"><span>Item ${i+1}</span><button class="btn sm warn" type="button" data-orm="${i}">Remove</button></div><div class="fg">
-  <label class="fl w"><span>Product</span><select data-oi="${i}.pid">${opts(D.products,it.pid,'Pick from Products…',p=>p.name+(p.desc?' — '+p.desc:''))}</select></label>
-  <label class="fl"><span>Item</span><input data-oi="${i}.name" value="${esc(it.name)}"></label><label class="fl"><span>Description / variety</span><input data-oi="${i}.desc" value="${esc(it.desc)}"></label>
-  <label class="fl"><span>HSN</span><input data-oi="${i}.hsn" value="${esc(it.hsn)}"></label><label class="fl"><span>Quantity ordered</span><input data-oi="${i}.qty" inputmode="decimal" value="${esc(it.qty)}"></label>
-  <label class="fl"><span>Unit</span><input data-oi="${i}.unit" value="${esc(it.unit)}"></label><label class="fl"><span>Rate (as in the order, ₹)</span><input data-oi="${i}.rate" inputmode="decimal" value="${esc(it.rate)}"></label>
-  <label class="fl"><span>GST %</span><input data-oi="${i}.gst" inputmode="decimal" value="${esc(it.gst)}"></label></div></div>`).join('')||'<p class="hint">No items yet.</p>';oSum()}
+function oItemsUI(){$('omItems').innerHTML=ocur.items.length?`<div class="lines ol"><div class="lhd" aria-hidden="true"><span>Product</span><span>Item</span><span>Description / variety</span><span>HSN</span><span class="n">Qty</span><span>Unit</span><span class="n">Rate</span><span class="n">GST %</span><span class="n">Amount</span><span></span></div>`+ocur.items.map((it,i)=>`<div class="lrow" data-li="${i}">
+  <label class="lc l-p"><span>Product</span><select data-oi="${i}.pid">${opts(D.products,it.pid,'Pick from Products…',p=>p.name+(p.desc?' — '+p.desc:''))}</select></label>
+  <label class="lc l-n"><span>Item</span><input data-oi="${i}.name" value="${esc(it.name)}"></label>
+  <label class="lc l-d"><span>Description / variety</span><input data-oi="${i}.desc" value="${esc(it.desc)}"></label>
+  <label class="lc l-h"><span>HSN</span><input data-oi="${i}.hsn" value="${esc(it.hsn)}"></label>
+  <label class="lc l-q"><span>Qty ordered</span><input data-oi="${i}.qty" inputmode="decimal" value="${esc(it.qty)}"></label>
+  <label class="lc l-u"><span>Unit</span><input data-oi="${i}.unit" value="${esc(it.unit)}"></label>
+  <label class="lc l-r"><span>Rate (₹)</span><input data-oi="${i}.rate" inputmode="decimal" value="${esc(it.rate)}"></label>
+  <label class="lc l-g"><span>GST %</span><input data-oi="${i}.gst" inputmode="decimal" value="${esc(it.gst)}"></label>
+  <span class="lc l-a lamt">${lAmt(it)}</span>
+  <button class="lx" type="button" data-orm="${i}" aria-label="Remove item ${i+1}">×</button></div>`).join('')+'</div>':'<p class="hint">No items yet.</p>';oSum()}
 function oSplitUI(){const st=ocur.created||ocur.orderNo?invsOfOrder(ocur):[];
   $('omSplit').innerHTML=ocur.split.length?`<table class="cmp"><thead><tr><th>Place</th><th>Ordered</th><th>Delivered</th><th>Balance</th><th></th></tr></thead><tbody>${ocur.split.map((s,i)=>{const dl=deliveredAt(ocur,s,st),b=r2(num(s.qty)-dl);return `<tr><td><input data-os="${i}.place" value="${esc(s.place)}" list="omPlaces" style="min-width:150px"></td><td><input data-os="${i}.qty" inputmode="decimal" value="${esc(s.qty)}" style="width:100px"></td><td>${qty(dl)}</td><td class="${b>0?'bad':'good'}">${qty(b)}</td><td><button class="btn sm warn" type="button" data-osr="${i}">✕</button></td></tr>`}).join('')}</tbody></table>`:'<p class="hint">Optional: the quantity for each delivery place, if the order splits it.</p>';
   $('omPlaces').innerHTML=(D.places||[]).map(p=>`<option value="${esc(p.delivery||p.l1)}">`).join('')}
@@ -3228,31 +3305,37 @@ sold=function(pid,exclude){const p=D.products.find(x=>x.id===pid);let s=0;for(co
 bought=function(pid){const p=D.products.find(x=>x.id===pid);let s=0;for(const b of D.purchases||[]){if(!afterAsOf(p,b.billDate))continue;for(const it of b.items||[])if(it.pid===pid)s+=num(it.qty)}return s};
 function stockOf(p){const b=bought(p.id),s=sold(p.id),tr=String(p.stock??'').trim()!==''||b>0,av=r2(num(p.stock)+b-s),moved=b>0||s>0,cr=num(p.costRate);
   return {b,s,tr,av,val:!moved&&String(p.value??'')!==''?num(p.value):cr?r2(av*cr):0}}
-let pGrp='',pGd='',pAtt=false;
+let pGrp='',pGd='',pAtt=false,pStk='',pSort='name',pOpen=(()=>{try{return new Set(JSON.parse(localStorage.getItem('eama-pgroups-open')||'[]'))}catch(e){return new Set()}})();
+const pOpenSave=()=>{try{localStorage.setItem('eama-pgroups-open',JSON.stringify([...pOpen]))}catch(e){}};
 const pFlags=p=>(p.flags||[]).filter(f=>f.lv!=='info');
 SCH.products.f=[['name','Item name',1],['group','Group'],['unit','Unit'],['desc','Description',1],['hsn','HSN code'],['gst','GST %'],['rateEx','Sale rate before GST (₹)'],['rate','Sale rate incl. GST (₹)'],['pack','Packing size'],['costRate','Cost rate (₹)'],['godowns','Stock by godown',1,'godowns'],['stockAsOf','Stock as on',0,'date']];
 delete SCH.products.kind;
-SCH.products.render=list=>{const gs=[...new Set([...STK_GROUPS,...D.products.map(p=>p.group||'Other items')])].filter(g=>list.some(p=>(p.group||'Other items')===g));
-  let tot=0;const body=gs.map(g=>{const l=list.filter(p=>(p.group||'Other items')===g).sort((a,b)=>a.name.localeCompare(b.name));const gv=r2(l.reduce((a,p)=>a+stockOf(p).val,0));tot+=gv;
-    return `<tr class="grow"><td colspan="6"><b>${esc(g)}</b> <small>${l.length} item${l.length>1?'s':''}</small></td><td class="n"><b>${gv?inr(gv):''}</b></td></tr>`+l.map(p=>{const s=stockOf(p),fl=pFlags(p),gd=Object.entries(p.godowns||{}).filter(([k,v])=>v);
+SCH.products.render=list=>{const gName=p=>p.group||'Other items',gs=[...new Set([...STK_GROUPS,...D.products.map(gName)])].filter(g=>list.some(p=>gName(p)===g));
+  const q=$('cq').value.trim(),auto=!!(q||pAtt||pGd||pStk||pGrp),srt={name:(a,b)=>a.name.localeCompare(b.name),value:(a,b)=>stockOf(b).val-stockOf(a).val,low:(a,b)=>stockOf(a).av-stockOf(b).av}[pSort]||((a,b)=>a.name.localeCompare(b.name));
+  let tot=0;const body=gs.map(g=>{const l=list.filter(p=>gName(p)===g).sort(srt);const gv=r2(l.reduce((a,p)=>a+stockOf(p).val,0)),att=l.filter(p=>pFlags(p).length).length,out=l.filter(p=>stockOf(p).tr&&stockOf(p).av<=0).length;tot+=gv;const open=auto||pOpen.has(g);
+    return `<tr class="grow pg${open?' open':''}" data-pg="${esc(g)}"><td colspan="6"><div class="pgh"><button type="button" class="pgt" aria-expanded="${open}" data-pgt="${esc(g)}"><span class="chev" aria-hidden="true">▸</span><b>${esc(g)}</b><small>${l.length} item${l.length>1?'s':''}</small>${out?`<small class="mu">· ${out} out of stock</small>`:''}${att?`<span class="attn" title="Need attention">${att}</span>`:''}</button><button type="button" class="btn sm pgadd" data-pgadd="${esc(g)}" title="Add a product in ${esc(g)}">+ Add</button></div></td><td class="n"><b>${gv?inr(gv):''}</b></td></tr>`+(!open?'':l.map(p=>{const s=stockOf(p),fl=pFlags(p),gd=Object.entries(p.godowns||{}).filter(([k,v])=>v);
       const ex=String(p.rateEx??'').trim()!==''?num(p.rateEx):String(p.rate??'').trim()!==''?r2(num(p.rate)/(1+num(p.gst)/100)):null;
       return `<tr data-id="${esc(p.id)}" class="${p.id===crudSel?'on':''}"><td>${fl.length?`<span class="fdot ${fl.some(f=>f.lv==='err')?'err':'warn'}" title="${esc(fl.map(f=>f.t).join('\n'))}">!</span>`:''}${esc(p.name)}${p.desc?`<br><small class="mu">${esc(p.desc)}</small>`:''}${gd.length?`<br><small class="mu">${gd.map(([k,v])=>`${esc(k)} <span class="${v<0?'neg':''}">${qty(v)}</span>`).join(' · ')}</small>`:''}</td>
-        <td>${esc(p.hsn||'')}</td><td class="n">${p.gst===''||p.gst==null?'':esc(p.gst)+'%'}</td><td class="n ${s.av<0?'neg':''}">${s.tr?qty(s.av)+' '+esc(p.unit||''):'—'}${s.b||s.s?`<br><small class="mu">+${qty(s.b)} / −${qty(s.s)}</small>`:''}</td><td class="n">${p.costRate!==''&&p.costRate!=null?inr(num(p.costRate)):'—'}</td><td class="n">${ex==null?'—':inr(ex)}</td><td class="n">${s.val?inr(s.val):'—'}</td></tr>`}).join('')}).join('');
-  return `<thead><tr><th>Item</th><th>HSN</th><th class="n">GST</th><th class="n">In stock</th><th class="n">Cost rate</th><th class="n">Sale rate<br><small>before GST</small></th><th class="n">Stock value</th></tr></thead><tbody>${body}<tr class="grow tot"><td colspan="6"><b>Total stock value</b></td><td class="n"><b>${inr(r2(tot))}</b></td></tr></tbody>`};
-SCH.products.filter=p=>(!pGrp||(p.group||'Other items')===pGrp)&&(!pGd||num((p.godowns||{})[pGd])!==0)&&(!pAtt||pFlags(p).length);
+        <td>${esc(p.hsn||'')}</td><td class="n">${p.gst===''||p.gst==null?'':esc(p.gst)+'%'}</td><td class="n ${s.av<0?'neg':''}">${s.tr?qty(s.av)+' '+esc(p.unit||''):'—'}${s.b||s.s?`<br><small class="mu">+${qty(s.b)} / −${qty(s.s)}</small>`:''}</td><td class="n">${p.costRate!==''&&p.costRate!=null?inr(num(p.costRate)):'—'}</td><td class="n">${ex==null?'—':inr(ex)}</td><td class="n">${s.val?inr(s.val):'—'}</td></tr>`}).join(''))}).join('');
+  return `<thead><tr><th>Item</th><th>HSN</th><th class="n">GST</th><th class="n">In stock</th><th class="n">Cost rate</th><th class="n">Sale rate<br><small>before GST</small></th><th class="n">Stock value</th></tr></thead><tbody>${body}<tr class="grow tot"><td colspan="6"><b>Total stock value</b>${list.length!==D.products.length?` <small>of the ${list.length} shown</small>`:''}</td><td class="n"><b>${inr(r2(tot))}</b></td></tr></tbody>`};
+SCH.products.filter=p=>(!pGrp||(p.group||'Other items')===pGrp)&&(!pGd||num((p.godowns||{})[pGd])!==0)&&(!pAtt||pFlags(p).length)&&(!pStk||(()=>{const s=stockOf(p);return pStk==='in'?s.tr&&s.av>0:pStk==='out'?s.tr&&s.av<=0:pStk==='none'?!s.tr:1})());
 SCH.products.tools=()=>{const gs=[...new Set(D.products.map(p=>p.group||'Other items'))].sort((a,b)=>(STK_GROUPS.indexOf(a)+99)%99-(STK_GROUPS.indexOf(b)+99)%99),gds=[...new Set(D.products.flatMap(p=>Object.keys(p.godowns||{})))],att=D.products.filter(p=>pFlags(p).length).length;
   const asOf=[...new Set(D.products.map(p=>p.stockAsOf).filter(Boolean))].sort().pop();
-  return `<div class="ptools"><select class="sel" id="pGrp"><option value="">All groups</option>${gs.map(g=>`<option${g===pGrp?' selected':''}>${esc(g)}</option>`).join('')}</select>
+  const tv=r2(D.products.reduce((a,p)=>a+stockOf(p).val,0)),outN=D.products.filter(p=>{const s=stockOf(p);return s.tr&&s.av<=0}).length,allG=[...new Set(D.products.map(p=>p.group||'Other items'))];
+  return `<div class="psum"><div><b>${D.products.length}</b><span>products</span></div><div><b>${allG.length}</b><span>groups</span></div><div><b>${inr(tv)}</b><span>stock value</span></div><div${outN?' class="warnv"':''}><b>${outN}</b><span>out of stock</span></div><div${att?' class="errv"':''}><b>${att}</b><span>need attention</span></div></div>
+    <div class="ptools"><select class="sel" id="pGrp"><option value="">All groups</option>${gs.map(g=>`<option${g===pGrp?' selected':''}>${esc(g)}</option>`).join('')}</select>
     ${gds.length?`<select class="sel" id="pGd"><option value="">All godowns</option>${gds.map(g=>`<option${g===pGd?' selected':''}>${esc(g)}</option>`).join('')}</select>`:''}
+    <select class="sel" id="pStk" aria-label="Stock"><option value="">Any stock</option><option value="in"${pStk==='in'?' selected':''}>In stock</option><option value="out"${pStk==='out'?' selected':''}>Out of stock</option><option value="none"${pStk==='none'?' selected':''}>Not tracked</option></select>
+    <select class="sel" id="pSort" aria-label="Sort"><option value="name">Sort: name</option><option value="value"${pSort==='value'?' selected':''}>Sort: stock value</option><option value="low"${pSort==='low'?' selected':''}>Sort: lowest stock</option></select>
     ${att?`<label class="ck"><input type="checkbox" id="pAtt"${pAtt?' checked':''}> Needs attention <b class="attn">${att}</b></label>`:''}
-    <span class="sp"></span>${asOf?`<small class="mu">Tally stock as on ${esc(fShort(asOf))}</small>`:''}<label class="btn sm file">Import Tally stock summary<input type="file" id="stkIn" accept="application/pdf,.pdf"></label></div>`};
+    <span class="sp"></span><button class="btn sm" type="button" id="pgAll">${allG.every(g=>pOpen.has(g))?'Collapse all':'Expand all'}</button><label class="btn sm file">Import Tally stock summary<input type="file" id="stkIn" accept="application/pdf,.pdf"></label></div>${asOf?`<p class="hint" style="margin:-4px 0 10px">Stock figures from Tally as on ${esc(fShort(asOf))}.</p>`:''}`};
 SCH.products.info=p=>{if(!p||!p.id)return '';const s=stockOf(p),fl=p.flags||[];
   return `${fl.length?`<div class="pflags chk">${fl.map(f=>`<div class="ci ${f.lv==='err'?'err':f.lv==='warn'?'warn':'info'}"><i>${f.lv==='info'?'i':'!'}</i><span>${esc(f.t)}</span><button class="btn sm" type="button" data-fok="${esc(f.code)}">Checked</button></div>`).join('')}</div>`:''}
     <dl class="pinfo">${p.tallyName?`<dt>Tally name</dt><dd>${esc(p.tallyName)}</dd><dt>Tally group</dt><dd>${esc(p.tallyGroup||'(none)')}</dd>`:''}
     ${Object.keys(p.godowns||{}).length?`<dt>Godowns${p.stockAsOf?' on '+esc(fShort(p.stockAsOf)):''}</dt><dd>${Object.entries(p.godowns).map(([k,v])=>`${esc(k)}: <span class="${v<0?'neg':''}">${qty(v)} ${esc(p.unit||'')}</span>`).join('<br>')}</dd>`:''}
     <dt>In stock now</dt><dd>${s.tr?`${qty(s.av)} ${esc(p.unit||'')} <small class="mu">(opening ${qty(num(p.stock))} + bought ${qty(s.b)} − sold ${qty(s.s)})</small>`:'not tracked'}</dd>
     ${s.val?`<dt>Stock value</dt><dd>${inr(s.val)}</dd>`:''}</dl>`};
-document.addEventListener('change',e=>{const t=e.target;if(t.id==='pGrp'){pGrp=t.value;renderCrud()}else if(t.id==='pGd'){pGd=t.value;renderCrud()}else if(t.id==='pAtt'){pAtt=t.checked;renderCrud()}
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='pGrp'){pGrp=t.value;renderCrud()}else if(t.id==='pGd'){pGd=t.value;renderCrud()}else if(t.id==='pAtt'){pAtt=t.checked;renderCrud()}else if(t.id==='pStk'){pStk=t.value;renderCrud()}else if(t.id==='pSort'){pSort=t.value;renderCrud()}
   else if(t.id==='stkIn'){const f=t.files[0];t.value='';if(f)openStockImport(f)}});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-fok]');if(!b||crudCol!=='products'||!crudSel)return;const p=clone(D.products.find(x=>x.id===crudSel));if(!p)return;
   p.flags=(p.flags||[]).filter(f=>f.code!==b.dataset.fok);p.flagOk=[...new Set([...(p.flagOk||[]),b.dataset.fok])];try{await Store.put('products',p);renderCrud()}catch(er){toast(failMsg(er))}});
@@ -3368,7 +3451,7 @@ const UNITW=/^(pcs?|nos?|no\.|each|ea|set|sets|kg|kgs|qtl|qtls|mt|ltr|ltrs|l|job
 function itRowHtml(i){const a=r2(num(i.qty)*num(i.rate));return `<div class="itr"><input data-i="desc" value="${esc(i.desc||'')}" placeholder="Item" aria-label="Item"><button type="button" class="itx" aria-label="Remove line">×</button>
   <input data-i="spec" value="${esc(i.spec||'')}" placeholder="Group / spec" aria-label="Group or specification"><input data-i="qty" inputmode="decimal" value="${i.qty?esc(String(i.qty)):''}" placeholder="Qty" aria-label="Quantity"><input data-i="unit" value="${esc(i.unit||'')}" placeholder="Unit" aria-label="Unit"><input data-i="rate" inputmode="decimal" value="${i.rate?esc(String(i.rate)):''}" placeholder="Rate" aria-label="Rate"><span class="ita">${a?inr(a).replace(/\.00$/,''):''}</span></div>`}
 function itField(t,l){const items=t.items||[],wt=t.boq?t.boq.withTax!==false:true;
-  return `<div class="fl w"><span>${l}</span><div id="itBox"><div id="itRows">${items.map(itRowHtml).join('')}</div>
+  return `<div class="fl w"><span>${l}</span><div id="itBox"><div class="ithd" aria-hidden="true"><span>Item</span><span>Group / spec</span><span class="n">Qty</span><span>Unit</span><span class="n">Rate</span><span class="n">Amount</span><span></span></div><div id="itRows">${items.map(itRowHtml).join('')}</div>
     <div class="row" style="justify-content:space-between;margin-top:6px"><span class="row"><button type="button" class="linkb" id="itAdd">+ Line</button><label class="ck" style="min-height:0"><input type="checkbox" id="itTax"${wt?' checked':''}> Rates include GST</label></span><small class="mu" id="itTot"></small></div>
     <details class="fmore"><summary>Paste rows from Excel</summary><textarea id="itPaste" rows="5" placeholder="Copy the rows in Excel (item, quantity, rate — any order of columns) and paste them here. Heading rows like “Annexure II / Group A” are kept as the group."></textarea><button type="button" class="btn sm" id="itPasteGo" style="margin-top:6px">Add these rows</button></details></div></div>`}
 function parseItemsPaste(txt){const out=[];let grp=[],unitDef='';
@@ -3641,7 +3724,7 @@ Object.assign(SCH.tenders,{t:'Tenders & EMD',sub:'Bids, their results and the EM
         <td data-l="Bid closed">${tDate(t)?esc(fShort(tDate(t))):esc(tenFy(t)||'—')}</td><td class="n" data-l="Our bid">${num(t.ourBid)?rs(t.ourBid):'—'}</td>
         <td class="n" data-l="EMD">${num(t.emd)?rs(t.emd):'—'}${tEmdTxt(t)?`<br><small class="mu">${esc(tEmdTxt(t))}</small>`:''}</td><td data-l="Result"><span class="pill ${tPill(s)}">${esc(s)}</span></td></tr>`}).join('')}</tbody>`},
   info:null,preview:t=>tenderPv(t)});
-SCH.tenders.f=[['title','Tender (short name)',1],['dept','Department',1],['refNo','Tender / NIT no.',1],['portal','How bid',0,'sel:Assam e-Tender|Offline|GeM|CPPP|Other'],['status','Status',0,'sel:'+TEN_STATUS.join('|')],['bidDue','Bid closing date',0,'date'],['openDate','Opening date',0,'date'],['emd','EMD (₹)'],['items','Items quoted',1,'items'],['ourBid','Our bid (₹) — filled from the items',0],['orderId','Order received (if won)',0,'order'],['notes','Notes',1,'area'],
+SCH.tenders.f=[['title','Tender (short name)',1],['dept','Department',1],['refNo','Tender / NIT no.',1],['portal','How bid',0,'sel:Assam e-Tender|Offline|GeM|CPPP|Other'],['status','Status',0,'sel:'+TEN_STATUS.join('|')],['bidDue','Bid closing date',0,'date'],['openDate','Opening date',0,'date'],['emd','EMD (₹)'],['items','Items quoted',1,'items'],['ourBid','Our bid (₹)',0],['orderId','Order received (if won)',0,'order'],['notes','Notes',1,'area'],
   ['tid','Portal tender ID',0,0,1],['bidId','Bid ID',0,0,1],['bidStart','Bid start / NIT date',0,'date',1],['submitted','Submitted on',0,'date',1],['value','Estimated value (₹)',0,0,1],['fee','Tender fee (₹)',0,0,1],['eref','e-Procurement payment ref.',0,0,1],['utr','Bank / UTR no.',0,0,1],['result','Result / L1 details',1,0,1],['fullTitle','Full tender title',1,'area',1]];
 
 /* ---------- Deposits list ---------- */
@@ -3786,7 +3869,7 @@ function gsIndex(){const R=[],add=(type,id,label,sub,hay,open)=>R.push({type,id,
   for(const t of D.tenders||[])add('Tenders',t.id,t.title||t.refNo,[t.dept,t.refNo,tStat(t)].filter(Boolean).join(' · '),[t.tid,t.fullTitle,t.eref,t.utr,(t.items||[]).map(x=>x.desc).join(' ')].join(' '),()=>{show('tenders');openRec('tenders',t.id)});
   for(const d of D.deposits||[])add('EMD & deposits',d.id,(d.dept||d.tallyName)+' · '+inr(num(d.amount)).replace(/\.00$/,''),[d.type,[d.mode,d.no].filter(Boolean).join(' '),d.status].filter(Boolean).join(' · '),[d.tallyName,d.notes,d.purpose].join(' '),()=>{show('deposits');openRec('deposits',d.id)});
   const rec=(col,label,sub,hay)=>{for(const x of D[col]||[])add({customers:'Customers',products:'Items & stock',suppliers:'Suppliers',places:'Delivery addresses',issuers:'Landlords'}[col],x.id,label(x)||'—',sub(x)||'',hay(x)||'',()=>{show(col);crudSel=x.id;crudShow(true)})};
-  for(const t0 of D.tables||[]){const t=tbNorm(t0);add('Tables',t.id,t.name||'Untitled table',`${t.rows.length} rows · `+t.cols.map(c=>c.name).slice(0,4).join(', '),(t.note||'')+' '+t.rows.map(r=>r.v.join(' ')).join(' '),()=>{show('tables');tbOpen=t.id;tbQ='';tbSel=null;tbUndo=[];tbRedo=[];renderTables()})}
+  for(const t0 of D.tables||[]){const t=tbNorm(t0);add('Tables',t.id,t.name||'Untitled table',`${t.rows.length} rows · `+t.cols.map(c=>c.name).slice(0,4).join(', '),(t.note||'')+' '+t.rows.map(r=>r.v.join(' ')).join(' '),()=>{show('tables');tbOpen=t.id;tbQ='';tbSel=null;tbUndo=[];tbRedo=[];tbEditing=false;renderTables()})}
   rec('customers',c=>c.l0,c=>[c.l1,c.gst].filter(Boolean).join(' · '),c=>[c.l2,c.l3].join(' '));
   rec('products',p=>p.name,p=>[p.group,stockOf(p).tr?qty(stockOf(p).av)+' '+(p.unit||''):''].filter(Boolean).join(' · '),p=>[p.hsn,p.tallyName,Object.keys(p.godowns||{}).join(' ')].join(' '));
   rec('suppliers',s=>s.name||s.l0,s=>s.gst||'',s=>JSON.stringify(s));rec('places',p=>p.name||[p.l0,p.l1].filter(Boolean).join(', ')||p.place,p=>[p.l2,p.l3].filter(Boolean).join(', '),p=>JSON.stringify(p));
@@ -3838,7 +3921,7 @@ const FILLS=['red','orange','yellow','green','blue','purple'],TCOLS=['red','oran
 const ROWST=[['','Normal row'],['header','Header row'],['section','Section band'],['group','Group label'],['total','Total row']];
 const TB_TYPES=[['text','Text'],['number','Number 1,23,456'],['amount','Amount ₹'],['pct','Percent %'],['date','Date']];
 
-let tbOpen=null,tbQ='',tbSaveT=null,tbMenu=null,tbSel=null,tbEd=null,tbUndo=[],tbRedo=[],tbDrag=false,tbLookOpen=false;
+let tbEditing=false,tbOpen=null,tbQ='',tbSaveT=null,tbMenu=null,tbSel=null,tbEd=null,tbUndo=[],tbRedo=[],tbDrag=false,tbLookOpen=false;
 const tbId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function tbNorm(t){if(!t)return t;t.cols=t.cols||[];const nc=t.cols.length;
   t.rows=(t.rows||[]).map(r=>{if(r&&!Array.isArray(r.v)){const v=t.cols.map(c=>String(((r||{}).c||{})[c.id]??''));return {v,f:[],s:''}}return r});
@@ -3868,9 +3951,10 @@ function renderTables(){const T=(D.tables||[]).slice().sort((a,b)=>String(b.upda
       <div class="card"><div class="filters"><input class="sel" id="tbQ" type="search" placeholder="Search all tables…" value="${esc(tbQ)}"><label class="btn file">Import CSV<input type="file" id="tbCsv" accept=".csv,text/csv,.tsv,.txt"></label><button class="btn pri" id="tbNew" type="button">+ New table</button></div>
       ${L.length?`<div class="tbcards">${L.map(x=>`<button type="button" class="tbcard" data-tbo="${esc(x.id)}"><b>${esc(x.name||'Untitled')}</b>${x.note?`<span>${esc(x.note.slice(0,90))}</span>`:''}<small>${x.rows.length} row${x.rows.length===1?'':'s'} · ${x.cols.length} column${x.cols.length===1?'':'s'}${x.updated?' · '+esc(fShort(String(x.updated).slice(0,10))):''}</small></button>`).join('')}</div>`
         :`<p class="empty" style="padding:28px 6px">${T.length?'No table matches.':'No tables yet. Make one, import a CSV, or paste from Excel into a new table.'}</p>`}</div>`;return}
+  if(!tbEditing){tbPreview(t);return}
   const dots=(kind,list)=>`<span class="tbdots" role="group" aria-label="${kind==='fill'?'Cell colour':'Text colour'}"><button type="button" class="cdot cnone" data-ta="${kind}" data-c="" title="None" aria-label="No ${kind==='fill'?'fill':'text colour'}"></button>${list.map(c=>`<button type="button" class="cdot ${kind==='fill'?'cf-'+c:'tdot tc-'+c}" data-ta="${kind}" data-c="${c}" title="${c}" aria-label="${kind==='fill'?'Fill':'Text'} ${c}">${kind==='text'?'A':''}</button>`).join('')}</span>`;
   const lk=t.look||{};
-  $('v-tables').innerHTML=`<div class="tbtop"><button class="btn sm" id="tbBack" type="button">‹ All tables</button><input id="tbName" class="tbname" value="${esc(t.name)}" aria-label="Table name"><span class="mu" id="tbStat" aria-live="polite"></span></div>
+  $('v-tables').innerHTML=`<div class="tbtop"><button class="btn sm" id="tbBack" type="button">‹ All tables</button><input id="tbName" class="tbname" value="${esc(t.name)}" aria-label="Table name"><span class="mu" id="tbStat" aria-live="polite"></span><span class="sp1"></span><button class="btn pri" id="tbDone" type="button">Done editing</button></div>
     <textarea id="tbNote" class="tbnote" rows="1" placeholder="Add a note about this table (optional)">${esc(t.note||'')}</textarea>
     <div class="card tbcard2"><div class="tbbar"><input class="sel" id="tbQ" type="search" placeholder="Search rows…" value="${esc(tbQ)}" style="flex:1 1 160px">
       <button class="btn sm" data-ta="addrow" type="button" title="Insert a row above the selected cell (or at the end)">+ Row</button><button class="btn sm" data-ta="addcol" type="button" title="Insert a column after the selected cell (or at the end)">+ Column</button><button class="btn sm" data-ta="delrow" type="button" title="Delete the selected rows">− Row</button>
@@ -3890,6 +3974,24 @@ function renderTables(){const T=(D.tables||[]).slice().sort((a,b)=>String(b.upda
       <div class="tbwrap" id="tbWrap" tabindex="0" aria-label="Table cells. Arrow keys move, Enter or typing edits."><table class="tbx" id="tbGrid"></table><input id="tbEdIn" class="tbedin" hidden autocomplete="off" aria-label="Edit cell"></div>
       <p class="hint tbhint" id="tbHint">Click a cell to select it; type or double-click to edit. Start with <b>=</b> for sums, like <code>=B2*C2</code> or <code>=SUM(D2:D9)</code> (also AVERAGE, MIN, MAX, COUNT, ROUND) — while typing a sum, click cells to put them in. Drag or Shift-click to select several cells, then colour, merge or Σ them. Paste from Excel anywhere. Click a column name for its type, sort and more.</p></div>`;
   const ta=$('tbNote');ta.style.height='auto';ta.style.height=Math.max(38,ta.scrollHeight)+'px';tbDraw()}
+function tbPreview(t){const vals=tbVals(t),nc0=t.cols.length;
+  let nr=t.rows.length;while(nr>0&&t.rows[nr-1].v.every(v=>!String(v).trim()))nr--;
+  const keep=t.cols.map((c,k)=>String(c.name||'').trim()&&!/^Column [A-Z]+$/.test(c.name)||t.rows.slice(0,nr).some(r=>String(r.v[k]).trim()));let nc=nc0;while(nc>0&&!keep[nc-1])nc--;
+  const lk=t.look||{},{start,covered}=mergeMap(t.merges,t.rows.length,nc0),q=tbQ.trim().toLowerCase();
+  const shown=vals.map((r,ri)=>r.map((v,ci)=>tbShow(v,t.cols[ci],isFormula(t.rows[ri].v[ci]))));
+  const clen=t.cols.slice(0,nc).map((c,k)=>Math.max(0,...shown.slice(0,nr).map(r=>String(r[k]).length))),lng=clen.map(L=>L>34);
+  const hasTotalRow=t.rows.some(r=>r.s==='total'),tot=t.cols.map((c,k)=>['number','amount'].includes(c.type)&&!hasTotalRow?vals.slice(0,nr).reduce((a,r,ri)=>a+(['header','section'].includes(t.rows[ri].s)?0:(Number.isNaN(cellNum(r[k]))?0:cellNum(r[k]))),0):null);
+  let shownRows=0;const body=t.rows.slice(0,nr).map((row,r)=>{if(q&&!['header','section','group'].includes(row.s)&&!shown[r].join(' ').toLowerCase().includes(q))return '';shownRows++;
+    return `<tr class="${row.s?'rs-'+row.s:''}">${row.v.slice(0,nc).map((raw,c)=>{if(covered.has(r+','+c))return '';const sp=Math.min(start[r+','+c]||1,nc-c),txt=shown[r][c],isN=txt!==''&&!Number.isNaN(cellNum(txt))||['number','amount','pct'].includes(t.cols[c].type);
+      const long=sp===1&&lng[c]&&String(txt).length>34;return `<td data-r="${r}" data-c="${c}"${sp>1?` colspan="${sp}"`:''} class="${[tdClass(row.f[c]),isN?'n':'',String(txt).startsWith('#')?'err':'',!lng[c]&&sp===1?'nw':''].filter(Boolean).join(' ')}"${long?` title="${esc(txt)}"`:''}>${long?`<div class="clamp">${esc(txt)}</div>`:esc(txt)}</td>`}).join('')}</tr>`}).join('');
+  const sz=lk.size||(nc>9?'s':'');
+  $('v-tables').innerHTML=`<div class="tbvhead"><div class="tbvt"><button class="back" id="tbBack" type="button">← All tables</button><h2>${esc(t.name||'Untitled table')}</h2>${t.note?`<p class="tbvnote">${esc(t.note)}</p>`:''}<p class="mu tbvmeta">${nr} row${nr===1?'':'s'} · ${nc} column${nc===1?'':'s'}${t.updated?' · changed '+esc(fShort(String(t.updated).slice(0,10))):''}</p></div>
+      <div class="row"><input class="sel" id="tbQ" type="search" placeholder="Search this table…" value="${esc(tbQ)}" style="width:220px"><button class="btn" id="tbCsvOut" type="button">Download CSV</button><button class="btn pri" id="tbEditGo" type="button">Edit</button></div></div>
+    <div class="card tbvcard">${nr&&nc?`<div class="tbvwrap"><table class="tbx tbv" data-look="${esc(lk.style||'')}" data-font="${esc(lk.font||'')}" data-tsz="${sz}" style="--tc:${esc(lk.color||LOOKC[0])}"><thead><tr>${t.cols.slice(0,nc).map((c,k)=>`<th class="${['number','amount','pct'].includes(c.type)?'n':''}"${lng[k]?` style="min-width:${Math.min(30,Math.max(16,Math.round(clen[k]/3)))}ch"`:''}>${esc(c.name||'')}</th>`).join('')}</tr></thead><tbody>${body||`<tr><td colspan="${nc}" class="empty">No row matches “${esc(tbQ)}”.</td></tr>`}</tbody>
+      ${tot.slice(0,nc).some(v=>v!=null)&&!q?`<tfoot><tr>${t.cols.slice(0,nc).map((c,k)=>`<td class="n">${tot[k]!=null?esc(tbShow(String(r2(tot[k])),c,false)):k===0?'Total':''}</td>`).join('')}</tr></tfoot>`:''}</table></div>${q?`<p class="hint" style="margin:8px 2px 0">${shownRows} of ${nr} rows match.</p>`:''}`
+      :`<p class="empty" style="padding:28px 6px">This table is empty. Click Edit to add columns and rows, or paste from Excel.</p>`}</div>
+    <p class="hint">Click a row to see its long text in full. Double-click any cell to edit it.</p>`}
+document.addEventListener('click',e=>{const tr=view==='tables'&&!tbEditing&&e.target.closest&&e.target.closest('.tbv tbody tr');if(tr&&tr.querySelector('.clamp'))tr.classList.toggle('xp')});
 /* ---------- grid ---------- */
 function tbDraw(keepScroll){const t=tbCur(),g=$('tbGrid');if(!t||!g)return;const w=$('tbWrap'),st=w.scrollTop,sl=w.scrollLeft;const lk=t.look||{};
   g.dataset.look=lk.style||'';g.dataset.font=lk.font||'';g.dataset.tsz=lk.size||'';g.style.setProperty('--tc',lk.color||LOOKC[0]);
@@ -3961,7 +4063,7 @@ function tbPaste(text){const t=tbCur();if(!t)return;const grid=text.replace(/\r/
 function tbCopyText(){const t=tbCur(),b=selBox();if(!t||!b)return '';const vals=tbVals(t);const out=[];for(let r=b[0];r<=b[1];r++){const row=[];for(let c=b[2];c<=b[3];c++)row.push(String(vals[r][c]??''));out.push(row.join('\t'))}return out.join('\n')}
 async function tbCreate(t){try{await Store.put('tables',t);tbOpen=t.id;tbQ='';tbSel=null;tbUndo=[];tbRedo=[];renderTables();return true}catch(er){toast(failMsg(er));return false}}
 /* ---------- events ---------- */
-document.addEventListener('pointerdown',e=>{if(view!=='tables')return;const td=e.target.closest&&e.target.closest('#tbGrid td[data-r]');
+document.addEventListener('pointerdown',e=>{if(view!=='tables'||!tbEditing)return;const td=e.target.closest&&e.target.closest('#tbGrid td[data-r]');
   if(tbEd&&td&&$('tbEdIn').value.trim().startsWith('=')&&!(+td.dataset.r===tbEd.r&&+td.dataset.c===tbEd.c)){e.preventDefault();tbDrag={ref:true,r:+td.dataset.r,c:+td.dataset.c};tbInsertRef(colName(+td.dataset.c)+(+td.dataset.r+1));return}
   if(td){const r=+td.dataset.r,c=+td.dataset.c;if(tbEd)tbCommit();if(!e.shiftKey&&tbSel&&tbSel.r0===r&&tbSel.c0===c&&tbSel.r1===r&&tbSel.c1===c&&e.pointerType!=='mouse'){tbEdit(r,c);return}
     tbSelect(r,c,e.shiftKey);tbDrag={r,c};$('tbWrap').focus({preventScroll:true});return}
@@ -3971,12 +4073,14 @@ document.addEventListener('pointermove',e=>{if(!tbDrag||view!=='tables')return;c
   if(tbDrag.ref){if(r===tbDrag.r&&c===tbDrag.c)return;const a=colName(Math.min(c,tbDrag.c))+(Math.min(r,tbDrag.r)+1),b=colName(Math.max(c,tbDrag.c))+(Math.max(r,tbDrag.r)+1);tbInsertRef(a+':'+b);return}
   if(tbSel&&(tbSel.r1!==r||tbSel.c1!==c)){tbSel.r1=r;tbSel.c1=c;tbPaint()}});
 document.addEventListener('pointerup',()=>{tbDrag=false});
-document.addEventListener('dblclick',e=>{if(view!=='tables')return;const td=e.target.closest&&e.target.closest('#tbGrid td[data-r]');if(td)tbEdit(+td.dataset.r,+td.dataset.c)});
+document.addEventListener('dblclick',e=>{if(view!=='tables')return;const pv=e.target.closest&&e.target.closest('.tbv td[data-r]');if(pv&&!tbEditing){const r=+pv.dataset.r,c=+pv.dataset.c;tbEditing=true;tbQ='';renderTables();tbSelect(r,c);$('tbWrap').focus({preventScroll:true});return}const td=e.target.closest&&e.target.closest('#tbGrid td[data-r]');if(td)tbEdit(+td.dataset.r,+td.dataset.c)});
 document.addEventListener('click',async e=>{if(view!=='tables')return;const b=e.target.closest('button');
   if(tbMenu&&!e.target.closest('.tbmenu')&&!(b&&b.dataset.cm!=null))tbCloseMenu(true);if(!b)return;const t=tbCur();
-  if(b.dataset.tbo){tbOpen=b.dataset.tbo;tbQ='';tbSel=null;tbUndo=[];tbRedo=[];renderTables();scrollTo(0,0);return}
-  if(b.id==='tbNew'){const n=newTable('New table');if(await tbCreate(n)){$('tbName').focus();$('tbName').select()}return}
-  if(b.id==='tbBack'){tbCommit();clearTimeout(tbSaveT);if(t)await tbSave(true);tbOpen=null;tbQ='';tbSel=null;renderTables();return}
+  if(b.dataset.tbo){tbOpen=b.dataset.tbo;tbQ='';tbSel=null;tbUndo=[];tbRedo=[];tbEditing=false;renderTables();scrollTo(0,0);return}
+  if(b.id==='tbNew'){const n=newTable('New table');tbEditing=true;if(await tbCreate(n)){$('tbName').focus();$('tbName').select()}return}
+  if(b.id==='tbBack'){tbCommit();clearTimeout(tbSaveT);if(t&&tbEditing)await tbSave(true);tbOpen=null;tbQ='';tbSel=null;tbEditing=false;renderTables();return}
+  if(b.id==='tbEditGo'){tbEditing=true;tbQ='';tbSel=null;renderTables();return}
+  if(b.id==='tbDone'){tbCommit();clearTimeout(tbSaveT);if(t)await tbSave(true);tbEditing=false;tbSel=null;tbQ='';renderTables();return}
   if(!t)return;
   if(b.dataset.ta){tbCommit();tbAct(b.dataset.ta,b);if(!['look','lkc'].includes(b.dataset.ta)&&$('tbWrap'))$('tbWrap').focus({preventScroll:true});return}
   if(b.dataset.cm!=null){if(tbMenu&&tbMenu.k===+b.dataset.cm){tbCloseMenu(true);return}tbColMenu(b,+b.dataset.cm);return}
@@ -3990,7 +4094,7 @@ document.addEventListener('click',async e=>{if(view!=='tables')return;const b=e.
   if(b.id==='tbDup'){const n=clone(t);n.id=tbId('tb-');n.name=t.name+' (copy)';n.created=new Date().toISOString();delete n.updated;await tbCreate(n);toast('Copied');return}
   if(b.id==='tbDel'){twoStep(b,'tbdel'+t.id,'Click again to delete the table',async()=>{try{await Store.del('tables',t.id);tbOpen=null;renderTables();toast('Table deleted')}catch(er){toast(failMsg(er))}});return}});
 document.addEventListener('input',e=>{if(view!=='tables')return;const el=e.target,t=tbCur();
-  if(el.id==='tbQ'){tbQ=el.value;if(t){tbDraw()}else{const pos=el.selectionStart;renderTables();const n=$('tbQ');n.focus();try{n.setSelectionRange(pos,pos)}catch(er){}}return}
+  if(el.id==='tbQ'){tbQ=el.value;if(t&&tbEditing){tbDraw()}else{const pos=el.selectionStart;renderTables();const n=$('tbQ');n.focus();try{n.setSelectionRange(pos,pos)}catch(er){}}return}
   if(!t)return;if(el.id==='tbName'){t.name=el.value;tbSave();return}if(el.id==='tbNote'){t.note=el.value;el.style.height='auto';el.style.height=Math.max(38,el.scrollHeight)+'px';tbSave();return}
   if(el.id==='tbEdIn')delete el.dataset.refpos});
 document.addEventListener('change',async e=>{if(view!=='tables')return;const el=e.target,t=tbCur();
@@ -4003,7 +4107,7 @@ document.addEventListener('change',async e=>{if(view!=='tables')return;const el=
 $('v-tables')&&0;
 document.addEventListener('keydown',e=>{if(view!=='tables')return;
   if(tbMenu){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();tbCloseMenu(false);return}if(e.key==='Enter'&&e.target.closest('.tbmenu')&&e.target.tagName==='INPUT'){e.preventDefault();tbCloseMenu(true);return}}
-  const t=tbCur();if(!t)return;
+  const t=tbCur();if(!t||!tbEditing)return;
   if(e.target.id==='tbEdIn'){const {r,c}=tbEd||{};if(e.key==='Enter'){e.preventDefault();tbCommit();if(r+1>=tbCur().rows.length)tbChange(x=>x.rows.push({v:x.cols.map(()=>''),f:x.cols.map(()=>''),s:''}));tbSelect(r+1,c);$('tbWrap').focus({preventScroll:true})}
     else if(e.key==='Tab'){e.preventDefault();tbCommit();tbSelect(r,c+(e.shiftKey?-1:1));$('tbWrap').focus({preventScroll:true})}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();tbCommit(true);$('tbWrap').focus({preventScroll:true})}return}
   if(e.target.id!=='tbWrap')return;const mod=e.ctrlKey||e.metaKey,k=e.key;
@@ -4027,10 +4131,15 @@ async function archiveOldTenders(){const old=(D.tenders||[]).filter(t=>!tCur(t))
   const tb=newTable('Tenders before 2026-27',cols,rows);tb.cols.forEach(c=>{c.type=/^(EMD|Tender fee)$/.test(c.name)?'amount':'text'});tb.note='Moved here from Tenders on '+fShort(today())+'. Their EMDs stay under EMD & deposits.';
   await Store.put('tables',tb);
   for(const t of old){const d=tDep(t);if(d){const x=clone(d);x.tenderId='';x.purpose=x.purpose||[t.title,t.refNo].filter(Boolean).join(' — ');(x.log=x.log||[]).push({d:today(),t:'Tender moved to Tables → “Tenders before 2026-27”'});await Store.put('deposits',x)}await Store.del('tenders',t.id)}
-  toast(old.length+' tenders moved to Tables');tF='cur';show('tables');tbOpen=tb.id;tbSel=null;tbUndo=[];tbRedo=[];renderTables()}
+  toast(old.length+' tenders moved to Tables');tF='cur';show('tables');tbOpen=tb.id;tbSel=null;tbUndo=[];tbRedo=[];tbEditing=false;renderTables()}
 
 document.addEventListener('click',e=>{const b=e.target.closest('#tArch');if(!b)return;twoStep(b,'tarch','Click again: move them to Tables',()=>run(b,archiveOldTenders))});
 
+{const _rc=renderCrud;renderCrud=function(){_rc.apply(this,arguments);const g=$('cEdGrid');if(g)g.classList.toggle('noside',!['cInfoTop','cChk','cInfo','cHint'].some(id=>{const e=$(id);return e&&(e.textContent.trim()||e.querySelector('table,dl,img'))}))}}
+$('cTbl').addEventListener('click',e=>{if(crudCol!=='products')return;const a=e.target.closest('[data-pgadd]');if(a){e.stopPropagation();crudSel=null;crudPre={group:a.dataset.pgadd,unit:'Nos'};crudShow(true);const i=$('cForm').querySelector('input');if(i)i.focus();return}
+  const t=e.target.closest('[data-pgt]');if(t){const g=t.dataset.pgt;pOpen.has(g)?pOpen.delete(g):pOpen.add(g);pOpenSave();renderCrud()}},true);
+document.addEventListener('click',e=>{if(e.target.id!=='pgAll')return;const allG=[...new Set(D.products.map(p=>p.group||'Other items'))];if(allG.every(g=>pOpen.has(g)))pOpen.clear();else allG.forEach(g=>pOpen.add(g));pOpenSave();renderCrud()});
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!(t.dataset.pi||t.dataset.oi))return;const row=t.closest('.lrow');if(!row)return;const it=t.dataset.pi?pcur&&pcur.items[+row.dataset.li]:ocur&&ocur.items[+row.dataset.li];const a=row.querySelector('.lamt');if(it&&a)a.textContent=lAmt(it)});
 /* ---------- GitHub sync (copy hosted on GitHub only; token stays in this browser) ---------- */
 const GKEY='eama-invoice-manager-github';
 const b64enc=t=>{const b=new TextEncoder().encode(t);let o='';for(let i=0;i<b.length;i+=0x8000)o+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(o)};
